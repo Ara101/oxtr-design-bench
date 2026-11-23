@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oxtr-design-bench"
+version = "0.1.0"
+description = "A design-and-triage bench for oxytocin receptor ligands that measures how far to trust itself at every stage."
+readme = "README.md"
+requires-python = ">=3.10"
+
+# No licence is declared yet. See NOTICE_TODO.md -- the holder and terms are
+# pending confirmation with the PI and UW CoMotion, and declaring one here
+# before that would be a claim nobody has approved.
+
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "PyYAML>=6.0",
+    # RDKit and scikit-learn change results between versions -- RDKit changes
+    # fingerprints, scikit-learn changes predictions -- so the manifest records
+    # the installed version of each and `manifest verify` warns when either has
+    # moved. Floors only here; environment/environment.yml carries exact pins.
+    "rdkit>=2023.9",
+    "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov>=4.1"]
+# Generation is optional and external. DrugEx is MIT-licensed (verified). No
+# weights are vendored in this repo and none are trained here.
+generate = ["drugex>=3.4"]
+
+[project.scripts]
+oxtr-bench = "oxtr_design_bench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["oxtr_design_bench*"]
+
+[tool.setuptools.package-data]
+"oxtr_design_bench.data" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "network: needs a public API (ChEMBL, PubChem, RCSB); skipped by default",
+]
+
+[tool.ruff]
+line-length = 90
+target-version = "py310"

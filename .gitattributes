@@ -1,0 +1,20 @@
+* text=auto eol=lf
+
+# SLURM refuses a batch script containing CRLF ("Batch script contains DOS line
+# breaks"), and a shell script with CRLF fails as $'\r': command not found.
+# A Windows checkout with core.autocrlf=true would otherwise produce both.
+*.sbatch  text eol=lf
+*.sh      text eol=lf
+
+# Structure and docking inputs are column-sensitive and are consumed by Linux
+# tooling. A trailing \r on an SDF atom line corrupts the last field silently.
+*.pdb     text eol=lf
+*.sdf     text eol=lf
+*.cif     text eol=lf
+*.mol2    text eol=lf
+
+# Specs read inside containers and by the cluster environment.
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.json    text eol=lf
+*.lock    text eol=lf

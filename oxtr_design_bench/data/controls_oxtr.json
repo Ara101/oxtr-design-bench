@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "description": "Public OXTR control and benchmark ligands. Structures are taken from PubChem by CID and carry their InChIKey, which tests/test_controls.py re-verifies. No structure in this file was transcribed from memory.",
+  "structure_conflict_rule": {
+    "cocrystal_active": "is the co-crystal ligand of the active structure (7QVM)",
+    "cocrystal_inactive": "is the co-crystal ligand of the inactive structure (6TPK)",
+    "scaffold_analog_of_cocrystal": "shares a co-crystal ligand's Murcko scaffold, or sits at Morgan(r=3) Tanimoto >= 0.50 to it",
+    "none": "no measured structural relationship to either co-crystal ligand",
+    "why": "The receptor structures this pipeline docks into were solved around two of these ligands. A ligand that is one of them, or close to one, cannot test whether the docking setup generalizes -- the pocket was built around it. Controls must be grouped by this field in every report, and the PASS/FAIL gate must rest only on 'none'."
+  },
+  "receptor_structures": {
+    "inactive": {
+      "pdb": "6TPK",
+      "description": "human OXTR bound to retosiban (ligand code NU2)",
+      "method": "X-ray",
+      "resolution_angstrom": 3.2,
+      "contents": "receptor only",
+      "citation": "Waltenspuehl et al., Sci Adv 6:eabb5419 (2020)"
+    },
+    "active": {
+      "pdb": "7QVM",
+      "description": "human OXTR with oxytocin and a mini-Go11/Gq chimera (mGoqi), plus scFv16",
+      "method": "cryo-EM",
+      "resolution_angstrom": 3.25,
+      "contents": "receptor + Galpha/beta/gamma + scFv16 -- which is why a box centred on the inactive co-crystal ligand can land on the G protein if the superposition is wrong",
+      "citation": "Waltenspuehl et al., Nat Commun 13:4153 (2022)"
+    }
+  },
+  "controls": [
+    {
+      "name": "oxytocin",
+      "modality": "peptide",
+      "direction": "agonist",
+      "role": "reference_agonist",
+      "smiles": "CC[C@H](C)[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@@H](CSSC[C@@H](C(=O)N[C@H](C(=O)N1)CC2=CC=C(C=C2)O)N)C(=O)N3CCC[C@H]3C(=O)N[C@@H](CC(C)C)C(=O)NCC(=O)N)CC(=O)N)CCC(=O)N",
+      "inchikey": "XNOPRXBHLZRZKH-DSZYJQQASA-N",
+      "pubchem_cid": 439302,
+      "formula": "C43H66N12O12S2",
+      "mw": 1007.21,
+      "heavy_atoms": 69,
+      "murcko_scaffold": "O=C1CNC(=O)CNC(=O)[C@H](Cc2ccccc2)NC(=O)CCSSC[C@@H](C(=O)N2CCCC2)NC(=O)CN1",
+      "structure_conflict": "cocrystal_active",
+      "structure_conflict_basis": "is the co-crystal ligand",
+      "tanimoto_to_cocrystal": {
+        "oxytocin": 1.0,
+        "retosiban": 0.12
+      },
+      "expected_behavior": "Endogenous OXTR agonist; engages both Gq and beta-arrestin. The compound other ligands are normalised against.",
+      "counter_target_activity": "Weak V1aR/V2R cross-activity at high concentration.",
+      "citation": "Waltenspuehl et al., Nat Commun 13:4153 (2022) -- PDB 7QVM, OXTR with oxytocin and a mini-Go11/Gq chimera (mGoqi), cryo-EM 3.25 A."
+    },
+    {
+      "name": "carbetocin",
+      "modality": "peptide",
+      "direction": "agonist",
+      "role": "gq_selective_agonist",
+      "smiles": "CC[C@H](C)[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@@H](CSCCCC(=O)N[C@H](C(=O)N1)CC2=CC=C(C=C2)OC)C(=O)N3CCC[C@H]3C(=O)N[C@@H](CC(C)C)C(=O)NCC(=O)N)CC(=O)N)CCC(=O)N",
+      "inchikey": "NSTRIRCPWQHTIA-DTRKZRJBSA-N",
+      "pubchem_cid": 16681432,
+      "formula": "C45H69N11O12S",
+      "mw": 988.18,
+      "heavy_atoms": 69,
+      "murcko_scaffold": "O=C1CNC(=O)CNC(=O)[C@H](Cc2ccccc2)NC(=O)CCCSC[C@@H](C(=O)N2CCCC2)NC(=O)CN1",
+      "structure_conflict": "scaffold_analog_of_cocrystal",
+      "structure_conflict_basis": "Morgan(r=3) Tanimoto 0.686 to oxytocin (>= 0.50)",
+      "tanimoto_to_cocrystal": {
+        "oxytocin": 0.686,
+        "retosiban": 0.111
+      },
+      "expected_behavior": "Longer-acting oxytocin analog: carba bridge replaces the disulfide and Tyr2 is O-methylated. Functionally Gq-preferring. Heat-stable formulation is the clinical precedent for a cold-chain-free uterotonic.",
+      "counter_target_activity": "Reported V1aR agonism; not a clean OXTR-only probe.",
+      "citation": "Widmer et al., N Engl J Med 379:743 (2018), WHO CHAMPION trial: heat-stable carbetocin non-inferior to oxytocin for PPH prevention, no refrigeration required. Passoni et al., J Neuroendocrinol 28 (2016)."
+    },
+    {
+      "name": "atosiban",
+      "modality": "peptide",
+      "direction": "antagonist",
+      "role": "clinical_antagonist",
+      "smiles": "CC[C@H](C)[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@@H](CSSCCC(=O)N[C@@H](C(=O)N1)CC2=CC=C(C=C2)OCC)C(=O)N3CCC[C@H]3C(=O)N[C@@H](CCCN)C(=O)NCC(=O)N)CC(=O)N)[C@@H](C)O",
+      "inchikey": "VWXRQYYUEIYXCZ-OBIMUBPZSA-N",
+      "pubchem_cid": 5311010,
+      "formula": "C43H67N11O12S2",
+      "mw": 994.21,
+      "heavy_atoms": 68,
+      "murcko_scaffold": "O=C1CNC(=O)CNC(=O)[C@@H](Cc2ccccc2)NC(=O)CCSSC[C@@H](C(=O)N2CCCC2)NC(=O)CN1",
+      "structure_conflict": "scaffold_analog_of_cocrystal",
+      "structure_conflict_basis": "Morgan(r=3) Tanimoto 0.537 to oxytocin (>= 0.50)",
+      "tanimoto_to_cocrystal": {
+        "oxytocin": 0.537,
+        "retosiban": 0.12
+      },
+      "expected_behavior": "Licensed tocolytic in the EU (not FDA-approved). Mixed OXTR/V1aR antagonist. 1-deamino-2-D-Tyr(OEt)-4-Thr-8-Orn-oxytocin, so an oxytocin backbone analog.",
+      "counter_target_activity": "V1aR antagonist as well as OXTR; by design not selective.",
+      "citation": "Goodwin et al., Am J Obstet Gynecol 170:474 (1994)."
+    },
+    {
+      "name": "barusiban",
+      "modality": "peptide",
+      "direction": "antagonist",
+      "role": "selective_antagonist",
+      "smiles": "CC[C@H](C)[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@@H](CCSCCC(=O)N[C@@H](C(=O)N1)CC2=CNC3=CC=CC=C32)C(=O)N(C)[C@@H](CCCN)CO)CC(=O)N)[C@H](C)CC",
+      "inchikey": "UGNGRKKDUVKQDF-IHOMMZCZSA-N",
+      "pubchem_cid": 9832431,
+      "formula": "C40H63N9O8S",
+      "mw": 830.07,
+      "heavy_atoms": 58,
+      "murcko_scaffold": "O=C1CNC(=O)CNC(=O)CNC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)CCSCCCN1",
+      "structure_conflict": "none",
+      "structure_conflict_basis": "Morgan(r=3) Tanimoto 0.250 to oxytocin, 0.128 to retosiban (all < 0.50); no shared Murcko scaffold",
+      "tanimoto_to_cocrystal": {
+        "oxytocin": 0.25,
+        "retosiban": 0.128
+      },
+      "expected_behavior": "OXTR-selective peptide antagonist, markedly more selective over V1aR than atosiban. Failed to delay preterm delivery in trial.",
+      "counter_target_activity": "High OXTR selectivity over V1aR/V1bR/V2R.",
+      "citation": "Reinheimer, J Soc Gynecol Investig / Eur J Pharmacol 588:318 (2008); Thornton et al., BJOG 116:1061 (2009)."
+    },
+    {
+      "name": "vasopressin",
+      "modality": "peptide",
+      "direction": "agonist",
+      "role": "off_target_reference",
+      "smiles": "C1C[C@H](N(C1)C(=O)[C@@H]2CSSC[C@@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N2)CC(=O)N)CCC(=O)N)CC3=CC=CC=C3)CC4=CC=C(C=C4)O)N)C(=O)N[C@@H](CCCN=C(N)N)C(=O)NCC(=O)N",
+      "inchikey": "KBZOIRJILGZLEJ-LGYYRGKSSA-N",
+      "pubchem_cid": 644077,
+      "formula": "C46H65N15O12S2",
+      "mw": 1084.25,
+      "heavy_atoms": 75,
+      "murcko_scaffold": "O=C1CNC(=O)[C@H](Cc2ccccc2)NC(=O)[C@H](Cc2ccccc2)NC(=O)CCSSC[C@@H](C(=O)N2CCCC2)NC(=O)CN1",
+      "structure_conflict": "scaffold_analog_of_cocrystal",
+      "structure_conflict_basis": "Morgan(r=3) Tanimoto 0.669 to oxytocin (>= 0.50)",
+      "tanimoto_to_cocrystal": {
+        "oxytocin": 0.669,
+        "retosiban": 0.112
+      },
+      "expected_behavior": "Arginine vasopressin: endogenous ligand of V1aR/V1bR/V2R and the off-target reference for every counter-screen. An oxytocin-family nonapeptide, so not structurally independent of 7QVM.",
+      "counter_target_activity": "This IS the counter-target agonist.",
+      "citation": "UniProt P01185; PubChem CID 644077 (argipressin)."
+    },
+    {
+      "name": "retosiban",
+      "modality": "small_molecule",
+      "direction": "antagonist",
+      "role": "redock_sanity_check",
+      "smiles": "CC[C@H](C)[C@@H]1C(=O)N[C@@H](C(=O)N1[C@H](C2=COC(=N2)C)C(=O)N3CCOCC3)C4CC5=CC=CC=C5C4",
+      "inchikey": "PLVGDGRBPMVYPB-FDUHJNRSSA-N",
+      "pubchem_cid": 11340891,
+      "formula": "C27H34N4O5",
+      "mw": 494.59,
+      "heavy_atoms": 36,
+      "murcko_scaffold": "O=C1CN([C@@H](C(=O)N2CCOCC2)c2cocn2)C(=O)[C@@H](C2Cc3ccccc3C2)N1",
+      "structure_conflict": "cocrystal_inactive",
+      "structure_conflict_basis": "is the co-crystal ligand",
+      "tanimoto_to_cocrystal": {
+        "oxytocin": 0.12,
+        "retosiban": 1.0
+      },
+      "expected_behavior": "Oral 2,5-diketopiperazine OXTR antagonist. THE CO-CRYSTAL LIGAND OF 6TPK (ligand code NU2). Docking it into 6TPK is self-docking and is valid ONLY as a pose-RMSD redocking check, never as evidence that the setup generalizes.",
+      "counter_target_activity": "High OXTR selectivity over the vasopressin receptors.",
+      "citation": "Waltenspuehl et al., Sci Adv 6:eabb5419 (2020) -- PDB 6TPK, human OXTR bound to retosiban, X-ray 3.20 A. Borthwick et al., J Med Chem 55:783 (2012)."
+    },
+    {
+      "name": "epelsiban",
+      "modality": "small_molecule",
+      "direction": "antagonist",
+      "role": "semi_circular_reference",
+      "smiles": "CC[C@H](C)[C@@H]1C(=O)N[C@@H](C(=O)N1[C@H](C2=C(N=C(C=C2)C)C)C(=O)N3CCOCC3)C4CC5=CC=CC=C5C4",
+      "inchikey": "UWHCWRQFNKUYCG-QUZACWSFSA-N",
+      "pubchem_cid": 11634973,
+      "formula": "C30H38N4O4",
+      "mw": 518.66,
+      "heavy_atoms": 38,
+      "murcko_scaffold": "O=C1CN([C@@H](C(=O)N2CCOCC2)c2cccnc2)C(=O)[C@@H](C2Cc3ccccc3C2)N1",
+      "structure_conflict": "scaffold_analog_of_cocrystal",
+      "structure_conflict_basis": "Morgan(r=3) Tanimoto 0.700 to retosiban (>= 0.50)",
+      "tanimoto_to_cocrystal": {
+        "oxytocin": 0.118,
+        "retosiban": 0.7
+      },
+      "expected_behavior": "2,5-diketopiperazine OXTR antagonist of the same series as retosiban. Near-identical chemistry to the 6TPK co-crystal ligand; treat any good score as possible structural memorization.",
+      "counter_target_activity": "High OXTR selectivity over the vasopressin receptors.",
+      "citation": "Borthwick et al., J Med Chem 55:783 (2012)."
+    },
+    {
+      "name": "cligosiban",
+      "modality": "small_molecule",
+      "direction": "antagonist",
+      "role": "independent_antagonist",
+      "smiles": "COCC1=NN=C(N1C2=CN=C(C=C2)OC)N3CC(C3)OC4=C(C=C(C=C4)F)Cl",
+      "inchikey": "HNIFCPBQMKPRCX-UHFFFAOYSA-N",
+      "pubchem_cid": 11683187,
+      "formula": "C19H19ClFN5O3",
+      "mw": 419.84,
+      "heavy_atoms": 29,
+      "murcko_scaffold": "c1ccc(OC2CN(c3nncn3-c3cccnc3)C2)cc1",
+      "structure_conflict": "none",
+      "structure_conflict_basis": "Morgan(r=3) Tanimoto 0.067 to oxytocin, 0.060 to retosiban (all < 0.50); no shared Murcko scaffold",
+      "tanimoto_to_cocrystal": {
+        "oxytocin": 0.067,
+        "retosiban": 0.06
+      },
+      "expected_behavior": "Orally active nonpeptide OXTR antagonist from a distinct chemotype (developed for premature ejaculation). No structural relationship to either co-crystal ligand.",
+      "counter_target_activity": "Not characterised here; treat counter-target claims as unknown.",
+      "citation": "Clement et al. / Ferring development compound; ChEMBL and PubChem CID 11683187."
+    },
+    {
+      "name": "nolasiban",
+      "modality": "small_molecule",
+      "direction": "antagonist",
+      "role": "independent_antagonist",
+      "smiles": "CC1=CC=CC=C1C2=CC=C(C=C2)C(=O)N3C/C(=N\\OC)/C[C@H]3CO",
+      "inchikey": "OLUJSZLBWZWGJT-HGBKYHTQSA-N",
+      "pubchem_cid": 52947354,
+      "formula": "C20H22N2O3",
+      "mw": 338.41,
+      "heavy_atoms": 25,
+      "murcko_scaffold": "N=C1CCN(C(=O)c2ccc(-c3ccccc3)cc2)C1",
+      "structure_conflict": "none",
+      "structure_conflict_basis": "Morgan(r=3) Tanimoto 0.090 to oxytocin, 0.132 to retosiban (all < 0.50); no shared Murcko scaffold",
+      "tanimoto_to_cocrystal": {
+        "oxytocin": 0.09,
+        "retosiban": 0.132
+      },
+      "expected_behavior": "Oral nonpeptide OXTR antagonist (OBE001), trialled to improve embryo implantation. Small (338 Da) and chemically unrelated to the DKP series, so it also probes the size confound from the light end.",
+      "counter_target_activity": "OXTR-selective over V1aR/V2R as reported.",
+      "citation": "Pierson et al., Hum Reprod 32:1199 (2017)."
+    },
+    {
+      "name": "L-368,899",
+      "modality": "small_molecule",
+      "direction": "antagonist",
+      "role": "independent_antagonist",
+      "smiles": "CC1=CC=CC=C1N2CCN(CC2)S(=O)(=O)C[C@@]34CC[C@@H](C3(C)C)C[C@@H]4NC(=O)[C@H](CCS(=O)(=O)C)N",
+      "inchikey": "MWIASLNTAGRGGA-ZJPWWDJASA-N",
+      "pubchem_cid": 9872389,
+      "formula": "C26H42N4O5S2",
+      "mw": 554.78,
+      "heavy_atoms": 37,
+      "murcko_scaffold": "O=S(=O)(C[C@]12CC[C@H](CC1)C2)N1CCN(c2ccccc2)CC1",
+      "structure_conflict": "none",
+      "structure_conflict_basis": "Morgan(r=3) Tanimoto 0.096 to oxytocin, 0.135 to retosiban (all < 0.50); no shared Murcko scaffold",
+      "tanimoto_to_cocrystal": {
+        "oxytocin": 0.096,
+        "retosiban": 0.135
+      },
+      "expected_behavior": "Merck nonpeptide OXTR antagonist, orally bioavailable, CNS-penetrant. Structurally independent of both co-crystal ligands.",
+      "counter_target_activity": "OXTR-preferring over V1aR.",
+      "citation": "Pettibone et al., J Pharmacol Exp Ther 264:308 (1993); Williams et al., J Med Chem 38:4634 (1995)."
+    },
+    {
+      "name": "L-367,773",
+      "modality": "small_molecule",
+      "direction": "antagonist",
+      "role": "independent_antagonist",
+      "smiles": "CC1([C@@H]2CC[C@]1([C@H](C2)NC(=O)CC3=CN=CN3)CS(=O)(=O)N4CCC5(CCC6=CC=CC=C65)CC4)C",
+      "inchikey": "VQAVBHLGXVZOKM-RASJMTDNSA-N",
+      "pubchem_cid": 10413997,
+      "formula": "C28H38N4O3S",
+      "mw": 510.7,
+      "heavy_atoms": 36,
+      "murcko_scaffold": "O=C(Cc1cnc[nH]1)N[C@H]1C[C@H]2CC[C@]1(CS(=O)(=O)N1CCC3(CCc4ccccc43)CC1)C2",
+      "structure_conflict": "none",
+      "structure_conflict_basis": "Morgan(r=3) Tanimoto 0.082 to oxytocin, 0.143 to retosiban (all < 0.50); no shared Murcko scaffold",
+      "tanimoto_to_cocrystal": {
+        "oxytocin": 0.082,
+        "retosiban": 0.143
+      },
+      "expected_behavior": "Merck nonpeptide OXTR antagonist of the same programme as L-368,899 but a different compound. Independent of both co-crystal ligands.",
+      "counter_target_activity": "OXTR-preferring over V1aR.",
+      "citation": "Pettibone et al., Adv Exp Med Biol 395:601 (1995)."
+    },
+    {
+      "name": "WAY-267464",
+      "modality": "small_molecule",
+      "direction": "agonist",
+      "role": "nonpeptide_agonist",
+      "smiles": "CC1=C(C=CC(=C1)C(=O)N2CC3=C(NC4=CC=CC=C42)N(N=C3)C)CNC(=O)N5CCN(CC5)CC6=CC(=CC(=C6)O)O",
+      "inchikey": "HWPGRFRXZNLZEX-UHFFFAOYSA-N",
+      "pubchem_cid": 135506374,
+      "formula": "C32H35N7O4",
+      "mw": 581.68,
+      "heavy_atoms": 43,
+      "murcko_scaffold": "O=C(NCc1ccc(C(=O)N2Cc3cn[nH]c3Nc3ccccc32)cc1)N1CCN(Cc2ccccc2)CC1",
+      "structure_conflict": "none",
+      "structure_conflict_basis": "Morgan(r=3) Tanimoto 0.099 to oxytocin, 0.114 to retosiban (all < 0.50); no shared Murcko scaffold",
+      "tanimoto_to_cocrystal": {
+        "oxytocin": 0.099,
+        "retosiban": 0.114
+      },
+      "expected_behavior": "One of very few nonpeptide OXTR agonists. Structurally independent of both co-crystal ligands. ALSO A V1aR ANTAGONIST, which makes it a useful counter-screen probe but a poor clean OXTR control.",
+      "counter_target_activity": "V1aR antagonist -- substantial off-target activity.",
+      "citation": "Ring et al., Neuropharmacology 58:69 (2010); Hicks et al., J Neuroendocrinol 24:1012 (2012) on its V1aR activity."
+    },
+    {
+      "name": "TC OT 39",
+      "modality": "small_molecule",
+      "direction": "agonist",
+      "role": "nonpeptide_agonist",
+      "smiles": "CC1=C(C=CC(=C1)C(=O)N2CC3=C(NC4=CC=CC=C42)N(N=C3)C)CNC(=O)N5CCC[C@H]5C(=S)N6CCCN(CC6)C",
+      "inchikey": "KSNHHKZYKYNBEI-NDEPHWFRSA-N",
+      "pubchem_cid": 135413563,
+      "formula": "C32H40N8O2S",
+      "mw": 600.79,
+      "heavy_atoms": 43,
+      "murcko_scaffold": "O=C(c1ccc(CNC(=O)N2CCC[C@H]2C(=S)N2CCCNCC2)cc1)N1Cc2cn[nH]c2Nc2ccccc21",
+      "structure_conflict": "none",
+      "structure_conflict_basis": "Morgan(r=3) Tanimoto 0.119 to oxytocin, 0.119 to retosiban (all < 0.50); no shared Murcko scaffold",
+      "tanimoto_to_cocrystal": {
+        "oxytocin": 0.119,
+        "retosiban": 0.119
+      },
+      "expected_behavior": "Nonpeptide OXTR agonist. Structurally independent of both co-crystal ligands. Reported OXTR selectivity is modest; verify before relying on it.",
+      "counter_target_activity": "Cross-reactivity with vasopressin receptors reported.",
+      "citation": "Tocris/Bio-Techne compound TC OT 39; PubChem CID 135413563."
+    },
+    {
+      "name": "LIT-001",
+      "modality": "small_molecule",
+      "direction": "agonist",
+      "role": "nonpeptide_agonist",
+      "smiles": "CC1=C(C=CC(=C1)C(=O)N2CC3=C(NC4=CC=CC=C42)N(N=C3)C)CNC(=O)N5CCC[C@H]5C(=S)N(C)C",
+      "inchikey": "AOPORIRPXVMWSL-DEOSSOPVSA-N",
+      "pubchem_cid": 145711714,
+      "formula": "C28H33N7O2S",
+      "mw": 531.69,
+      "heavy_atoms": 38,
+      "murcko_scaffold": "O=C(NCc1ccc(C(=O)N2Cc3cn[nH]c3Nc3ccccc32)cc1)N1CCCC1",
+      "structure_conflict": "none",
+      "structure_conflict_basis": "Morgan(r=3) Tanimoto 0.124 to oxytocin, 0.120 to retosiban (all < 0.50); no shared Murcko scaffold",
+      "tanimoto_to_cocrystal": {
+        "oxytocin": 0.124,
+        "retosiban": 0.12
+      },
+      "expected_behavior": "Nonpeptide OXTR agonist with reported selectivity over V1aR; brain-penetrant, studied in social-behaviour models. The most useful independent agonist control available.",
+      "counter_target_activity": "Reported selective for OXTR over V1aR.",
+      "citation": "Frantz et al., J Med Chem 61:8670 (2018)."
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+# Labor induction and augmentation: a uterotonic with a predictable dose.
+#
+# THIS IS THE CLINICALLY MOTIVATING PROFILE AND IT IS NOT BENCHMARKABLE.
+# Both halves of that sentence matter, so this file states them together.
+#
+# The need is real: oxytocin is given to induce and augment labor, the effective
+# dose varies severalfold between patients, and overshooting is associated with
+# uterine hyperstimulation, fetal heart-rate changes, postpartum hemorrhage and
+# cesarean delivery. A Gq-preferring agonist with a narrower dose-response is
+# the thing worth designing.
+#
+# The data will not validate it. Public OXTR bioactivity is dominated by
+# antagonists; the nonpeptide agonists number a handful (WAY-267464, TC OT 39,
+# LIT-001), and pChEMBL aggregation discards mechanism. So there is no held-out
+# agonist series to rediscover.
+#
+# The pipeline therefore RUNS on this profile -- gates, applicability domain,
+# audit, triage, abstention, manifest -- and the report states that no
+# rediscovery number exists for it, instead of quoting one from the tocolytic
+# fold and letting the reader assume it transfers.
+
+name: labor_induction
+clinical_need: >-
+  A uterotonic for induction and augmentation of labor whose effective dose is
+  predictable between patients, so that achieving adequate contractions does not
+  require titrating into the range where hyperstimulation, fetal heart-rate
+  changes and postpartum hemorrhage become likely.
+direction: agonist
+status: design_only
+
+modalities: [small_molecule, peptide]
+
+counter_targets: [V1aR, V1bR, V2R]
+
+rediscovery_validation:
+  available: false
+  reason: >-
+    Public OXTR data cannot validate agonist design. The potent end of the
+    public small-molecule set is antagonist (the 2,5-diketopiperazine series),
+    known nonpeptide agonists number in the single digits, and pChEMBL values
+    aggregate pKi, pKd, pIC50 and pEC50 so that mechanism is averaged away.
+    There is no agonist series large enough to hold out.
+  direction_label_required: true
+  notes: >-
+    To make this profile benchmarkable, re-pull ChEMBL at assay level with
+    assay type and mechanism retained, then report how many compounds carry a
+    usable direction label. If that count is too small, say so and keep this
+    profile design-only. Until then every number this profile produces is a
+    design hypothesis awaiting assay, never a benchmark result.
+
+objectives:
+  - name: oxtr_affinity
+    weight: 0.45
+    goal: maximize
+    role: rank
+    note: >-
+      Predicted pActivity at OXTR. For this profile affinity is NOT efficacy:
+      the public labels mix binding constants with functional potencies, so a
+      high value here does not imply agonism.
+  - name: selectivity_margin_v1ar
+    weight: 0.35
+    goal: maximize
+    role: rank
+    note: >-
+      Weighted higher than in the tocolytic profile. Several known nonpeptide
+      OXTR agonists also hit V1aR, and V1aR agonism in myometrium and
+      vasculature is the off-target that would matter most in labor.
+  - name: synthetic_accessibility
+    weight: 0.20
+    goal: maximize
+    role: rank
+
+  # The Gq preference this profile is named for is the thing least able to rank.
+  - name: pathway_bias
+    role: flag
+    goal: maximize
+    validated: false
+    note: >-
+      Gq-over-beta-arrestin preference is the mechanistic hypothesis behind this
+      profile, and it is a FLAG, not a ranker. Report it with control
+      concordance (carbetocin should sit above oxytocin, which should sit above
+      atosiban) and label it unvalidated until assay. Ranking agonists by an
+      unvalidated bias score is how a shortlist acquires false confidence.
+  - name: direction_label
+    role: gate
+    goal: maximize
+    validated: false
+    note: >-
+      Gates out any molecule whose training support carries no agonist/antagonist
+      label. On the current public data this gate rejects effectively everything,
+      which is the correct and informative outcome.
+  - name: applicability_domain
+    role: gate
+    goal: maximize
+
+hard_gates:
+  small_molecule:
+    mw_max: 650.0
+    mw_min: 180.0
+    clogp_max: 5.5
+    hbd_max: 5
+    hba_max: 11
+    tpsa_max: 150.0
+    rotatable_bonds_max: 11
+    qed_min: 0.20
+    sascore_max: 6.0
+    pains: reject
+    brenk: reject
+    require_in_domain: true
+    require_direction_label: true
+  peptide:
+    length_max: 14
+    length_min: 6
+    protease_sites_max: 3
+    aggregation_proxy_max: 0.60
+    spps_cost_units_max: 20.0
+    require_cyclic: true
+    require_in_domain: true
+    require_direction_label: true
+
+controls:
+  small_molecule:
+    # The only structurally independent agonist controls that exist for OXTR.
+    # Two of the three have known vasopressin-receptor activity, which makes
+    # them useful counter-screen probes and poor clean OXTR controls -- there is
+    # no cleaner set available, and the report must not pretend otherwise.
+    none: [LIT-001, WAY-267464, TC OT 39]
+  peptide:
+    none: [barusiban]
+    cocrystal_active: [oxytocin]
+    scaffold_analog_of_cocrystal: [carbetocin, vasopressin]
+
+docking:
+  small_molecule:
+    backend: gnina
+    receptor_inactive: 6TPK
+    receptor_active: 7QVM
+    box_from: cocrystal_ligand_of_inactive
+    box_padding_angstrom: 4.0
+    box_min_size_angstrom: 22.0
+    exhaustiveness: 8
+    replicates: 5
+    seed: 42
+    note: >-
+      An agonist profile wants the ACTIVE state to matter, which makes the
+      box-on-pocket audit and the dual-state control gate load-bearing here in a
+      way they are not for an antagonist. Do not report a dual-state preference
+      this profile's controls have not earned.
+  peptide:
+    backend: none
+    reason: >-
+      Rigid-receptor docking is uncalibrated for ~1,000 Da cyclic peptides.
+      Switch to gnina_lowconf for flagged scores or complex_prediction when a
+      backend and GPU access exist.
+    alternatives: [gnina_lowconf, complex_prediction]
+
+audit:
+  box_on_pocket_max_angstrom: 5.0
+  conformer_replicates: 5
+  null_model_min_structures: 2
+  redock_rmsd_pass_angstrom: 2.0

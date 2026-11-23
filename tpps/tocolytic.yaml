@@ -1,0 +1,144 @@
+# Tocolytic: delay preterm labor by blocking the oxytocin receptor.
+#
+# This is the profile the bench can actually VALIDATE. The public OXTR
+# small-molecule data is dominated by antagonists -- the potent end is the
+# 2,5-diketopiperazine series of retosiban and epelsiban -- so held-out
+# rediscovery of OXTR binders is measurable here and nowhere else.
+#
+# Read `rediscovery_validation` and the note on the DKP fold before quoting any
+# number this profile produces.
+
+name: tocolytic
+clinical_need: >-
+  Delay preterm labor. Atosiban is licensed in the EU and not FDA-approved;
+  barusiban was more OXTR-selective and still failed to delay delivery, so
+  OXTR blockade alone has not been shown to work clinically. An oral,
+  OXTR-selective antagonist with a clean V1aR margin is the open question.
+direction: antagonist
+status: benchmarkable
+
+modalities: [small_molecule, peptide]
+
+# V1aR first: it drives vasoconstriction and is expressed in myometrium, so it
+# is the margin that matters clinically, not merely the nearest homolog.
+counter_targets: [V1aR, V1bR, V2R]
+
+rediscovery_validation:
+  available: true
+  reason: >-
+    The public Papyrus/ChEMBL OXTR set contains enough antagonist series with
+    ten or more members to hold out whole scaffolds, so recovery of held-out
+    actives is measurable.
+  direction_label_required: false
+  notes: >-
+    What is measured is rediscovery of OXTR BINDERS, not of antagonists.
+    pChEMBL aggregates pKi, pKd, pIC50 and pEC50, so mechanism is averaged away
+    unless assay-level records are re-pulled with direction retained. With
+    direction_label_required false this profile accepts binder rediscovery as
+    its benchmark, because for a blocker, affinity is most of the ask. Any
+    claim stronger than that needs the assay-level pull.
+
+objectives:
+  - name: oxtr_affinity
+    weight: 0.55
+    goal: maximize
+    role: rank
+    note: Predicted pActivity at OXTR, reported only with its interval and domain status.
+  - name: selectivity_margin_v1ar
+    weight: 0.30
+    goal: maximize
+    role: rank
+    note: >-
+      OXTR minus V1aR, in log units. Requires counter-screen predictions from
+      the SAME run id; a margin assembled from two runs is not a margin.
+  - name: synthetic_accessibility
+    weight: 0.15
+    goal: maximize
+    role: rank
+    note: Negated SAScore, so higher is easier to make.
+
+  # Bias is a flag, never a ranker. A bias model that mis-orders carbetocin and
+  # oxytocin -- the two ligands whose pathway behaviour is actually documented --
+  # cannot order a shortlist of agonists, whatever its reported accuracy.
+  - name: pathway_bias
+    role: flag
+    goal: maximize
+    validated: false
+    note: >-
+      Unvalidated until assay. Reported beside its control concordance, never
+      used to rank. For an antagonist profile it is informational only.
+
+  - name: applicability_domain
+    role: gate
+    goal: maximize
+    note: Out-of-domain queries abstain. An abstention is a result, not a gap.
+
+hard_gates:
+  small_molecule:
+    mw_max: 600.0
+    mw_min: 180.0
+    clogp_max: 5.5
+    hbd_max: 5
+    hba_max: 10
+    tpsa_max: 140.0
+    rotatable_bonds_max: 10
+    qed_min: 0.25
+    sascore_max: 6.0
+    pains: reject          # RDKit FilterCatalog PAINS_A/B/C
+    brenk: reject          # Brenk unstable/reactive/toxicophore alerts
+    require_in_domain: true
+  peptide:
+    # Lipinski and ADMET rules do not apply to a ~1,000 Da cyclic peptide and
+    # are deliberately absent rather than relaxed.
+    length_max: 14
+    length_min: 6
+    protease_sites_max: 3
+    aggregation_proxy_max: 0.60
+    spps_cost_units_max: 20.0
+    require_cyclic: true
+    require_in_domain: true
+
+# Controls are grouped by structure_conflict, and the PASS/FAIL verdict may rest
+# only on the 'none' group. The two receptor structures were solved around
+# retosiban (6TPK) and oxytocin (7QVM), so those two and their close analogs
+# cannot test whether the setup generalizes.
+controls:
+  small_molecule:
+    none: [cligosiban, nolasiban, "L-368,899", "L-367,773"]
+    cocrystal_inactive: [retosiban]
+    scaffold_analog_of_cocrystal: [epelsiban]
+  peptide:
+    none: [barusiban]
+    cocrystal_active: [oxytocin]
+    scaffold_analog_of_cocrystal: [atosiban, carbetocin, vasopressin]
+
+docking:
+  small_molecule:
+    backend: gnina
+    receptor_inactive: 6TPK
+    receptor_active: 7QVM
+    # The box is derived from the inactive co-crystal ligand at runtime, not
+    # typed in. A hard-coded centre is how a box ends up 35 A off the pocket.
+    box_from: cocrystal_ligand_of_inactive
+    box_padding_angstrom: 4.0
+    box_min_size_angstrom: 22.0
+    exhaustiveness: 8
+    replicates: 5
+    seed: 42
+  peptide:
+    # Rigid-receptor Vina-family scoring is not calibrated above ~1,000 Da.
+    # 'none' means dock() reports "not run" rather than returning a number
+    # nobody should trust. Switch to gnina_lowconf to get flagged scores, or to
+    # a complex-prediction backend once one is wired and GPU access exists.
+    backend: none
+    reason: >-
+      GNINA is rigid-receptor and uncalibrated for ~1,000 Da cyclic peptides.
+      Enumeration, gates, applicability domain and triage all run; docking does
+      not, and the report says so.
+    alternatives: [gnina_lowconf, complex_prediction]
+
+audit:
+  box_on_pocket_max_angstrom: 5.0
+  conformer_replicates: 5
+  null_model_min_structures: 2
+  redock_rmsd_pass_angstrom: 2.0

@@ -1,0 +1,65 @@
+# oxtr-design-bench -- conda spec for Linux and the cluster.
+#
+# WHY THE VERSIONS ARE EXACT
+#
+# Two of these libraries change results, not just interfaces:
+#
+#   rdkit         changes fingerprint bits between releases, so an applicability
+#                 domain measured under one version is not the same measurement
+#                 under another -- and the domain is what decides whether the
+#                 pipeline abstains.
+#   scikit-learn  changes predictions between minor versions.
+#
+# The run manifest records the installed version of each, and `oxtr-bench
+# manifest verify` reports when either has moved since a run. That check is only
+# worth anything if the declared environment is the built one, so these are
+# pinned rather than floated. Re-pin deliberately; a floating version is how a
+# result silently stops being reproducible.
+#
+# RE-PINNING: change a version here and regenerate any lock file in the same
+# commit.
+
+name: oxtr-design-bench
+channels:
+  - conda-forge
+  - nodefaults
+
+dependencies:
+  - python=3.11.9
+
+  # Core numerics
+  - numpy=1.26.4
+  - pandas=2.2.2
+  - scipy=1.13.1
+
+  # Results-affecting; see the note above
+  - rdkit=2024.03.5
+  - scikit-learn=1.5.1
+
+  - pyyaml=6.0.1
+
+  # matplotlib-base, not matplotlib: the full package pulls a GUI stack
+  # (pyqt -> qt-main -> two LLVM toolchains, several hundred MB) to support an
+  # interactive backend nothing here uses. Every plotting path sets Agg.
+  - matplotlib-base=3.8.4
+
+  - pytest=8.2.2
+  - pip=24.0
+
+  - pip:
+      # The package itself, in editable form.
+      - -e ..
+
+# NOT IN THIS FILE, DELIBERATELY
+#
+#   gnina     a static binary, installed by slurm/setup_gnina.sbatch rather than
+#             by conda. ITS LICENCE HAS NOT BEEN VERIFIED -- confirm the terms
+#             before depending on it. See NOTICE_TODO.md.
+#   drugex    optional, MIT-licensed (verified), only needed for generation,
+#             which is refused in benchmark mode. `pip install drugex`.
+#   fpocket   optional; predict_binding_box uses it when present and falls back
+#             to a lower-confidence method when it is not.
+#
+# No model weights are in this repo or this environment. Nothing here trains a
+# model; models are injected through the library API, and the manifest hashes
+# whatever is injected.

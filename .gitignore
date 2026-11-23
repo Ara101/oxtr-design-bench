@@ -1,0 +1,46 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Run outputs. Everything under out/ carries a run id and is reproducible from
+# the manifest; none of it belongs in git.
+out/
+runs/
+logs/
+*.log
+
+# Public data fetched at runtime. The provenance chain is the manifest's dataset
+# hash, not a committed copy -- see oxtr_design_bench/datasets/.
+cache/
+data/public/
+data/receptors/
+
+# Structures and model artifacts are never committed to this repo (see README,
+# "What this repo does not contain").
+*.cif
+*.pdb
+*.sdf
+*.sdf.gz
+*.pdbqt
+*.pkl
+*.mlp
+*.joblib
+*.pt
+*.pth
+*.onnx
+
+# Office formats are never committed here; reports are Markdown.
+*.pptx
+*.docx
+*.xlsx
+
+# Leak-check deny-list. Lives outside the repo; this is belt-and-braces.
+*denylist*
+oxtr_denylist.txt

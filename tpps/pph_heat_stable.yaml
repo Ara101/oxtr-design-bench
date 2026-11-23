@@ -1,0 +1,153 @@
+# Postpartum hemorrhage without a cold chain.
+#
+# Peptide-led, and the only profile with a clinical precedent for exactly the
+# property it optimises: heat-stable carbetocin was non-inferior to oxytocin for
+# preventing postpartum hemorrhage in the WHO CHAMPION trial and needs no
+# refrigeration. So the design question is not "does a heat-stable uterotonic
+# work" but "what else in this chemical space is stable, and can the bench tell".
+#
+# Like labor_induction this profile is design-only: it is an agonist profile, and
+# the public data carries no usable direction label. Unlike labor_induction its
+# SAR is peptide SAR, where leave-one-analog-out on published oxytocin-family
+# series is at least conceivable if enough points can be assembled -- so its
+# notes say what would have to be true for that to become a benchmark.
+
+name: pph_heat_stable
+clinical_need: >-
+  A uterotonic for preventing and treating postpartum hemorrhage that remains
+  potent without refrigeration, for settings where a cold chain cannot be
+  assumed. Heat-stable carbetocin is the precedent; the open question is the
+  rest of the accessible stability-potency space.
+direction: agonist
+status: design_only
+
+# Peptide first: this profile exists because of a peptide result, and the
+# stability levers (carba bridge for disulfide, protease-site removal,
+# non-natural residues) are peptide levers.
+modalities: [peptide, small_molecule]
+
+counter_targets: [V1aR, V1bR, V2R]
+
+rediscovery_validation:
+  available: false
+  reason: >-
+    An agonist profile on data with no direction label, as for labor_induction.
+    Additionally, published oxytocin-family peptide SAR is scattered across
+    papers in formats that are not assembled here, so leave-one-analog-out has
+    no corpus to run on yet.
+  direction_label_required: true
+  notes: >-
+    This is the profile most likely to become benchmarkable, and the cheapest
+    route is a curated oxytocin-analog SAR table with position-wise
+    substitutions and measured potencies. If such a table reaches ten or more
+    analogs sharing a measurement basis, leave-one-analog-out becomes
+    meaningful and this profile can be promoted. Nothing about thermal
+    stability itself is validatable here: the gates below are PROXIES
+    (bridge chemistry, protease-site count), not predictions of shelf life,
+    and the report must label them that way.
+
+objectives:
+  - name: oxtr_affinity
+    weight: 0.40
+    goal: maximize
+    role: rank
+  - name: ambient_stability_proxy
+    weight: 0.30
+    goal: maximize
+    role: rank
+    validated: false
+    note: >-
+      A PROXY, not a prediction: carba-bridge over disulfide, fewer protease
+      cleavage sites, no free cysteine. Carbetocin's carba bridge is the reason
+      it tolerates ambient storage, so the proxy has a mechanistic basis -- but
+      it has never been fitted to measured stability data and must not be
+      reported as predicted shelf life.
+  - name: synthesis_cost
+    weight: 0.30
+    goal: minimize
+    role: rank
+    note: >-
+      SPPS cost proxy: chain length, non-natural residue count, cyclisation
+      step. A cold-chain-free drug that costs more than the cold chain has
+      missed its own point.
+
+  - name: pathway_bias
+    role: flag
+    goal: maximize
+    validated: false
+    note: >-
+      Carbetocin's Gq preference is the documented case the bias model gets
+      wrong, so for this profile the flag's control concordance is itself the
+      headline number.
+  - name: direction_label
+    role: gate
+    goal: maximize
+    validated: false
+  - name: applicability_domain
+    role: gate
+    goal: maximize
+
+hard_gates:
+  peptide:
+    length_max: 12
+    length_min: 7
+    protease_sites_max: 2          # tighter than the other profiles, by design
+    aggregation_proxy_max: 0.50
+    spps_cost_units_max: 16.0
+    require_cyclic: true
+    require_in_domain: true
+    require_direction_label: true
+    forbid_free_cysteine: true     # oxidation is a shelf-life failure mode
+    prefer_non_disulfide_bridge: true
+  small_molecule:
+    mw_max: 650.0
+    mw_min: 180.0
+    clogp_max: 5.5
+    hbd_max: 5
+    hba_max: 11
+    tpsa_max: 150.0
+    rotatable_bonds_max: 11
+    qed_min: 0.20
+    sascore_max: 6.0
+    pains: reject
+    brenk: reject
+    require_in_domain: true
+    require_direction_label: true
+
+controls:
+  peptide:
+    none: [barusiban]
+    cocrystal_active: [oxytocin]
+    # Carbetocin is the clinical precedent for this profile AND an oxytocin
+    # backbone analog, so it is the reference the profile is built around and
+    # cannot be a test of generalization. Both facts, recorded in one place.
+    scaffold_analog_of_cocrystal: [carbetocin, vasopressin]
+  small_molecule:
+    none: [LIT-001, WAY-267464, TC OT 39]
+
+docking:
+  peptide:
+    backend: none
+    reason: >-
+      Rigid-receptor docking is uncalibrated for this size class. For a
+      peptide-led profile that is a real limitation, not a formality: triage
+      here rests on gates, applicability domain and the stability proxy, with no
+      structural term at all. Switch to complex_prediction once a backend and
+      GPU access exist.
+    alternatives: [complex_prediction, gnina_lowconf]
+  small_molecule:
+    backend: gnina
+    receptor_inactive: 6TPK
+    receptor_active: 7QVM
+    box_from: cocrystal_ligand_of_inactive
+    box_padding_angstrom: 4.0
+    box_min_size_angstrom: 22.0
+    exhaustiveness: 8
+    replicates: 5
+    seed: 42
+
+audit:
+  box_on_pocket_max_angstrom: 5.0
+  conformer_replicates: 5
+  null_model_min_structures: 2
+  redock_rmsd_pass_angstrom: 2.0
