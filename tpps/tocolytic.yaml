@@ -59,6 +59,8 @@ objectives:
     goal: maximize
     tier: A
     role: rank
+    applies_to: [small_molecule]
+    hard: false
     source: "Bickerton et al., Nat Chem 4:90-98 (2012)"
     note: >-
       QED is itself a desirability aggregation over eight properties fitted to
@@ -78,6 +80,8 @@ objectives:
     goal: minimize
     tier: A
     role: rank
+    applies_to: [small_molecule]
+    hard: false
     source: "Ertl & Schuffenhauer, J Cheminform 1:8 (2009)"
     note: Lower SAScore is easier to make; the scale runs 1 (easy) to 10 (hard).
     desirability:
@@ -94,6 +98,8 @@ objectives:
     goal: maximize
     tier: A
     role: rank
+    applies_to: [small_molecule]
+    hard: false
     source: "Delaney, J Chem Inf Comput Sci 44:1000-1005 (2004)"
     note: >-
       ESOL log S. Tier A rather than B because it is an empirical model with a
@@ -112,6 +118,8 @@ objectives:
     goal: maximize
     tier: A
     role: rank
+    applies_to: [small_molecule]
+    hard: false
     source: "Veber et al., J Med Chem 45:2615-2623 (2002)"
     note: >-
       TPSA, as the single property Veber found to separate oral bioavailability.
@@ -206,6 +214,14 @@ objectives:
       per molecule.
 
 ranking:
+  # Soft terms (hard: false) are preferences, not requirements. The requirements
+  # are already hard gates (hard_gates: qed_min, sascore_max, tpsa_max and so on),
+  # so a desirability of 0 on a preference lowers the score without ending it.
+  # The floor is a judgement, not a measurement: 0.05 means a molecule at the
+  # floor on one term still scores as if that term were 5% desirable. It was
+  # fixed before the candidates were re-ranked, and tests/test_soft_floor.py
+  # checks how far the order moves between 0.01 and 0.20.
+  soft_floor: 0.05
   # Two rankings, reported together. Where they disagree, that disagreement is
   # the finding: a molecule high by desirability but on a deep Pareto front is a
   # weighting artifact.

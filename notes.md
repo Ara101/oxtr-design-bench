@@ -4,11 +4,22 @@ Working notes for the evidence-tiered ranking redesign. Branch: `notes/ranking-r
 
 ## What this branch changes compared with `main`
 
-- **Base:** `origin/main` at `26f9476` ("Consolidate the README and record one public-string exception"), fetched 2026-12-05. The branch was created from `a8843ba` and was fast-forwarded to `26f9476`, picking up the licence, README, release-record and leak-check changes that landed on main in between. The branch has no commits of its own.
-- **Differences from main:** (1) this file, `notes.md`. (2) One added subsection in `README.md`, "Three ranking procedures side by side" (a table plus a figure), placed after "What the ranking redesign changes". (3) A new figure, `docs/figures/ranking-comparison-three-way.svg`, modelled on main's `ranking-comparison.svg`; its first two rows reuse main's measured numbers and its third row is a dashed outline because the proposal has not been run. Nothing else in the README was touched. Once committed, `git diff origin/main --stat` lists all three files.
-- **Not changed:** no code, tests, profiles (`tpps/*.yaml`), data, `AGENTS.md` or `verdict.md`. Nothing here alters the ranking that main produces. The 0 of 50 in-domain, 33 tied and Spearman -0.035 figures quoted in these notes match main's `AGENTS.md` as of `26f9476`.
-- **Proposals versus implemented:** sections H (design decisions), I (label rules) and J (validation plan) are proposals. Main does not implement them yet.
-- **Check it yourself:** `git fetch origin && git diff --stat origin/main...notes/ranking-redesign` lists exactly `README.md`, `notes.md` and `docs/figures/ranking-comparison-three-way.svg`.
+- **Base:** `origin/main` at `26f9476` ("Consolidate the README and record one public-string exception"), fetched 2026-12-05. The branch has been fast-forwarded to it. Everything below is on top of that commit.
+- **Code (new behaviour, all optional per profile):**
+  - `oxtr_design_bench/tpp.py`: an objective may declare `applies_to` (modalities its thresholds were derived for) and `hard` (default true). `ranking.soft_floor` is required whenever any ranking objective is soft, and must lie strictly between 0 and 1. `TPP.applicable()` and `TPP.soft_floor` expose them.
+  - `oxtr_design_bench/triage/evidence.py`: a molecule outside an objective's `applies_to` gets effective tier `NA` on it. That is not a demotion and not a score of 0, and nothing is borrowed. A molecule with no applicable objective abstains and says why. Soft objectives are lifted to the floor in both the point score and the Monte-Carlo stability draws; hard objectives still eliminate on 0. The report lists `not_applicable` and `soft_floor_applied_to` per molecule and adds messages for both, and for ranked molecules scored on different numbers of objectives.
+  - `oxtr_design_bench/compare.py`: tells the ranker the 50 candidates are small molecules.
+  - `oxtr_design_bench/triage/control_check.py` (new): ranks the 14 named controls under a profile, computing the same four properties for peptides and small molecules alike, so that only `applies_to` can make a peptide not applicable.
+  - `tpps/labor_induction.yaml`, `tocolytic.yaml`, `pph_heat_stable.yaml`: the four oral ranking terms are `applies_to: [small_molecule]`, `hard: false`, with `ranking.soft_floor: 0.05`. Weights, thresholds and gates are unchanged. For `pph_heat_stable` the same four terms apply to its small molecules only; the peptide-specific objectives for that profile do not exist yet and are not invented here.
+- **Tests:** `tests/test_tpp.py`, `tests/test_evidence_ranking.py` and the new `tests/test_soft_floor.py` add 31 tests. The offline suite is 214 passed (183 on main).
+- **Docs:** this file, the README subsection "Three ranking procedures side by side", and `docs/figures/ranking-comparison-three-way.svg`.
+- **Measured effect:**
+  - **The 50 candidates: no change.** Compared with main's `compare` output, 0 of 50 differ in desirability, rank or Pareto front. They are all small molecules and none has a zero. Still 0 of 50 in the affinity domain, 33 tied, rho = -0.035. The soft floor never fires on them.
+  - **The 14 controls:** with the rules stripped from the profile, all five peptides (oxytocin, carbetocin, atosiban, barusiban, vasopressin) score 0 and tie at rank 10. With the rules, they abstain as not applicable, and the nine small-molecule controls are ranked. Moving the floor between 0.01 and 0.20 leaves the top six unchanged; TC OT 39 and L-368,899 swap at 0.20 (`tests/test_soft_floor.py`).
+- **Not implemented (still proposals):** calibrated prediction intervals (H3), the direction-label rules (I), the validation plan (J), thresholds for non-oral drugs (K). Peptides therefore abstain on the oral terms and have nothing else to be ranked on; that is a gap, not a result.
+- **Not changed:** data, `AGENTS.md`, `verdict.md`, the gates, the weights, the thresholds. The shipped candidate outputs are not regenerated because they do not change.
+- **Caveat on the floor:** 0.05 is a judgement. It was chosen before looking at where the controls fall, and its reach is tested, but it has no empirical basis.
+- **Check it yourself:** `git fetch origin && git diff --stat origin/main...notes/ranking-redesign`, then `python3 -m pytest -m "not network"` and `python3 -m oxtr_design_bench.triage.control_check --tpp tpps/labor_induction.yaml`.
 
 ## Caveat: disagreement is not improvement
 
@@ -130,15 +141,15 @@ I found **no study reporting phase-transition success rates specifically for lab
 - **Willets et al. (PMC5419184).** Snippet. Knocking down GRK6 largely prevented oxytocin-induced receptor desensitization in human myometrial cells.
 - **GRK6-knockout mouse study (PMC4814475).** Snippet. Enhanced uterine contractility and term stillbirth. Safety caution: removing desensitization entirely is not automatically safe.
 
-### H. Proposed design decisions (pending sign-off)
+### H. Design decisions (1 and 2 implemented on this branch; 3 still a proposal)
 
-1. **Separate scoring categories; thresholds only apply to the class they were derived from.**
+1. **Separate scoring categories; thresholds only apply to the class they were derived from.** *Implemented:* `applies_to`, tier `NA`, abstention with a reason.
    - Oral small molecules: QED, SAscore, ESOL solubility and TPSA-shape, as in `labor_induction.yaml`. All four come from oral small-molecule data.
    - Peptides and other non-oral drugs: not scored on those four terms. Reported as "not applicable", not 0, until thresholds with a citation exist. Their own hard gates (length, protease sites and so on) stay.
    - Basis: QED's authors say other routes need new reference sets (entry 1).
    - Evidence from my run: the same four terms gave 0 to oxytocin, carbetocin, atosiban, barusiban and vasopressin.
-2. **Zero policy.** A zero eliminates a molecule only for a hard requirement with evidence behind it. Soft preferences use a floor above zero, or an additive score (CNS MPO precedent, entry 2). Separating categories fixes misapplied thresholds; it does not by itself fix zeros inside the oral class.
-3. **OXTR-specific evidence ranks only inside the domain, with a calibrated interval; otherwise the molecule abstains** (entries 10-12). Drug-likeness stays as a soft term.
+2. **Zero policy.** *Implemented:* `hard`, `ranking.soft_floor`, floors in score and stability. A zero eliminates a molecule only for a hard requirement with evidence behind it. Soft preferences use a floor above zero, or an additive score (CNS MPO precedent, entry 2). Separating categories fixes misapplied thresholds; it does not by itself fix zeros inside the oral class.
+3. **Not implemented.** OXTR-specific evidence ranks only inside the domain, with a calibrated interval; otherwise the molecule abstains** (entries 10-12). Drug-likeness stays as a soft term.
 
 ### I. Rules for any new direction labels (agonist or antagonist)
 

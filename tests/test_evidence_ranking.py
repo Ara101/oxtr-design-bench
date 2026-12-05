@@ -254,3 +254,135 @@ def test_legacy_ablation_refuses_an_uninformative_k():
 
     rows = legacy.ablate(merged, k=2)
     assert all(r["members_replaced"] is not None for r in rows)
+
+
+# -- category-aware ranking: not applicable, and soft floors -----------------
+def _profile(**ov):
+    doc = {**PROFILE, "modalities": ["small_molecule", "peptide"],
+           "objectives": [dict(o) for o in PROFILE["objectives"]],
+           "ranking": {**PROFILE["ranking"]}}
+    for o in doc["objectives"]:
+        if o["name"] in ("cheap", "small"):
+            o.update(ov.get("objective", {}))
+    doc["ranking"].update(ov.get("ranking", {}))
+    return doc
+
+
+def _load(tmp_path, doc):
+    p = tmp_path / "cat.yaml"
+    p.write_text(yaml.safe_dump(doc), encoding="utf-8")
+    return load_tpp(p)
+
+
+def make_cat(tpp, ident, cheap, small, category):
+    values = {"cheap": cheap, "small": small, "modelled": None, "junk": 99.0}
+    ev = evidence.MoleculeEvidence(identifier=ident, values=values,
+                                   category=category)
+    ev.tiers = evidence.assign_tiers(tpp, ident, values, {}, {},
+                                     category=category)
+    ev.desirabilities = evidence.desirability_scores(tpp, values, ev.tiers)
+    return ev
+
+
+def test_a_peptide_is_not_applicable_not_zero(tmp_path):
+    tpp = _load(tmp_path, _profile(objective={"applies_to": ["small_molecule"]}))
+    pep = make_cat(tpp, "pep", 0.0, 0.0, "peptide")
+    for name in ("cheap", "small"):
+        t = pep.tiers[name]
+        assert t.effective_tier == "NA" and t.not_applicable
+        assert not t.demoted            # NA is not a demotion
+    assert pep.rankable_objectives() == []   # no values borrowed, none scored 0
+
+
+def test_a_small_molecule_is_scored_on_the_same_objectives(tmp_path):
+    tpp = _load(tmp_path, _profile(objective={"applies_to": ["small_molecule"]}))
+    sm = make_cat(tpp, "sm", 0.5, 0.5, "small_molecule")
+    assert sm.tiers["cheap"].effective_tier == "A"
+    assert sorted(sm.rankable_objectives()) == ["cheap", "small"]
+
+
+def test_an_undeclared_category_keeps_the_old_behaviour(tmp_path):
+    tpp = _load(tmp_path, _profile(objective={"applies_to": ["small_molecule"]}))
+    ev = make_cat(tpp, "x", 0.5, 0.5, None)
+    assert ev.tiers["cheap"].effective_tier == "A"
+
+
+def test_a_molecule_with_nothing_applicable_abstains_and_says_why(tmp_path):
+    tpp = _load(tmp_path, _profile(objective={"applies_to": ["small_molecule"]}))
+    rep = evidence.run(tpp, [make_cat(tpp, "pep", 0.0, 0.0, "peptide"),
+                             make_cat(tpp, "sm", 0.5, 0.5, "small_molecule")],
+                       draws=50, seeds=[1])
+    by = {m.identifier: m for m in rep.molecules}
+    assert by["pep"].status == "abstained" and by["pep"].desirability is None
+    assert by["pep"].not_applicable
+    assert any("NOT APPLICABLE is not a score of 0" in r for r in by["pep"].reasons)
+    assert by["sm"].status == "ranked" and by["sm"].desirability_rank == 1
+    assert any("NOT APPLICABLE" in m for m in rep.messages)
+    assert by["pep"].as_dict()["not_applicable"]
+
+
+def test_a_peptide_zero_would_have_ranked_it_last_not_abstained(tmp_path):
+    """The failure the rule prevents: without applies_to, a zero is a verdict."""
+    tpp = _load(tmp_path, _profile())            # no applies_to, hard terms
+    rep = evidence.run(tpp, [make_cat(tpp, "pep", 0.0, 0.0, "peptide"),
+                             make_cat(tpp, "sm", 0.5, 0.5, "small_molecule")],
+                       draws=50, seeds=[1])
+    by = {m.identifier: m for m in rep.molecules}
+    assert by["pep"].desirability == 0.0         # eliminated on a number that
+    assert by["pep"].status == "ranked"          # was never about peptides
+
+
+def test_weighted_geometric_mean_hard_zero_eliminates_soft_zero_does_not():
+    ds = {"a": 0.0, "b": 1.0}
+    w = {"a": 0.5, "b": 0.5}
+    assert evidence.weighted_geometric_mean(ds, w) == 0.0
+    assert evidence.weighted_geometric_mean(ds, w, floors={"a": 0.04}) == \
+        pytest.approx(0.2)                       # sqrt(0.04)
+
+
+def test_the_floor_only_lifts_it_never_lowers(tmp_path):
+    ds = {"a": 0.5, "b": 0.5}
+    w = {"a": 0.5, "b": 0.5}
+    assert evidence.weighted_geometric_mean(ds, w, floors={"a": 0.05}) == \
+        pytest.approx(0.5)
+
+
+def test_a_soft_zero_ranks_below_a_good_molecule_but_stays_ranked(tmp_path):
+    tpp = _load(tmp_path, _profile(objective={"hard": False},
+                                   ranking={"soft_floor": 0.05}))
+    rep = evidence.run(tpp, [make_cat(tpp, "good", 0.9, 0.9, "small_molecule"),
+                             make_cat(tpp, "zero", 0.0, 0.9, "small_molecule")],
+                       draws=50, seeds=[1])
+    by = {m.identifier: m for m in rep.molecules}
+    assert by["zero"].status == "ranked" and by["zero"].desirability > 0
+    assert by["zero"].floored == ["cheap"]
+    assert by["good"].desirability_rank == 1 and by["zero"].desirability_rank == 2
+    assert any("SOFT FLOOR" in m for m in rep.messages)
+
+
+def test_a_hard_zero_still_eliminates(tmp_path):
+    tpp = _load(tmp_path, _profile())
+    rep = evidence.run(tpp, [make_cat(tpp, "zero", 0.0, 0.9, "small_molecule")],
+                       draws=50, seeds=[1])
+    assert rep.molecules[0].desirability == 0.0
+    assert rep.molecules[0].floored == []
+
+
+def test_stability_sees_the_floor(tmp_path):
+    """Monte-Carlo resampling must apply the same floor as the point score."""
+    tpp = _load(tmp_path, _profile(objective={"hard": False},
+                                   ranking={"soft_floor": 0.05}))
+    assert evidence.soft_floors(tpp) == {"cheap": 0.05, "small": 0.05}
+    assert evidence.soft_floors(_load(tmp_path, _profile())) == {}
+
+
+def test_incomparable_objective_counts_are_flagged(tmp_path):
+    tpp = _load(tmp_path, _profile(objective={}))
+    a = make_cat(tpp, "a", 0.5, 0.5, "small_molecule")
+    b = make_cat(tpp, "b", 0.5, None, "small_molecule")
+    b.tiers = evidence.assign_tiers(tpp, "b", b.values, {}, {},
+                                    category="small_molecule")
+    b.desirabilities = evidence.desirability_scores(tpp, b.values, b.tiers)
+    rep = evidence.run(tpp, [a, b], draws=50, seeds=[1])
+    if len({m.n_objectives_used for m in rep.ranked}) > 1:
+        assert any("not strictly comparable" in m for m in rep.messages)

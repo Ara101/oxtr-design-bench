@@ -56,8 +56,16 @@ class TierAssignment:
     reason: str = ""
 
     @property
+    def not_applicable(self) -> bool:
+        """The objective's thresholds were not derived for this molecule's class."""
+        return self.effective_tier == "NA"
+
+    @property
     def demoted(self) -> bool:
-        return self.effective_tier != self.declared_tier
+        # NOT APPLICABLE is not a demotion: nothing was downgraded, the objective
+        # simply does not speak about this class of molecule.
+        return (self.effective_tier != self.declared_tier
+                and not self.not_applicable)
 
     def as_dict(self) -> dict[str, Any]:
         return {"objective": self.objective, "declared_tier": self.declared_tier,
@@ -76,6 +84,9 @@ class MoleculeEvidence:
     desirabilities: dict[str, float | None] = field(default_factory=dict)
     gate_failures: tuple[str, ...] = ()
     flags: dict[str, Any] = field(default_factory=dict)
+    # Modality of the molecule ("small_molecule" or "peptide"). None means the
+    # caller did not declare one, and every objective is treated as applicable.
+    category: str | None = None
 
     @property
     def gated_out(self) -> bool:
@@ -88,6 +99,9 @@ class MoleculeEvidence:
 
     def demotions(self) -> list[TierAssignment]:
         return [t for t in self.tiers.values() if t.demoted]
+
+    def not_applicable(self) -> list[TierAssignment]:
+        return [t for t in self.tiers.values() if t.not_applicable]
 
 
 @dataclass
@@ -102,6 +116,8 @@ class RankedMolecule:
     status: str = "ranked"              # ranked | abstained | gated_out
     reasons: list[str] = field(default_factory=list)
     demoted: list[str] = field(default_factory=list)
+    not_applicable: list[str] = field(default_factory=list)
+    floored: list[str] = field(default_factory=list)
     flags: dict[str, Any] = field(default_factory=dict)
 
     def as_dict(self) -> dict[str, Any]:
@@ -116,6 +132,8 @@ class RankedMolecule:
             "rank_interval": (list(self.rank_interval) if self.rank_interval
                               else None),
             "tier_demotions": self.demoted,
+            "not_applicable": self.not_applicable,
+            "soft_floor_applied_to": self.floored,
             "flags": self.flags,
             "reasons": self.reasons,
         }
@@ -175,9 +193,15 @@ class EvidenceRankingReport:
 def assign_tiers(tpp, identifier: str,
                  values: dict[str, float | None],
                  in_domain: dict[str, bool | None],
-                 intervals: dict[str, tuple[float, float] | None] | None = None
+                 intervals: dict[str, tuple[float, float] | None] | None = None,
+                 category: str | None = None
                  ) -> dict[str, TierAssignment]:
     """Decide each objective's EFFECTIVE tier for one molecule.
+
+    Before any tier is considered, an objective whose thresholds were derived for
+    another modality (``applies_to``) is NOT APPLICABLE ("NA") to this molecule.
+    That is neither a score of 0 nor a demotion, and the molecule is not scored
+    on a borrowed threshold.
 
     The two demotion rules, both per molecule:
       * a Tier B objective whose query is out of the model's domain becomes C;
@@ -188,6 +212,12 @@ def assign_tiers(tpp, identifier: str,
     out: dict[str, TierAssignment] = {}
     for obj in tpp.objectives:
         declared = obj.tier
+        if obj.applies_to and category is not None and category not in obj.applies_to:
+            out[obj.name] = TierAssignment(
+                obj.name, declared, "NA",
+                f"thresholds derived for {', '.join(obj.applies_to)}; this "
+                f"molecule is {category}")
+            continue
         if declared == "A":
             out[obj.name] = TierAssignment(obj.name, "A", "A",
                                            "deterministic or published error")
@@ -240,8 +270,8 @@ def geometric_mean(ds: Sequence[float]) -> float:
     return float(np.exp(np.log(arr).mean()))
 
 
-def weighted_geometric_mean(ds: dict[str, float], weights: dict[str, float]
-                            ) -> float:
+def weighted_geometric_mean(ds: dict[str, float], weights: dict[str, float],
+                            floors: dict[str, float] | None = None) -> float:
     """Derringer-Suich with per-objective weights as exponents.
 
     Weights still appear -- a desirability aggregation is not weight-free -- but
@@ -249,15 +279,28 @@ def weighted_geometric_mean(ds: dict[str, float], weights: dict[str, float]
     thresholds, and a zero still eliminates. That is a much weaker dependence
     than a linear composite over raw, differently-scaled predictions, and the
     Pareto ranking beside it needs no weights at all.
+
+    ``floors`` maps a SOFT objective to the lowest desirability it may
+    contribute. A soft term then lowers the score without ending it; a hard
+    objective (absent from ``floors``) still eliminates on a zero.
     """
     names = [n for n in ds if n in weights and weights[n] > 0]
     if not names:
         return 0.0
-    vals = np.asarray([ds[n] for n in names], dtype=float)
+    floors = floors or {}
+    vals = np.asarray([max(ds[n], floors.get(n, 0.0)) for n in names], dtype=float)
     w = np.asarray([weights[n] for n in names], dtype=float)
     if (vals <= 0).any():
         return 0.0
     return float(np.exp((w * np.log(vals)).sum() / w.sum()))
+
+
+def soft_floors(tpp) -> dict[str, float]:
+    """Floor per soft ranking objective; empty when the profile has none."""
+    floor = tpp.soft_floor
+    if floor is None:
+        return {}
+    return {o.name: floor for o in tpp.rank_objectives if not o.hard}
 
 
 def pareto_fronts(points: np.ndarray) -> np.ndarray:
@@ -311,6 +354,7 @@ def rank_stability(base_d: dict[str, dict[str, float]],
     rng = np.random.default_rng(seed)
     names = sorted(base_d)
     weights = {o.name: o.weight for o in tpp.rank_objectives}
+    floors = soft_floors(tpp)
     counts = {m: {int(k): 0 for k in ks} for m in names}
     ranks: dict[str, list[int]] = {m: [] for m in names}
 
@@ -320,7 +364,7 @@ def rank_stability(base_d: dict[str, dict[str, float]],
             ds = dict(base_d[m])
             for obj, (lo, hi) in uncertain.get(m, {}).items():
                 ds[obj] = float(rng.uniform(lo, hi))
-            scores.append(weighted_geometric_mean(ds, weights))
+            scores.append(weighted_geometric_mean(ds, weights, floors))
         order = np.argsort(-np.asarray(scores), kind="stable")
         for pos, i in enumerate(order, 1):
             m = names[i]
@@ -358,12 +402,15 @@ def run(tpp,
     rep.objectives_used = [o.name for o in tpp.rank_objectives]
     rep.tier_c_excluded = [o.name for o in tpp.tier_c_objectives]
     weights = {o.name: o.weight for o in tpp.rank_objectives}
+    floors = soft_floors(tpp)
 
     # -- per-molecule classification ---------------------------------------
     rankable: list[MoleculeEvidence] = []
     for ev in evidence:
         m = RankedMolecule(identifier=ev.identifier, flags=dict(ev.flags))
         m.demoted = [f"{t.objective}: B->C ({t.reason})" for t in ev.demotions()]
+        m.not_applicable = [f"{t.objective}: {t.reason}"
+                            for t in ev.not_applicable()]
         if ev.gated_out:
             m.status = "gated_out"
             m.reasons.append("hard gate: " + ", ".join(ev.gate_failures))
@@ -376,6 +423,12 @@ def run(tpp,
                 "no objective reaches Tier A or B with a usable value, so there "
                 "is nothing this molecule can be ranked on")
             m.reasons.extend(m.demoted)
+            if m.not_applicable:
+                m.reasons.append(
+                    "NOT APPLICABLE is not a score of 0: the ranking terms were "
+                    "derived for another class of molecule, and none were "
+                    "borrowed for this one")
+                m.reasons.extend(m.not_applicable)
             rep.molecules.append(m)
             continue
         m.n_objectives_used = len(usable)
@@ -414,7 +467,9 @@ def run(tpp,
         if unc:
             uncertain[ev.identifier] = unc
         m = by_id[ev.identifier]
-        m.desirability = round(weighted_geometric_mean(ds, weights), 6)
+        m.floored = sorted(n for n, d in ds.items()
+                           if n in floors and d < floors[n])
+        m.desirability = round(weighted_geometric_mean(ds, weights, floors), 6)
 
     ordered = sorted((m for m in rep.molecules if m.desirability is not None),
                      key=lambda m: (-m.desirability, m.identifier))
@@ -505,6 +560,26 @@ def run(tpp,
             + ". A molecule high by desirability but on a deep front owes its "
               "position to the weights, not to dominance. Treat it as a "
               "weighting artifact.")
+
+    n_na = sum(1 for m in rep.molecules if m.not_applicable)
+    if n_na:
+        rep.messages.append(
+            f"NOT APPLICABLE: {n_na} of {rep.n_input} molecules fall outside the "
+            f"class some ranking objective's thresholds were derived for. They "
+            f"are not scored 0 on it and not scored on a borrowed threshold.")
+    n_floored = sum(1 for m in rep.ranked if m.floored)
+    if n_floored:
+        rep.messages.append(
+            f"SOFT FLOOR: {n_floored} of {len(rep.ranked)} ranked molecules had a "
+            f"soft objective lifted to the floor of {tpp.soft_floor} instead of "
+            f"eliminating them. The floor is a declared judgement; check that the "
+            f"order does not depend on it.")
+    used = {m.n_objectives_used for m in rep.ranked}
+    if len(used) > 1:
+        rep.messages.append(
+            "Ranked molecules were scored on different numbers of objectives "
+            f"({sorted(used)}), so their desirabilities are not strictly "
+            "comparable. Read the order across categories with that in mind.")
 
     n_demoted = sum(1 for m in rep.molecules if m.demoted)
     if n_demoted:
