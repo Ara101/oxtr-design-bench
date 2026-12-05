@@ -317,43 +317,26 @@ documents the retrospective analysis and the exploratory change to top-10 ablati
 
 ### Three ranking procedures side by side
 
-> **Branch note (`notes/ranking-redesign`).** The third column is code and tests on this
-> branch only; main does not have it. It implements two of the three proposals in
-> [notes.md](notes.md) section H (scoring categories, and a zero policy). It does **not**
-> implement calibrated prediction intervals. For the 50 candidates it changes nothing
-> (0 of 50 differ in score, rank or Pareto front from the evidence-tiered ranking), because
-> they are all small molecules and none has a zero. Nothing here shows any ranking
-> is better; no measured OXTR activity exists for the 50 candidates.
+> **Branch note (`notes/ranking-redesign`).** The third column is code on this branch
+> only. On the 50 candidates it gives the same result as the evidence-tiered ranking.
+> No measured OXTR activity exists for them, so none of the three is shown to be better.
 
 ![The same 50 candidates under the legacy fixed-weight composite (50 distinct ranks), the evidence-tiered ranking (33 tied at rank 1, none of the 50 inside any applicability domain) and the domain-aware ranking on this branch, which is identical to the evidence-tiered ranking for these 50](docs/figures/ranking-comparison-three-way.svg)
 
-All three rows are measured. Reproduce them with `python3 -m oxtr_design_bench.cli compare`;
-the controls result below comes from `python3 -m oxtr_design_bench.triage.control_check --tpp tpps/labor_induction.yaml`.
-
-| | **Legacy fixed-weight composite** (original shortlist) | **Evidence-tiered ranking** (on main) | **Domain-aware ranking** (this branch) |
+| | **Legacy fixed-weight composite** | **Evidence-tiered ranking** (on main) | **Domain-aware ranking** (this branch) |
 |---|---|---|---|
-| Method | Fixed-weight sum of six min-max-normalised terms | Evidence tiers; weighted geometric-mean desirability; Pareto sorting; Monte-Carlo rank stability | Same machinery, plus scoring categories (`applies_to`) and a soft-term floor (`hard: false`, `ranking.soft_floor`) |
-| Terms that rank | OXTR affinity 2.0, Gq-bias 2.0, vasopressin selectivity 1.5, QED 1.0, RL score 1.0, SAscore 0.5 | QED 0.30, synthesizability 0.25, solubility (ESOL) 0.20, oral-absorption shape (TPSA) 0.25 | The same four, declared `applies_to: [small_molecule]` |
-| Affinity, bias, selectivity | Carry 5.5 of 8.0 total weight | Flags with zero weight (affinity Tier B; bias and selectivity Tier C) | Same as main |
-| Applicability domain | Not checked | Gate; per-molecule tiering | Same as main. A calibrated interval per prediction is **not** implemented |
-| Peptides and non-oral drugs | Scored like everything else | Scored on the oral-drug thresholds: all five peptide controls score 0 | **Not applicable** on the four oral terms, so they abstain; they are not scored 0 and not scored on a borrowed threshold. Their own hard gates stay. Sourced non-oral thresholds do not exist yet |
-| A score of 0 | A normalised term at its minimum lowers the sum | Eliminates the molecule | Eliminates only for a `hard` objective. The four oral terms are `hard: false`, so a 0 is lifted to a declared floor of 0.05 and the molecule stays ranked, flagged |
-| Ties | Never (50 distinct ranks) | Equal scores share a rank (33 of 50 tied at rank 1) | Same |
-| Result on the 50 candidates | 50 distinct ranks | 0 of 50 inside the affinity domain; tie-aware Spearman against the reconstructed legacy composite -0.035 | Identical to the evidence-tiered column: 0 of 50 change score, rank or front |
-| Result on the 14 named controls | Not run | Peptides score 0 on the oral terms | 9 small-molecule controls ranked; 5 peptides abstain. Top six unchanged for floors 0.01 to 0.20 |
-| What it can claim | Nothing about reliability | "Less dependent on unsupported numbers" | The same, and it no longer reports a peptide as worst on terms never derived for peptides |
-| Literature behind it | None recorded | QED (Bickerton 2012), desirability, Pareto, SAscore, ESOL, TPSA rule | Adds CNS MPO (zeros should not be kill switches), Leeson 2021 (reference sets differ by target and class); see notes.md sections A and C |
+| Method | Fixed-weight sum | Evidence tiers, geometric-mean desirability, Pareto | Evidence-tiered, plus category rules and a soft floor |
+| Ranks on | Affinity, bias, selectivity, QED, RL score, SAscore | Four drug-likeness terms | The same four, only for the molecule class each was derived from |
+| Affinity, bias, selectivity | 5.5 of 8.0 of the weight | Flags, zero weight | Same as main |
+| Applicability domain | Not checked | Checked per molecule | Same as main |
+| A score of 0 | Lowers the sum | Eliminates | Lifted to a 0.05 floor; stays ranked |
+| Result on the 50 | 50 distinct ranks | 33 tied at rank 1, 17 below; 0 of 50 inside the domain | Same as evidence-tiered (0 of 50 differ) |
+| Spearman vs legacy | n/a | -0.035 | -0.035 |
+| Can claim | Nothing about reliability | Less dependent on unsupported numbers | Same |
 
-The floor of 0.05 is a judgement, not a measurement, and it is declared in each profile
-beside the reason for it. `tests/test_soft_floor.py` keeps the check that moving it
-between 0.01 and 0.20 does not change the top of the control order. The controls are
-known ligands, so their order is a statement about how the rules behave, not a prediction.
-The controls' solubility uses the published ESOL equation, which may differ slightly from
-the released candidates' column, so controls and candidates should not be merged into one order.
-
-Still a proposal, not code: calibrated intervals (conformal prediction), the per-record
-direction-label rules, and the validation plan in notes.md sections H to J. That plan
-validates binder rediscovery only, not agonist function or clinical benefit.
+The four drug-likeness terms come from oral small-molecule data, and the project is not
+focused on oral drugs. Their sources, the peptide result, and the floor check are in
+[docs/oral-drug-terms.md](docs/oral-drug-terms.md). Literature is in [notes.md](notes.md).
 
 ## Was the software even looking at the drug target?
 

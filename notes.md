@@ -12,6 +12,7 @@ Working notes for the evidence-tiered ranking redesign. Branch: `notes/ranking-r
   - `oxtr_design_bench/triage/control_check.py` (new): ranks the 14 named controls under a profile, computing the same four properties for peptides and small molecules alike, so that only `applies_to` can make a peptide not applicable.
   - `tpps/labor_induction.yaml`, `tocolytic.yaml`, `pph_heat_stable.yaml`: the four oral ranking terms are `applies_to: [small_molecule]`, `hard: false`, with `ranking.soft_floor: 0.05`. Weights, thresholds and gates are unchanged. For `pph_heat_stable` the same four terms apply to its small molecules only; the peptide-specific objectives for that profile do not exist yet and are not invented here.
 - **Tests:** `tests/test_tpp.py`, `tests/test_evidence_ranking.py` and the new `tests/test_soft_floor.py` add 31 tests. The offline suite is 214 passed (183 on main).
+- **Oral-drug detail** (the four terms, their sources, the peptide result, the floor check) was moved out of the README into `docs/oral-drug-terms.md`; the project is not focused on oral drugs.
 - **Docs:** this file, the README subsection "Three ranking procedures side by side", and `docs/figures/ranking-comparison-three-way.svg`.
 - **Measured effect:**
   - **The 50 candidates: no change.** Compared with main's `compare` output, 0 of 50 differ in desirability, rank or Pareto front. They are all small molecules and none has a zero. Still 0 of 50 in the affinity domain, 33 tied, rho = -0.035. The soft floor never fires on them.
