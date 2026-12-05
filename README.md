@@ -21,10 +21,14 @@ Destruction Lab Seattle, and Anthropic's AI for Science program, December 4–6,
 > decision. We compare the fixed-weight baseline with a ranking that records
 > eligibility, demotions, and ties on the same 50 candidates.
 
-> **Release status.** An open-source licence and distribution terms are pending.
-> The [shortlist release record](data/shortlist/RELEASED.txt) documents the
-> recorded scope and outstanding approvals. The participant guide asks for an
-> accessible workflow. See [NOTICE_TODO.md](NOTICE_TODO.md) for release status.
+> **Release status.** Released with the PI's sign-off and the agreement of the
+> manuscript co-authors, under [PolyForm Noncommercial 1.0.0](LICENSE) — free for
+> research and teaching, commercial rights reserved, because the method here is an
+> intermediate stage of ongoing research. That licence is **provisional**: UW
+> CoMotion has not approved it and may replace it. PolyForm Noncommercial is not
+> an OSI-approved open-source licence. The
+> [shortlist release record](data/shortlist/RELEASED.txt) documents the recorded
+> scope. See [NOTICE_TODO.md](NOTICE_TODO.md) for what remains open.
 
 ---
 
@@ -198,8 +202,9 @@ headline — and on roughly ten usable folds, the likelier one.
 ## The faults this is built around
 
 Each row is a way a modelling result can be confidently wrong, and the feature
-that catches it. The numbers behind these were measured in a private study and
-are `<APPROVAL PENDING>` until released.
+that catches it. The numbers behind these were measured in the design campaign
+this bench was built to audit; those released for publication are in
+[verdict.md](verdict.md) and [data/shortlist/](data/shortlist/).
 
 | # | Fault | What answers it |
 |---|---|---|
@@ -384,8 +389,8 @@ Design runs on private data are **not** performed here or at the event.
 
 ## Open items
 
-Tracked in [NOTICE_TODO.md](NOTICE_TODO.md): licence and copyright holder (PI, UW
-CoMotion); GNINA and BiasNet licence terms (unverified — DrugEx is MIT, verified);
+Tracked in [NOTICE_TODO.md](NOTICE_TODO.md): confirmation of the copyright holder
+and CoMotion's approval of the provisional [LICENSE](LICENSE); GNINA and BiasNet licence terms (unverified — DrugEx is MIT, verified);
 organizer IP terms; which private-study numbers may be released; whether to
 re-pull ChEMBL at assay level with mechanism retained, which is the one change
 that could make an agonist profile benchmarkable.

@@ -37,9 +37,9 @@ oxtr-bench manifest verify out/compare --strict
 - The offline scientific audit reported `FAIL` for applicability and the size confound, `PARTIAL` for replicates, `WARN` for the genotype null, and `NOT_RUN` for alignment and controls. Those are scientific check outcomes. The manifest checks file integrity.
 - The optional GNINA installer still needs a Linux or cluster test.
 
-## Original repo work still open
+## Scope of this repository
 
-- Trace the historical shortlist with one reproducible run of counter-screening, ranking, and docking using the same pinned model set. The bench manifest covers the new analysis of the released tables. Source receptor files are needed to verify the five-model and E339K construct claims.
-- Update the original BiasNet wording and regenerate Figures 8–10, the manuscript, captions, and deck in the source repository. The bench has no figure builders or manuscript generators.
-- In the source repo, pin the test environment, fix the verifier’s accidental failures, and gate image publishing on tests and provenance checks. Pin workflow actions and container bases, and verify installer checksums.
-- Confirm licensing and distribution terms with the responsible parties. Preserve and review any Git history of interest before cleanup. History cleanup and branch protection belong in the original repository workflow.
+This repository contains the audit, the evidence-tiered ranking and the released
+score tables. It does not contain the generator, the model training code, any
+model weights, or the receptor coordinates. Verifying the construct-level claims
+about the docked models requires those source files, which are not published here.
