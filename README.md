@@ -315,6 +315,39 @@ oxtr-bench manifest verify out/compare
 The [original plan](VALIDATION_PLAN.md) is preserved. [The verdict](verdict.md)
 documents the retrospective analysis and the exploratory change to top-10 ablation.
 
+### Three ranking procedures side by side
+
+> **Branch note (`notes/ranking-redesign`).** This subsection and its figure are the
+> only edit to this README on this branch; main does not have them. The first two columns
+> describe code that exists on main. The third column is a **proposal** from
+> [notes.md](notes.md) (also only on this branch). It is not implemented, not
+> tested and not run. Nothing here shows the proposal ranks candidates better;
+> no measured OXTR activity exists for the 50 candidates.
+
+![The same 50 candidates under the legacy fixed-weight composite (50 distinct ranks), the evidence-tiered ranking (33 tied at rank 1, none of the 50 inside any applicability domain) and a proposed domain-aware calibrated ranking, which is drawn as dashed outlines because it has not been implemented or run](docs/figures/ranking-comparison-three-way.svg)
+
+The first two rows are measured and match the figure at the top of this README. The third row is
+a design, drawn as dashed outlines with no ranking in it. Reproduce the first two with
+`oxtr-bench compare`.
+
+| | **Legacy fixed-weight composite** (original shortlist) | **Evidence-tiered ranking** (on main) | **Domain-aware calibrated ranking** (proposed, not implemented) |
+|---|---|---|---|
+| Method | Fixed-weight sum of six min-max-normalised terms | Evidence tiers; weighted geometric-mean desirability; Pareto sorting; Monte-Carlo rank stability | Same machinery, plus separate scoring categories and a revised zero policy |
+| Terms that rank | OXTR affinity 2.0, Gq-bias 2.0, vasopressin selectivity 1.5, QED 1.0, RL score 1.0, SAscore 0.5 | QED 0.30, synthesizability 0.25, solubility (ESOL) 0.20, oral-absorption shape (TPSA) 0.25 | Oral small molecules: the same four. OXTR evidence ranks only for molecules inside the affinity model's domain, with a calibrated interval |
+| Affinity, bias, selectivity | Carry 5.5 of 8.0 total weight | Flags with zero weight (affinity Tier B; bias and selectivity Tier C) | Affinity ranks only in domain; bias and selectivity stay flags unless validated |
+| Applicability domain | Not checked | Gate; per-molecule tiering | Gate first, then calibrated intervals; outside the domain the ranker abstains instead of widening the interval |
+| Peptides and non-oral drugs | Scored like everything else | Scored on the oral-drug thresholds (oxytocin, carbetocin, atosiban, barusiban and vasopressin all score 0 in an exploratory run of the four terms; see notes.md) | "Not applicable" on the four oral terms until sourced thresholds exist; their own hard gates stay |
+| A score of 0 | A normalised term at its minimum lowers the sum | Eliminates the molecule | Eliminates only for a hard requirement with evidence behind it; soft preferences use a floor or an additive term |
+| Ties | Never (50 distinct ranks) | Equal scores share a rank (33 of 50 tied at rank 1) | Same |
+| Result on the 50 candidates | 50 distinct ranks | 0 of 50 inside the affinity domain; tie-aware Spearman against the reconstructed legacy composite -0.035 | Not run |
+| What it can claim | Nothing about reliability | "Less dependent on unsupported numbers" | The same, plus whatever the validation plan shows |
+| Literature behind it | None recorded | QED (Bickerton 2012), desirability, Pareto, SAscore, ESOL, TPSA rule | Adds CNS MPO (additive scoring), conformal prediction and applicability-domain work, BEDROC for evaluation; see notes.md sections A to C2 |
+
+How the proposal would be checked is in notes.md section J: held-out OXTR binder
+series and seven independent control ligands, negative controls, and comparison
+against random, QED-only and nearest-neighbour baselines. It validates binder
+rediscovery only, not agonist function or clinical benefit.
+
 ## Was the software even looking at the drug target?
 
 Before any chemistry, one check asks whether the search box was aimed at the

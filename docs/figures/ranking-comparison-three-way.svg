@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 570" width="880" height="570" role="img" aria-labelledby="ttl desc">
+<title id="ttl">Legacy fixed-weight composite, evidence-tiered ranking and a proposed domain-aware calibrated ranking, on the same 50 candidates</title>
+<desc id="desc">The legacy fixed-weight composite assigns 50 distinct ranks. The evidence-tiered ranking on main leaves 33 candidates tied at rank 1 because none of the 50 is inside any scoring model's applicability domain; rank agreement with the legacy order is Spearman rho = -0.035. The third procedure, a domain-aware calibrated ranking, is a proposal that has not been implemented or run on these candidates, so no result is shown for it.</desc>
+<style>
+  .surface { fill: #ffffff; }
+  .ring    { fill: none; stroke: rgba(11,11,11,0.10); }
+  .t1      { fill: #191919; }
+  .t2      { fill: #666666; }
+  .legacy  { fill: #257de0; }
+  .newrank { fill: #00b894; }
+  .prop    { fill: none; stroke: #b86e00; stroke-width: 1.5; stroke-dasharray: 3 2.5; }
+  .propkey { fill: none; stroke: #b86e00; stroke-width: 1.5; stroke-dasharray: 3 2.5; }
+  .hair    { stroke: #e7e7e7; }
+  text { font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    .surface { fill: #191919; }
+    .ring    { stroke: rgba(255,255,255,0.10); }
+    .t1      { fill: #efefef; }
+    .t2      { fill: #9c9c9c; }
+    .legacy  { fill: #338ced; }
+    .newrank { fill: #00a888; }
+    .prop    { stroke: #e0a040; }
+    .propkey { stroke: #e0a040; }
+    .hair    { stroke: #303030; }
+  }
+</style>
+<rect class="surface" x="0" y="0" width="880" height="570" rx="10"/>
+<rect class="ring" x="0.5" y="0.5" width="879" height="569" rx="10"/>
+
+<text class="t1" x="36" y="44" font-size="19" font-weight="650">Same 50 candidates, three ranking procedures</text>
+<text class="t2" x="36" y="66" font-size="13.5">Each cell is one candidate, ordered left to right by its rank. The third row is a design, not a result.</text>
+
+<rect class="legacy"  x="36"  y="80" width="11" height="11" rx="2.5"/>
+<text class="t2" x="53"  y="90" font-size="12.5">Legacy fixed-weight composite</text>
+<rect class="newrank" x="250" y="80" width="11" height="11" rx="2.5"/>
+<text class="t2" x="267" y="90" font-size="12.5">Evidence-tiered ranking (on main)</text>
+<rect class="propkey" x="498" y="80" width="11" height="11" rx="2.5"/>
+<text class="t2" x="515" y="90" font-size="12.5">Domain-aware calibrated ranking (proposed, not run)</text>
+
+<text class="t1" x="36" y="130" font-size="14" font-weight="600">Legacy fixed-weight composite</text>
+<text class="t2" x="36" y="149" font-size="12.5">50 distinct ranks. Six predicted properties, weighted and summed.</text>
+<g>
+  <rect class="legacy" x="36.00" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="52.20" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="68.40" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="84.60" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="100.80" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="117.00" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="133.20" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="149.40" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="165.60" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="181.80" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="198.00" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="214.20" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="230.40" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="246.60" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="262.80" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="279.00" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="295.20" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="311.40" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="327.60" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="343.80" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="360.00" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="376.20" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="392.40" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="408.60" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="424.80" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="441.00" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="457.20" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="473.40" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="489.60" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="505.80" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="522.00" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="538.20" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="554.40" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="570.60" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="586.80" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="603.00" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="619.20" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="635.40" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="651.60" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="667.80" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="684.00" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="700.20" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="716.40" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="732.60" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="748.80" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="765.00" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="781.20" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="797.40" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="813.60" y="160" width="14.2" height="26" rx="4"/>
+  <rect class="legacy" x="829.80" y="160" width="14.2" height="26" rx="4"/>
+</g>
+<text class="t2" x="36" y="205" font-size="11.5">rank 1</text>
+<text class="t2" x="844" y="205" font-size="11.5" text-anchor="end">rank 50</text>
+
+<text class="t1" x="36" y="242" font-size="14" font-weight="600">Evidence-tiered ranking</text>
+<text class="t2" x="36" y="261" font-size="12.5">Only evidence that holds up may rank. Every affinity prediction was demoted for want of domain support.</text>
+<g>
+  <rect class="newrank" x="36.0" y="274.0" width="532.60" height="26" rx="4"/>
+  <rect class="newrank" x="570.60" y="274.0" width="14.2" height="26" rx="4"/>
+  <rect class="newrank" x="586.80" y="274.0" width="14.2" height="26" rx="4"/>
+  <rect class="newrank" x="603.00" y="274.0" width="14.2" height="26" rx="4"/>
+  <rect class="newrank" x="619.20" y="274.0" width="14.2" height="26" rx="4"/>
+  <rect class="newrank" x="635.40" y="274.0" width="14.2" height="26" rx="4"/>
+  <rect class="newrank" x="651.60" y="274.0" width="14.2" height="26" rx="4"/>
+  <rect class="newrank" x="667.80" y="274.0" width="14.2" height="26" rx="4"/>
+  <rect class="newrank" x="684.00" y="274.0" width="14.2" height="26" rx="4"/>
+  <rect class="newrank" x="700.20" y="274.0" width="14.2" height="26" rx="4"/>
+  <rect class="newrank" x="716.40" y="274.0" width="14.2" height="26" rx="4"/>
+  <rect class="newrank" x="732.60" y="274.0" width="14.2" height="26" rx="4"/>
+  <rect class="newrank" x="748.80" y="274.0" width="14.2" height="26" rx="4"/>
+  <rect class="newrank" x="765.00" y="274.0" width="14.2" height="26" rx="4"/>
+  <rect class="newrank" x="781.20" y="274.0" width="14.2" height="26" rx="4"/>
+  <rect class="newrank" x="797.40" y="274.0" width="14.2" height="26" rx="4"/>
+  <rect class="newrank" x="813.60" y="274.0" width="14.2" height="26" rx="4"/>
+  <rect class="newrank" x="829.80" y="274.0" width="14.2" height="26" rx="4"/>
+  <text class="t1" x="36.0" y="319" font-size="12.5" font-weight="650">33 tied at rank 1 &#x2014; no ranked objective separates them</text>
+  <text class="t2" x="844" y="319" font-size="11.5" text-anchor="end">17 ranked</text>
+</g>
+
+<text class="t1" x="36" y="356" font-size="14" font-weight="600">Domain-aware calibrated ranking (proposed)</text>
+<text class="t2" x="36" y="375" font-size="12.5">Separate scoring categories. OXTR evidence ranks only inside its domain, with a calibrated interval; otherwise it abstains.</text>
+<g>
+  <rect class="prop" x="36.00" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="52.20" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="68.40" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="84.60" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="100.80" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="117.00" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="133.20" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="149.40" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="165.60" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="181.80" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="198.00" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="214.20" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="230.40" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="246.60" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="262.80" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="279.00" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="295.20" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="311.40" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="327.60" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="343.80" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="360.00" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="376.20" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="392.40" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="408.60" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="424.80" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="441.00" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="457.20" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="473.40" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="489.60" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="505.80" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="522.00" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="538.20" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="554.40" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="570.60" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="586.80" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="603.00" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="619.20" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="635.40" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="651.60" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="667.80" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="684.00" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="700.20" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="716.40" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="732.60" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="748.80" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="765.00" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="781.20" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="797.40" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="813.60" y="386" width="14.2" height="26" rx="4"/>
+  <rect class="prop" x="829.80" y="386" width="14.2" height="26" rx="4"/>
+</g>
+<text class="t1" x="36" y="433" font-size="12.5" font-weight="650">Not implemented and not run on these 50. No result is shown.</text>
+<text class="t2" x="844" y="433" font-size="11.5" text-anchor="end">shape and order of the cells carry no information</text>
+
+<line class="hair" x1="36" y1="456" x2="844" y2="456" stroke-width="1"/>
+<text class="t1" x="36"  y="494" font-size="25" font-weight="680">0 of 50</text>
+<text class="t2" x="36"  y="514" font-size="12">inside any scoring model's</text>
+<text class="t2" x="36"  y="530" font-size="12">applicability domain (measured)</text>
+<text class="t1" x="330" y="494" font-size="25" font-weight="680">&#x3C1; = &#x2212;0.035</text>
+<text class="t2" x="330" y="514" font-size="12">evidence-tiered vs legacy</text>
+<text class="t2" x="330" y="530" font-size="12">rank agreement (measured)</text>
+<text class="t1" x="640" y="494" font-size="25" font-weight="680">Not run</text>
+<text class="t2" x="640" y="514" font-size="12">no measured OXTR activity exists,</text>
+<text class="t2" x="640" y="530" font-size="12">so no ranking here is shown to be better</text>
+</svg>
