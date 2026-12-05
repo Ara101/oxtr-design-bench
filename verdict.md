@@ -34,9 +34,33 @@ interval. A synthesis decision would need additional evidence.
 
 The selectivity counts are arithmetic on inherited scores. The 2.06 cutoff
 uses an assumed error scale. The error of the minimum across the three
-counter-targets has not been calibrated, and the source shortlist cannot be
-traced to a matching committed ranking run. Individual selectivity claims
+counter-targets has not been calibrated. Individual selectivity claims
 remain unsupported.
+
+## The input set is selected, and that explains half the tie
+
+The 50 candidates are not a sample. They are the end of a three-stage cascade:
+25,000 generated, filtered to 7,498 on drug-likeness, cut to 229 on affinity and
+RL score, then ranked to the top 50. They were selected on the drug-likeness
+signal that the redesigned ranking then scores them with, so the 33-way tie
+needs a control before it can be read as a property of the method.
+[control_verdict.md](control_verdict.md) runs it — pre-registered, uniform random
+draws from all three populations plus a full-population census.
+
+The share of molecules tied at desirability 1.0 runs **34% of the unselected
+25,000 → 41% of the 7,498 → 71% of the 229 → 66% of the released 50**. Two
+things follow. Selection roughly doubles the tie, so the caveat is real. But a
+third of the *unselected* library already maxes out every ranking objective, so
+the tie is about half a property of the desirability curves themselves, and the
+ranking step that this comparison is about contributed none of it — the 229 were
+already 71% tied before the composite ran. Any replacement scoring scheme should
+be measured against that 34% baseline, not against this shortlist.
+
+The shortlist's own ranking run has since been traced to a specific run in the
+source campaign store, matched by exact reproduction of all 50 recorded composite
+scores. The step before it — the rule that chose those 229 molecules — is not
+reproducible from the surviving artifacts, and the file that recorded it was
+overwritten after the run. That is the remaining provenance gap.
 
 ## Evaluation deviations
 

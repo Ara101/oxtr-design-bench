@@ -52,6 +52,16 @@ README.md
 VALIDATION_PLAN.md
 verdict.md
 
+# The selection-effect control. Both cite shortlist identifiers and the source
+# ranking-run filenames, which is their purpose: the control's whole argument is
+# about which set the released 50 were selected from. Neither carries a
+# structure. The 150 drawn molecules (50 each from the 25,000 generated, the
+# 7,498 filtered pool and the 229-molecule ranking input) are NOT released and
+# are deliberately not committed -- the control reports counts, shares and
+# medians only. Releasing them would need a separate sign-off recorded here.
+VALIDATION_PLAN_control.md
+control_verdict.md
+
 # Source that cites released identifiers by name. compare.py names rank08 and
 # rank16 because predictions P5 and P6 were pre-registered about those two
 # specific candidates; the names are part of the pre-registration, not a leak.
