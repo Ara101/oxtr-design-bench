@@ -4,10 +4,81 @@ A design-and-triage pipeline for **oxytocin receptor (OXTR) ligands for labor an
 delivery** that works for small molecules and peptides through one interface, and
 that measures how far to trust itself at every stage.
 
-> **Private repository.** No licence is declared and no copyright is claimed yet;
-> see [NOTICE_TODO.md](NOTICE_TODO.md). Organizer IP terms for the December 2026
-> challenge have not been received, so this is not to be shared or made public
-> before they are.
+**Women's Health Research Acceleration Challenge** — Nucleate PNW, Creative
+Destruction Lab Seattle, and Anthropic's AI for Science program, December 4–6,
+2026. Built with Claude Code.
+
+| Submission component | Link |
+|---|---|
+| MVP / workflow | this repository |
+| Project writeup (2–3 pp.) | `<LINK PENDING>` |
+| Recorded demonstration (2–3 min) | `<LINK PENDING>` |
+| Pitch deck | `<LINK PENDING>` |
+| Evidence of the result | [verdict.md](verdict.md), against [VALIDATION_PLAN.md](VALIDATION_PLAN.md) |
+
+> **Working sentence.** For computational drug-design groups working on OXTR
+> ligands for labor and delivery, we will replace a fixed-weight ranking of
+> generated candidates with an evidence-tiered one, measured by rank agreement,
+> leave-one-objective-out ablation, and the share of molecules that qualify for
+> ranking evidence at all — all pre-registered before either procedure ran.
+
+> **Release status — read before making this repository public.** No licence is
+> declared and no copyright is claimed; see [NOTICE_TODO.md](NOTICE_TODO.md).
+> The holder is most likely UW and neither the PI nor UW CoMotion has signed
+> off. The challenge requires a **public** repository link, and organizer IP
+> terms have not been received. That conflict is unresolved: publishing this
+> repository is a decision for the PI and CoMotion, not a submission formality.
+> The 50 released shortlist structures in [`data/shortlist/`](data/shortlist/)
+> are covered by an explicit, signed allow-list
+> ([`RELEASED.txt`](data/shortlist/RELEASED.txt)); nothing else in the project
+> is. Publication to a public git history is irreversible.
+
+---
+
+## For judges: the five-minute path
+
+Everything below runs offline on data committed to this repository. No API key,
+no network, no GPU, no docking install.
+
+```bash
+conda env create -f environment/environment.yml && conda activate oxtr-design-bench
+pip install -e .
+pytest -q                                              # 141 tests
+
+# the before/after comparison, reproduced end to end
+oxtr-bench compare --tpp tpps/tocolytic.yaml \
+                   --scores data/shortlist \
+                   --verdict out/verdict.md
+diff verdict.md out/verdict.md                          # expect no differences
+```
+
+**Input:** [`data/shortlist/`](data/shortlist/) — 50 candidate molecules from the
+source design project, their deterministic properties, their model predictions,
+and 120 raw per-conformer docking replicates. Released under a signed allow-list.
+
+**Output:** [verdict.md](verdict.md) — the legacy fixed-weight ranking against
+the evidence-tiered one, scored on eight metrics that were written down in
+[VALIDATION_PLAN.md](VALIDATION_PLAN.md) and committed *before* either procedure
+ran. All eight pre-registered predictions hold.
+
+**The headline number is a negative one.** Zero of 50 molecules are inside the
+affinity model's applicability domain, so none of them qualifies for Tier B
+evidence and the ranking rests entirely on deterministic drug-likeness. The two
+rankings agree at Spearman 0.372 and share 2 of their top 5. The nominal
+"10-fold selectivity" cut that 50 of 50 molecules pass is a 0.97-sigma claim;
+2 of 50 clear 2 sigma. That is the finding, and the pipeline is built to make
+findings like it unmissable rather than to produce a better-looking list.
+
+### Where to find each thing judges are scoring
+
+| Criterion | Where |
+|---|---|
+| Women's health need | [The clinical problem](#the-clinical-problem), [The bottleneck this repo addresses](#the-bottleneck-this-repo-addresses) |
+| MVP and approach | [What this does](#what-this-does), [examples/oxtr/README.md](examples/oxtr/README.md), [Claude's role](#claudes-role) |
+| Validation and learning | [verdict.md](verdict.md), [VALIDATION_PLAN.md](VALIDATION_PLAN.md), [What the audit still cannot validate](#what-the-audit-still-cannot-validate) |
+| Failure analysis | [The faults this is built around](#the-faults-this-is-built-around) — eleven, each with the check that catches it |
+| Translation | [Translation and next step](#translation-and-next-step) |
+| Limits and responsibility | [What the benchmark cannot validate](#what-the-benchmark-cannot-validate), [What this repo does not contain](#what-this-repo-does-not-contain) |
 
 ---
 
@@ -75,6 +146,26 @@ protocol — `represent`, `featurize`, `propose`, `gates`, `dock`,
 
 Objectives, gates, controls, counter-targets and the docking backend all come
 from a profile in [`tpps/`](tpps/). Nothing about OXTR is hard-coded in the code.
+
+### Claude's role
+
+Claude is **not in the scoring path.** No ranking, gate, verdict or number in
+[verdict.md](verdict.md) comes from a language model; every one is computed by
+deterministic code in this repository and reproducible from the committed data.
+That is deliberate — the whole argument here is about which evidence may hold
+ranking authority, and an unvalidated model output may not.
+
+Claude Code (`claude-opus-5-5`) was used to build the pipeline: implementing the
+audit checks and the evidence-tiering logic, writing the 141 tests, and drafting
+the documentation. Its most load-bearing contribution was adversarial rather
+than generative — working through what the audit checks *could not* conclude,
+which is how the control check came to report NOT RUN instead of PASS, and how
+the structural-circularity measurement on the control list was added. Human
+correction was required throughout on the domain claims: provenance of the
+structures, which clinical figures could be cited, and what the released data
+was permitted to contain.
+
+Prompts and workflow steps worth reproducing are recorded alongside the writeup.
 
 ## What the benchmark cannot validate
 
@@ -214,6 +305,42 @@ intended behaviour: a check that fails has found something.
   available small molecule", not "will work as a tocolytic".
 - **Only 20 of the 50 were ever docked** with replicates, so every
   replicate-based verdict speaks about those 20.
+
+## Translation and next step
+
+**Who adopts this.** Academic and biotech computational chemistry groups that
+run generative design and then have to decide what to synthesize. The unit of
+value is a synthesis decision avoided: a single small-molecule series pushed to
+synthesis and assay on a modelling artifact costs far more than the audit that
+would have caught it. The second adopter is the reviewer — a funder, an internal
+go/no-go committee, or a journal — who currently has no way to ask a design
+pipeline what it cannot tell them.
+
+**How it integrates.** The pipeline consumes a CSV of candidates plus their
+predicted properties, which is what every design stack already produces, and a
+YAML profile describing the target. It does not require adopting the generator,
+the docking backend or the models — it sits downstream of whatever is already in
+use. `oxtr-bench compare` against a pre-registered plan is a drop-in step before
+a shortlist leaves the computational group.
+
+**Market assumptions and competition.** The near neighbours are compound triage
+and ADMET filtering platforms, which rank, and reproducibility tooling, which
+records. Neither refuses. The claim here is that the missing primitive is
+abstention with a stated reason, and that assumption has not been market-tested;
+no adopter interview has been conducted.
+
+**Regulatory pathway.** None applies to this repository. It is research
+software, not a device and not a clinical decision tool, and it touches no
+patient data. Regulatory exposure begins only for a molecule that eventually
+emerges, on the ordinary IND path, and nothing here is near that.
+
+**The next validation step is the one that matters most.** Nothing in this
+repository is assayed, so it cannot yet show the redesigned ranking finds better
+molecules — only that the old ordering rested on evidence that does not support
+an ordering. The test is a retrospective one on a target where held-out measured
+activity exists: run both procedures, and check whether the molecules the
+evidence tiers refuse to rank are the ones that fail. That requires no new
+chemistry and is the first thing to do after the event.
 
 ## Install
 
