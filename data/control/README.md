@@ -19,6 +19,19 @@ before any molecule was drawn.
 | `pool_random50.csv` | the 7,498-molecule filtered pool | 50 | `alt_*` columns only — a different run on a different scale |
 | `selective229_random50.csv` | the 229 molecules that were actually ranked | 50 | `legacy_*` filled — the same scale that selected the released 50 |
 
+`controls_reference.csv` carries all **14** public OXTR reference controls from
+`oxtr_design_bench/data/controls_oxtr.json` — 5 peptides and 9 small molecules —
+with `modality`, `direction`, `structure_conflict` and `role` as columns, so
+every meaningful slice of the table is available without re-deriving it. All 14
+are included deliberately: choosing which controls to report is itself a
+selection decision.
+
+Note it is a different thing from `../shortlist/controls.csv`, which holds
+**docking** replicates for four peptides only. There are no docking scores for
+the small-molecule controls anywhere in the release, which is why the audit's
+`controls` check reports NOT RUN: the peptide-only set spans 830–1084 Da and
+does not overlap the candidates at all.
+
 `manifest.json` records the seed, population sizes, exclusion counts and parse
 failures. `aggregates.json` holds the census and draw statistics and the 14
 reference controls.
