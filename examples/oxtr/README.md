@@ -148,7 +148,9 @@ SCRATCH_DIR=$PWD/out/dock BOX_FILE=out/rec/box.json \
          slurm/run_docking_array.sbatch
 ```
 
-GNINA's licence has not been verified — see `NOTICE_TODO.md`.
+Set `GNINA_SHA256` to a trusted digest for the requested GNINA release and asset
+before using the setup script. The offline comparison needs no GNINA binary.
+See [the licensing notice](../../NOTICE_TODO.md).
 
 ## 6. Verify provenance
 

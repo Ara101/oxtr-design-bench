@@ -142,6 +142,7 @@ def test_ties_are_reported_as_ties(tpp):
     evs = [make(tpp, f"m{i}", 0.5, 0.5) for i in range(4)]
     rep = evidence.run(tpp, evs, draws=50, seeds=[1])
     assert any("TIES" in m for m in rep.messages)
+    assert {m.desirability_rank for m in rep.ranked} == {1}
 
 
 # -- the geometric mean -----------------------------------------------------
@@ -200,12 +201,12 @@ def test_monte_carlo_is_reproducible_across_seeds(tpp):
     assert any("stable" in m or "move by up to" in m for m in rep.messages)
 
 
-def test_probabilities_are_degenerate_without_tier_b_uncertainty(tpp):
-    """With no interval to draw from, P(top-k) can only be 0 or 1 -- say so."""
+def test_probabilities_are_omitted_without_rank_uncertainty(tpp):
     evs = [make(tpp, f"m{i}", 0.2 * i, 0.2 * i) for i in range(1, 4)]
     rep = evidence.run(tpp, evs, draws=200, seeds=[1])
     for m in rep.ranked:
-        assert all(v in (0.0, 1.0) for v in m.p_top.values())
+        assert not m.p_top
+        assert m.rank_interval is None
     assert any("no uncertainty to propagate" in m for m in rep.messages)
 
 

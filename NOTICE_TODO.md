@@ -1,8 +1,8 @@
 # NOTICE — licence and copyright pending
 
-**This repository carries no licence file and makes no copyright claim.** That is
-deliberate and temporary. Nothing here may be redistributed, published or
-released until the items below are settled.
+**This repository carries no open-source licence.** Copyright ownership and
+distribution terms are pending. [The shortlist release record](data/shortlist/RELEASED.txt)
+documents the scope of the recorded decision and the outstanding approvals.
 
 ## 1. Licence and copyright holder — unresolved
 
@@ -34,11 +34,12 @@ No model weights of any kind are in this repository.
 
 ## 3. Data provenance
 
-Every dataset is fetched at runtime from a public source and hashed into the run
-manifest:
+The offline comparison uses the committed [score tables](data/shortlist/README.md).
+Its manifest links those files to the new comparison. The original ranking and
+docking run requires its own provenance. Other workflows use these public sources:
 
 - **ChEMBL** bioactivity data (`oxtr_design_bench/datasets/public.py`)
-- **PubChem** structures for the control ligands (`data/controls_oxtr.json`
+- **PubChem** structures for the control ligands (`oxtr_design_bench/data/controls_oxtr.json`
   records the CID and InChIKey of each; the structures themselves are small and
   public)
 - **RCSB PDB** receptor structures, fetched at runtime
@@ -69,12 +70,11 @@ been received.** Until they are:
 - it is not shared with organizers, mentors or other teams;
 - nothing is published to PyPI, a container registry, or a public release.
 
-## 6. What this repo deliberately does not contain
+## 6. Scope of the committed data
 
-- candidate structures, shortlists or rankings from any private design run
-- model weights
-- receptor coordinates
-- any output of a private study
+The repository contains the 50-candidate release and its inherited scores.
+The full generated pool, model weights, and receptor coordinates are outside
+that release.
 
 The pipeline's redaction default records anything it *generates* as a salted hash
 plus aggregate properties. `tools/leak_check.py` enforces the rest, against both

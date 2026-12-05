@@ -67,8 +67,8 @@ class VerifyReport:
         for f in self.findings:
             lines.append(f"  {f}")
         lines += ["", "=" * 78,
-                  "PASS -- provenance confirmed." if self.ok else
-                  "FAIL -- provenance NOT confirmed. Do not report these numbers.",
+                  "PASS -- recorded artifacts match the manifest." if self.ok else
+                  "FAIL -- recorded artifact integrity could not be verified.",
                   "=" * 78]
         return "\n".join(lines)
 
@@ -120,7 +120,7 @@ def verify(out_dir: str | Path, strict_libraries: bool = False) -> VerifyReport:
             continue
         fp = Path(p)
         if not fp.is_file():
-            rep.add("WARN", f"dataset {name} is gone", f"{p} no longer exists, so "
+            rep.add("FAIL", f"dataset {name} is gone", f"{p} no longer exists, so "
                                                        f"its hash cannot be rechecked")
             continue
         n_ds += 1
@@ -145,7 +145,7 @@ def verify(out_dir: str | Path, strict_libraries: bool = False) -> VerifyReport:
             continue
         fp = Path(p)
         if not fp.is_file():
-            rep.add("WARN", f"model {name} is gone", str(p))
+            rep.add("FAIL", f"model {name} is gone", str(p))
             continue
         n_models += 1
         if sha256_file(fp) != mo["sha256"]:
@@ -157,6 +157,7 @@ def verify(out_dir: str | Path, strict_libraries: bool = False) -> VerifyReport:
     for out in m.outputs:
         rel = out.get("path")
         if not rel:
+            rep.add("FAIL", "output has no recorded path")
             continue
         fp = (manifest_path.parent / rel) if not Path(rel).is_absolute() else Path(rel)
         if not fp.is_file():
@@ -164,7 +165,9 @@ def verify(out_dir: str | Path, strict_libraries: bool = False) -> VerifyReport:
                     "the manifest lists it but it is not there")
             continue
         n_out += 1
-        if out.get("sha256") and sha256_file(fp) != out["sha256"]:
+        if not out.get("sha256"):
+            rep.add("FAIL", f"output {rel} was never hashed")
+        elif sha256_file(fp) != out["sha256"]:
             rep.add("FAIL", f"output {rel} has been modified since the run",
                     "an artifact edited after the fact no longer belongs to this run")
         if fp.suffix.lower() == ".json":
@@ -192,7 +195,7 @@ def verify(out_dir: str | Path, strict_libraries: bool = False) -> VerifyReport:
     # -- libraries --------------------------------------------------------
     now = library_versions()
     moved = [(k, v, now.get(k)) for k, v in m.libraries.items()
-             if v is not None and now.get(k) is not None and now.get(k) != v]
+             if v is not None and now.get(k) != v]
     if moved:
         detail = ", ".join(f"{k} {was} -> {is_}" for k, was, is_ in moved)
         if strict_libraries:
@@ -205,7 +208,7 @@ def verify(out_dir: str | Path, strict_libraries: bool = False) -> VerifyReport:
     return rep
 
 
-def verify_many(root: str | Path) -> list[VerifyReport]:
+def verify_many(root: str | Path, strict_libraries: bool = False) -> list[VerifyReport]:
     """Verify every run directory beneath a root."""
     root = Path(root)
     found = sorted(root.rglob(MANIFEST_NAME))
@@ -213,4 +216,4 @@ def verify_many(root: str | Path) -> list[VerifyReport]:
         rep = VerifyReport(path=str(root))
         rep.add("FAIL", "no manifests found", f"nothing under {root}")
         return [rep]
-    return [verify(p.parent) for p in found]
+    return [verify(p.parent, strict_libraries=strict_libraries) for p in found]

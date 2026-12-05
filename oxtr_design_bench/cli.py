@@ -176,6 +176,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
         if args.box:
             box = alignment.Box.from_dict(
                 json.loads(Path(args.box).read_text()), source=str(args.box))
+            rec.dataset("docking_box", path=args.box, role="search box")
         rep = alignment.audit_alignment(
             args.active_pdb, args.inactive_pdb,
             active_chain=args.active_chain, inactive_chain=args.inactive_chain,
@@ -197,6 +198,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
                     reference_pdb=args.inactive_pdb,
                     reference_chain=args.inactive_chain)
                 checks.append(rrep.as_dict())
+                rec.dataset("receptor_model", path=args.receptor_pdb, role="structure")
     else:
         checks.append({"check": "box_on_pocket", "verdict": "NOT_RUN",
                        "messages": [
@@ -231,8 +233,8 @@ def cmd_audit(args: argparse.Namespace) -> int:
         from .ingest import load as load_scores
 
         sl = load_scores(args.scores)
-        rec.dataset("shortlist", path=Path(args.scores) / "candidates.csv",
-                    role="released shortlist", n_candidates=len(sl.ids))
+        for path in sl.source_files:
+            rec.dataset(path.stem, path=path, role="released score bundle")
         for note in sl.notes:
             rec.note(note)
 
@@ -421,8 +423,8 @@ def cmd_triage(args: argparse.Namespace) -> int:
     rec = RunRecorder(out, tpp=tpp, modality="small_molecule",
                       config={"command": "triage", "scores": str(args.scores)},
                       repo_root=REPO_ROOT)
-    rec.dataset("shortlist", path=Path(args.scores) / "candidates.csv",
-                role="released shortlist", n_candidates=len(sl.ids))
+    for path in sl.source_files:
+        rec.dataset(path.stem, path=path, role="released score bundle")
     rec.seed("monte_carlo", int(args.seed))
 
     domain, domain_report = compare_mod.measure_domain(sl)
@@ -460,10 +462,8 @@ def cmd_compare(args: argparse.Namespace) -> int:
     rec = RunRecorder(out, tpp=tpp, modality="small_molecule",
                       config={"command": "compare", "draws": args.draws},
                       repo_root=REPO_ROOT)
-    rec.dataset("shortlist", path=Path(args.scores) / "candidates.csv",
-                role="released shortlist", n_candidates=len(sl.ids))
-    rec.dataset("train_oxtr", path=Path(args.scores) / "train_oxtr.csv",
-                role="applicability reference")
+    for path in sl.source_files:
+        rec.dataset(path.stem, path=path, role="released score bundle")
     for s in (tpp.raw.get("ranking") or {}).get("stability", {}).get(
             "seeds", [20261205]):
         rec.seed(f"monte_carlo_{s}", int(s))
@@ -474,13 +474,14 @@ def cmd_compare(args: argparse.Namespace) -> int:
 
     text = report.verdict_report(cmp.as_dict(), new.as_dict(), old.as_dict(),
                                  domain_report, sl.notes, rec.run_id)
-    verdict = report.write(Path(args.verdict), text)
+    verdict = report.write(args.verdict or out / "verdict.md", text)
     js = report.write_json(out / "comparison.json",
                            {"comparison": cmp.as_dict(),
                             "redesigned": new.as_dict(),
                             "legacy": old.as_dict(),
                             "applicability": domain_report}, rec.run_id)
     rec.output(js, role="comparison-json")
+    rec.output(verdict, role="comparison-report")
     manifest = rec.write()
 
     print(text)
@@ -499,7 +500,7 @@ def cmd_compare(args: argparse.Namespace) -> int:
 def cmd_manifest(args: argparse.Namespace) -> int:
     from .provenance import verify as verifier
 
-    reports = (verifier.verify_many(args.path) if args.recursive
+    reports = (verifier.verify_many(args.path, strict_libraries=args.strict) if args.recursive
                else [verifier.verify(args.path, strict_libraries=args.strict)])
     failed = 0
     for rep in reports:
@@ -645,7 +646,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--tpp", type=Path, default=Path("tpps/tocolytic.yaml"))
     p.add_argument("--scores", type=Path, default=Path("data/shortlist"))
     p.add_argument("--out", type=Path, default=Path("out/compare"))
-    p.add_argument("--verdict", type=Path, default=Path("verdict.md"))
+    p.add_argument("--verdict", type=Path, help="report path (default: <out>/verdict.md)")
     p.add_argument("--draws", type=int, default=2000)
     p.set_defaults(func=cmd_compare)
 
