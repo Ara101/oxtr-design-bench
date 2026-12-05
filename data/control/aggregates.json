@@ -1,0 +1,247 @@
+{
+  "census": {
+    "gen25000": {
+      "n": 25000,
+      "skipped": 0,
+      "qed70": 18545,
+      "sa30": 22183,
+      "at1": 8501,
+      "median": 0.9680741865491274,
+      "raw_n": 25000
+    },
+    "pool7498": {
+      "n": 7498,
+      "skipped": 0,
+      "qed70": 6738,
+      "sa30": 6880,
+      "at1": 3111,
+      "median": 0.979954713928201,
+      "raw_n": 7498
+    },
+    "sel229": {
+      "n": 229,
+      "skipped": 0,
+      "qed70": 219,
+      "sa30": 199,
+      "at1": 162,
+      "median": 1.0,
+      "raw_n": 229
+    }
+  },
+  "draws": {
+    "gen25000": {
+      "n": 50,
+      "qed70": 37,
+      "sa30": 41,
+      "at1": 16,
+      "median": 0.9711809507884295,
+      "removed": 50,
+      "failures": 0,
+      "available": 24950
+    },
+    "pool7498": {
+      "n": 50,
+      "qed70": 45,
+      "sa30": 50,
+      "at1": 21,
+      "median": 0.9894471588495274,
+      "removed": 50,
+      "failures": 0,
+      "available": 7448
+    },
+    "sel229": {
+      "n": 50,
+      "qed70": 49,
+      "sa30": 45,
+      "at1": 36,
+      "median": 1.0,
+      "removed": 50,
+      "failures": 0,
+      "available": 179
+    }
+  },
+  "controls": [
+    {
+      "name": "oxytocin",
+      "modality": "peptide",
+      "direction": "agonist",
+      "structure_conflict": "cocrystal_active",
+      "mw": 1007.21,
+      "qed": 0.0671,
+      "sascore": 5.966,
+      "tpsa": 399.53,
+      "logs": null,
+      "d3": 0.0,
+      "parse": "ok"
+    },
+    {
+      "name": "carbetocin",
+      "modality": "peptide",
+      "direction": "agonist",
+      "structure_conflict": "scaffold_analog_of_cocrystal",
+      "mw": 988.18,
+      "qed": 0.0728,
+      "sascore": 5.79,
+      "tpsa": 362.51,
+      "logs": null,
+      "d3": 0.0,
+      "parse": "ok"
+    },
+    {
+      "name": "atosiban",
+      "modality": "peptide",
+      "direction": "antagonist",
+      "structure_conflict": "scaffold_analog_of_cocrystal",
+      "mw": 994.21,
+      "qed": 0.0652,
+      "sascore": 5.901,
+      "tpsa": 365.67,
+      "logs": null,
+      "d3": 0.0,
+      "parse": "ok"
+    },
+    {
+      "name": "barusiban",
+      "modality": "peptide",
+      "direction": "antagonist",
+      "structure_conflict": "none",
+      "mw": 830.07,
+      "qed": 0.1248,
+      "sascore": 5.685,
+      "tpsa": 270.94,
+      "logs": null,
+      "d3": 0.0,
+      "parse": "ok"
+    },
+    {
+      "name": "vasopressin",
+      "modality": "peptide",
+      "direction": "agonist",
+      "structure_conflict": "scaffold_analog_of_cocrystal",
+      "mw": 1084.25,
+      "qed": 0.027,
+      "sascore": 6.04,
+      "tpsa": 463.93,
+      "logs": null,
+      "d3": 0.0,
+      "parse": "ok"
+    },
+    {
+      "name": "retosiban",
+      "modality": "small_molecule",
+      "direction": "antagonist",
+      "structure_conflict": "cocrystal_inactive",
+      "mw": 494.59,
+      "qed": 0.6591,
+      "sascore": 4.208,
+      "tpsa": 104.98,
+      "logs": null,
+      "d3": 0.7787128265276514,
+      "parse": "ok"
+    },
+    {
+      "name": "epelsiban",
+      "modality": "small_molecule",
+      "direction": "antagonist",
+      "structure_conflict": "scaffold_analog_of_cocrystal",
+      "mw": 518.66,
+      "qed": 0.6351,
+      "sascore": 4.094,
+      "tpsa": 91.84,
+      "logs": null,
+      "d3": 0.8568482550596461,
+      "parse": "ok"
+    },
+    {
+      "name": "cligosiban",
+      "modality": "small_molecule",
+      "direction": "antagonist",
+      "structure_conflict": "none",
+      "mw": 419.84,
+      "qed": 0.5825,
+      "sascore": 2.687,
+      "tpsa": 74.53,
+      "logs": null,
+      "d3": 0.921520021148858,
+      "parse": "ok"
+    },
+    {
+      "name": "nolasiban",
+      "modality": "small_molecule",
+      "direction": "antagonist",
+      "structure_conflict": "none",
+      "mw": 338.41,
+      "qed": 0.8721,
+      "sascore": 2.817,
+      "tpsa": 62.13,
+      "logs": null,
+      "d3": 1.0,
+      "parse": "ok"
+    },
+    {
+      "name": "L-368,899",
+      "modality": "small_molecule",
+      "direction": "antagonist",
+      "structure_conflict": "none",
+      "mw": 554.78,
+      "qed": 0.4734,
+      "sascore": 4.673,
+      "tpsa": 129.88,
+      "logs": null,
+      "d3": 0.4289726018346551,
+      "parse": "ok"
+    },
+    {
+      "name": "L-367,773",
+      "modality": "small_molecule",
+      "direction": "antagonist",
+      "structure_conflict": "none",
+      "mw": 510.7,
+      "qed": 0.6211,
+      "sascore": 5.205,
+      "tpsa": 95.16,
+      "logs": null,
+      "d3": 0.7136864521513682,
+      "parse": "ok"
+    },
+    {
+      "name": "WAY-267464",
+      "modality": "small_molecule",
+      "direction": "agonist",
+      "structure_conflict": "none",
+      "mw": 581.68,
+      "qed": 0.28,
+      "sascore": 3.054,
+      "tpsa": 126.2,
+      "logs": null,
+      "d3": 0.4239941838232038,
+      "parse": "ok"
+    },
+    {
+      "name": "TC OT 39",
+      "modality": "small_molecule",
+      "direction": "agonist",
+      "structure_conflict": "none",
+      "mw": 600.79,
+      "qed": 0.4327,
+      "sascore": 3.66,
+      "tpsa": 88.98,
+      "logs": null,
+      "d3": 0.7576874694935442,
+      "parse": "ok"
+    },
+    {
+      "name": "LIT-001",
+      "modality": "small_molecule",
+      "direction": "agonist",
+      "structure_conflict": "none",
+      "mw": 531.69,
+      "qed": 0.4912,
+      "sascore": 3.606,
+      "tpsa": 85.74,
+      "logs": null,
+      "d3": 0.8091826279341624,
+      "parse": "ok"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "seed": 20261205,
+  "pre_registration_commit": "d273bb3",
+  "draws": {
+    "gen25000": {
+      "population_n": 25000,
+      "removed": 50,
+      "available": 24950,
+      "drawn": 50,
+      "parse_failures": 0,
+      "file": "generated_random50.csv"
+    },
+    "pool7498": {
+      "population_n": 7498,
+      "removed": 50,
+      "available": 7448,
+      "drawn": 50,
+      "parse_failures": 0,
+      "file": "pool_random50.csv"
+    },
+    "sel229": {
+      "population_n": 229,
+      "removed": 50,
+      "available": 179,
+      "drawn": 50,
+      "parse_failures": 0,
+      "file": "selective229_random50.csv"
+    }
+  }
+}

@@ -4,9 +4,16 @@
 - seed `20261205`; one seeded permutation per population; 0 parse failures in any draw
 - **answer: both, in roughly equal measure — and not at the stage that was suspected**
 
-**No structures are released by this control.** Counts, shares and medians only,
-per the pre-registered reporting rule. The three drawn CSVs exist outside the
-repository and are not committed.
+**The 150 drawn structures are released**, in [data/control/](data/control/),
+under the second sign-off in
+[data/shortlist/RELEASED.txt](data/shortlist/RELEASED.txt). The
+pre-registration's first pass called for aggregates only and made release
+conditional on the tie proving *largely* a selection artifact; the control found
+roughly half, so this is a broader release than the pre-registered trigger. The
+owner elected to proceed so that the control is independently checkable rather
+than resting on reported aggregates. `VALIDATION_PLAN_control.md` is **not**
+edited to match — it stands as committed, and the divergence is recorded in the
+allow-list.
 
 ## What the released 50 were actually selected from
 

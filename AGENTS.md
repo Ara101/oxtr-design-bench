@@ -94,11 +94,18 @@ will all move these numbers. Two things carry over:
 
 ### Re-running it
 
-The 150 drawn molecules are **not** in the repo and must not be committed; the
-control reports counts, shares and medians only. The populations live in the
-source campaign store (`oxtr_biased_agonists/results/production/`), which this
-clean-room repo does not contain. Seed `20261205`, uniform draws without
-replacement, released 50 excluded first.
+The 150 drawn molecules **are** in the repo, in [data/control/](data/control/),
+released under the second sign-off in
+[data/shortlist/RELEASED.txt](data/shortlist/RELEASED.txt) — read that note
+before reusing them, because it records what was not settled at release. Seed
+`20261205`, uniform draws without replacement, released 50 excluded first. The
+populations they were drawn from are **not** here: they live in the source
+campaign store (`oxtr_biased_agonists/results/production/`), which this
+clean-room repo does not contain.
+
+These 150 are not candidates. Nothing in `data/control/` was triaged, docked or
+assayed, and no molecule there is proposed for synthesis — they measure what the
+library looks like *before* selection.
 
 The leak check needs a deny-list built outside both repos — it does not ship with
 one:
