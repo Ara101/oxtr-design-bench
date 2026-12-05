@@ -8,7 +8,7 @@ that measures how far to trust itself at every stage.
 Destruction Lab Seattle, and Anthropic's AI for Science program, December 4–6,
 2026. Built with Claude Code.
 
-**Team.** Keith Lionel Tukei,
+**Team.** [Keith Lionel Tukei](https://www.linkedin.com/in/kltukei/),
 [Justina Žurauskienė](https://www.linkedin.com/in/justina-%C5%BEurauskien%C4%97-654b64106/),
 Yashita Tanwar and
 [Ike Keku](https://www.linkedin.com/in/ike-keku-27a2b6195/) —
