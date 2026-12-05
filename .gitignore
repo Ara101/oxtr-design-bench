@@ -44,3 +44,8 @@ data/receptors/
 # Leak-check deny-list. Lives outside the repo; this is belt-and-braces.
 *denylist*
 oxtr_denylist.txt
+
+# Contains the shortlist candidate identifiers. Not on data/shortlist/RELEASED.txt,
+# so the leak check would refuse it. Regenerate with tools/admet_predictions.py, and
+# add it to the allow-list only with the owner's sign-off.
+data/shortlist/admet_ai_v2.csv

@@ -346,6 +346,71 @@ is not oral-specific, but it was fitted on drug-like small molecules and does no
 to peptides. Details, sources and the peptide result are in
 [docs/oral-drug-terms.md](docs/oral-drug-terms.md). Literature is in [notes.md](notes.md).
 
+### Same 50 candidates, ranked 14 ways
+
+![The same 50 candidates under 14 ranking procedures: the legacy composite, the main-branch evidence-tiered ranking, and 12 combinations of SAscore, ADMET-AI safety endpoints, a DrugBank domain gate, Pareto fronts, SMAA weight sampling and maximin aggregation](docs/figures/ranking-combos.svg)
+
+| | Ranks on | Aggregation | Tied at rank 1 | Spearman vs legacy |
+|---|---|---|---|---|
+| C01 | Legacy six terms | Fixed-weight sum | 1 | n/a |
+| C02 | QED, SAscore, solubility, TPSA shape | Geometric mean (main) | 33 | -0.04 |
+| C03 | SAscore | Single term | 39 | -0.27 |
+| C04 | ADMET safety (hERG, DILI, AMES, CYP3A4/2D6/2C9) | Geometric mean | 1 | +0.17 |
+| C05 | SAscore + safety | Geometric mean | 1 | +0.10 |
+| C06 | SAscore + safety, 2 out-of-domain molecules abstain | Geometric mean | 1 | +0.06 |
+| C07 | SAscore + safety | Pareto fronts | 18 | +0.13 |
+| C08 | SAscore + safety | SMAA, weights unknown | 1 | +0.16 |
+| C09 | Safety only | SMAA | 1 | +0.18 |
+| C10 | SAscore + safety, domain gate | SMAA | 1 | +0.17 |
+| C11 | SAscore + safety + QED, solubility, TPSA (what-if) | Geometric mean | 1 | +0.18 |
+| C12 | SAscore + safety + clearance (inference) | Geometric mean | 1 | -0.09 |
+| C13 | SAscore + safety | Worst term (maximin) | 1 | -0.02 |
+| C14 | SAscore + safety, domain gate | Pareto fronts | 16 | +0.19 |
+
+What the 14 rankings show, all measured on these 50 candidates:
+
+- **Which terms rank matters more than how they are combined.** The nine rankings that
+  use ADMET safety endpoints and have no ties agree with each other (pairwise Spearman
+  0.39 to 1.00). SMAA, which assumes no weights, agrees with fixed equal-group weights
+  (0.88 for C05 vs C08). The clearance term (C12) and worst-term aggregation (C13) are the
+  least similar to the rest.
+- **They all disagree with the legacy order.** Their top 10 shares 0 to 3 of the legacy top 10.
+- **The top 10 is stable across the nine:** six candidates are in the top 10 of at least
+  eight of the nine.
+- **Pareto fronts do not separate seven terms:** 4 fronts, with 16 to 18 candidates tied on
+  the first.
+- **Ties:** the ADMET-based orderings separate all 50; the oral-term ordering leaves 33 tied
+  and SAscore alone leaves 39.
+
+None of this shows a ranking is better. No measured OXTR activity exists for these
+candidates, and the OXTR affinity model stays a flag in every row (0 of 50 inside its
+domain). Choices made, all declared and none fitted:
+
+- ADMET-AI v2 probabilities are not calibrated risks. The safety desirability is d = 1 - p,
+  which preserves order and nothing more. Reported test AUROC for the six endpoints is 0.84
+  to 0.91 (`data/admet_ai_endpoint_error.csv`). The paper's numbers are for v1; the package is v2.
+- VDss and half-life are not used: their bundled reported R^2 is negative. Clearance (R^2
+  0.26 to 0.28 as reported, possibly on the raw scale) is used only in C12, as an inference
+  that faster elimination suits an infusion-titrated drug. No source gives a threshold.
+- The domain check compares each molecule with the DrugBank-approved set shipped with ADMET-AI
+  (mean distance to 3 nearest neighbours, 95th percentile of that set's own distances).
+  This is weaker than comparing with each model's own training data, which was not available
+  offline. Two of 50 fall outside it.
+- Weights are equal per group (SAscore one group, safety one group, and so on) except in
+  SMAA, which draws them uniformly.
+
+To reproduce (the prediction table carries the shortlist identifiers and is not on the
+release allow-list, so it is not committed; regenerate it, or add it to
+`data/shortlist/RELEASED.txt` with the owner's sign-off):
+
+```bash
+pip install admet-ai    # only to regenerate predictions; pulls torch
+python tools/admet_predictions.py --candidates data/shortlist/candidates.csv \
+    --out data/shortlist/admet_ai_v2.csv --error-out data/admet_ai_endpoint_error.csv
+python -m oxtr_design_bench.triage.combos --out out/combos
+python tools/make_combos_figure.py out/combos/combos.json docs/figures/ranking-combos.svg
+```
+
 ## Was the software even looking at the drug target?
 
 Before any chemistry, one check asks whether the search box was aimed at the
