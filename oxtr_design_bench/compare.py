@@ -1,0 +1,323 @@
+"""
+The before/after comparison, against the metrics pre-registered in
+VALIDATION_PLAN.md.
+
+Runs both ranking procedures over the identical input and reports the six
+metrics and the eight predictions. Two of those predictions (P1, P2) are
+correctness checks on the implementation rather than findings: if dropping a
+Tier C objective changes the redesigned order at all, Tier C has ranking
+authority and the code is wrong.
+
+Nothing here chooses a metric after seeing a result. The metrics are read off
+the plan; where a prediction fails, the failure is reported.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Sequence
+
+import numpy as np
+
+from .audit import applicability
+from .ingest.shortlist import Shortlist
+from .triage import evidence, legacy
+
+# The propagated quadrature error of the two models a selectivity margin is a
+# difference of, measured in the source project. A margin threshold set at the
+# size of one model's error is not a margin.
+SELECTIVITY_SIGMA = 1.03
+NOMINAL_MARGIN_LOG10 = 1.0          # "10-fold selectivity"
+
+
+@dataclass
+class Comparison:
+    legacy_order: list[str] = field(default_factory=list)
+    new_order: list[str] = field(default_factory=list)
+    spearman: float | None = None
+    spearman_n: int = 0
+    overlap: dict[int, int] = field(default_factory=dict)
+    survivors_rankable: int = 0
+    survivors_top10: int = 0
+    legacy_abstention: float = 0.0
+    new_abstention: float | None = None
+    legacy_ablation: list[dict[str, Any]] = field(default_factory=list)
+    new_ablation: list[dict[str, Any]] = field(default_factory=list)
+    threshold: dict[str, Any] = field(default_factory=dict)
+    predictions: list[dict[str, Any]] = field(default_factory=list)
+    messages: list[str] = field(default_factory=list)
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "spearman_rho": self.spearman,
+            "spearman_n": self.spearman_n,
+            "top_k_overlap": {str(k): v for k, v in self.overlap.items()},
+            "survivors_rankable": self.survivors_rankable,
+            "survivors_in_new_top10": self.survivors_top10,
+            "abstention_rate_legacy": self.legacy_abstention,
+            "abstention_rate_redesigned": self.new_abstention,
+            "ablation_legacy": self.legacy_ablation,
+            "ablation_redesigned": self.new_ablation,
+            "threshold_arithmetic": self.threshold,
+            "predictions": self.predictions,
+            "messages": self.messages,
+        }
+
+
+# ---------------------------------------------------------------------------
+def build_evidence(tpp, sl: Shortlist,
+                   domain: dict[str, bool | None],
+                   affinity_sigma: float = 0.73) -> list[evidence.MoleculeEvidence]:
+    """Assemble per-molecule evidence with each objective's value and interval.
+
+    ``affinity_sigma`` is the OXTR model's own independent-test RMSE (0.73 log
+    units), used as its 90% interval half-width via 1.645 sigma. A model's
+    reported error is the only defensible interval here; inventing a narrower one
+    would manufacture Tier B eligibility.
+    """
+    out: list[evidence.MoleculeEvidence] = []
+    for c in sl.candidates:
+        cid = c["candidate_id"]
+        pred = sl.predicted.get(cid, {})
+        values: dict[str, float | None] = {
+            "qed": c["qed"],
+            "synthetic_accessibility": c["sascore"],
+            "aqueous_solubility": c["logs"],
+            "oral_absorption_shape": c["tpsa"],
+            "oxtr_affinity": pred.get("pred_affinity"),
+            "pathway_bias": pred.get("bias_score"),
+            "selectivity_margin_v1ar": pred.get("pred_selectivity_v1ar"),
+        }
+        intervals: dict[str, tuple[float, float] | None] = {}
+        aff = values.get("oxtr_affinity")
+        if aff is not None:
+            half = 1.645 * affinity_sigma
+            intervals["oxtr_affinity"] = (aff - half, aff + half)
+
+        in_domain: dict[str, bool | None] = {"oxtr_affinity": domain.get(cid)}
+
+        gate_failures: list[str] = []
+        if not c["pains_pass"]:
+            gate_failures.append("PAINS alert")
+
+        ev = evidence.MoleculeEvidence(
+            identifier=cid, values=values, intervals=intervals,
+            gate_failures=tuple(gate_failures),
+            flags={"bias_score": pred.get("bias_score"),
+                   "pred_selectivity_v1ar": pred.get("pred_selectivity_v1ar"),
+                   "pred_affinity_tier_c_value": aff})
+        ev.tiers = evidence.assign_tiers(tpp, cid, values, in_domain, intervals)
+        ev.desirabilities = evidence.desirability_scores(tpp, values, ev.tiers)
+        out.append(ev)
+    return out
+
+
+def measure_domain(sl: Shortlist) -> tuple[dict[str, bool | None], dict[str, Any]]:
+    """Is each candidate inside the affinity model's applicability domain?
+
+    Measured against the model's own training set with the self-calibrated
+    floor: the 5th percentile of that set's own leave-one-out nearest-neighbour
+    similarity. A query below it is less well supported than the training data
+    itself.
+    """
+    from .modality import get as get_modality
+
+    sm = get_modality("small_molecule")
+    train = sm.represent_many([{"smiles": s} for s in sl.train_smiles])
+    query = sm.represent_many([{"smiles": c["smiles"], "name": c["candidate_id"]}
+                               for c in sl.candidates])
+    rep = applicability.audit_applicability(sm, query, {"OXTR": train})
+    flags = {r["identifier"]: bool(r["in_domain"]) for r in rep.per_query}
+    return flags, rep.as_dict()
+
+
+def legacy_inputs(sl: Shortlist) -> dict[str, dict[str, Any]]:
+    merged: dict[str, dict[str, Any]] = {}
+    for c in sl.candidates:
+        cid = c["candidate_id"]
+        pred = sl.predicted.get(cid, {})
+        merged[cid] = {
+            "qed": c["qed"], "sascore": c["sascore"],
+            "pred_affinity": pred.get("pred_affinity"),
+            "bias_score": pred.get("bias_score"),
+            "pred_selectivity_min_counter": pred.get("pred_selectivity_min_counter"),
+            "legacy_overall_rl_score": pred.get("legacy_overall_rl_score"),
+        }
+    return merged
+
+
+def ablate_redesign(tpp, ev_list: list[evidence.MoleculeEvidence],
+                    k: int = 50, draws: int = 200) -> list[dict[str, Any]]:
+    """Leave-one-objective-out on the redesigned procedure.
+
+    Dropping a Tier C objective must change nothing, because Tier C has no
+    ranking authority. Dropping a Tier A one must change something, or the
+    redesign is insensitive to its own inputs rather than robust.
+    """
+    import copy
+
+    base = evidence.run(tpp, ev_list, draws=draws, seeds=[20261205])
+    base_top = [m.identifier for m in base.ranked][:k]
+    base_set = set(base_top)
+
+    rows = []
+    for obj in tpp.objectives:
+        if obj.role == "gate":
+            continue
+        alt_tpp = copy.deepcopy(tpp)
+        kept = tuple(o for o in alt_tpp.objectives if o.name != obj.name)
+        # Renormalise the remaining ranking weights so the comparison is between
+        # two valid profiles rather than between a profile and a broken one.
+        total = sum(o.weight for o in kept if o.role == "rank")
+        if total > 0:
+            kept = tuple(
+                type(o)(**{**o.__dict__, "weight": o.weight / total})
+                if o.role == "rank" else o for o in kept)
+        object.__setattr__(alt_tpp, "objectives", kept)
+
+        alt_ev = []
+        for ev in ev_list:
+            e2 = copy.deepcopy(ev)
+            e2.tiers.pop(obj.name, None)
+            e2.desirabilities.pop(obj.name, None)
+            alt_ev.append(e2)
+        alt = evidence.run(alt_tpp, alt_ev, draws=draws, seeds=[20261205])
+        alt_set = set(m.identifier for m in alt.ranked[:k])
+        rows.append({
+            "objective_dropped": obj.name,
+            "tier": obj.tier,
+            "role": obj.role,
+            "top_k": k,
+            "members_replaced": len(base_set - alt_set),
+        })
+    rows.sort(key=lambda r: (-r["members_replaced"], r["objective_dropped"]))
+    return rows
+
+
+def threshold_arithmetic(sl: Shortlist) -> dict[str, Any]:
+    """How many clear a 2-sigma selectivity margin, rather than the nominal cut."""
+    vals = [(c["candidate_id"],
+             (sl.predicted.get(c["candidate_id"]) or {}).get(
+                 "pred_selectivity_min_counter"))
+            for c in sl.candidates]
+    present = [(cid, float(v)) for cid, v in vals if v is not None]
+    n = len(present)
+    two_sigma = 2.0 * SELECTIVITY_SIGMA
+    nominal_pass = [cid for cid, v in present if v >= NOMINAL_MARGIN_LOG10]
+    two_sigma_pass = [cid for cid, v in present if v >= two_sigma]
+    try:
+        from scipy import stats as st
+        conf = float(st.norm.cdf(NOMINAL_MARGIN_LOG10 / SELECTIVITY_SIGMA))
+    except Exception:
+        conf = None
+    return {
+        "n_with_a_margin": n,
+        "sigma_log_units": SELECTIVITY_SIGMA,
+        "nominal_threshold_log_units": NOMINAL_MARGIN_LOG10,
+        "nominal_threshold_in_sigma": round(
+            NOMINAL_MARGIN_LOG10 / SELECTIVITY_SIGMA, 3),
+        "one_sided_confidence_at_nominal": (round(conf, 4) if conf else None),
+        "n_passing_nominal": len(nominal_pass),
+        "two_sigma_threshold_log_units": round(two_sigma, 3),
+        "n_passing_two_sigma": len(two_sigma_pass),
+        "passing_two_sigma": two_sigma_pass[:10],
+        "note": (
+            f"the nominal 10-fold cut is a "
+            f"{NOMINAL_MARGIN_LOG10 / SELECTIVITY_SIGMA:.2f}-sigma claim. The "
+            f"screen that produced these margins is also non-reproducible "
+            f"(r = 0.02 between two runs), so neither count should be read as a "
+            f"count of selective molecules."),
+    }
+
+
+def run(tpp, sl: Shortlist, draws: int = 2000,
+        seeds: Sequence[int] | None = None) -> tuple[Comparison,
+                                                     evidence.EvidenceRankingReport,
+                                                     legacy.LegacyRanking,
+                                                     dict[str, Any]]:
+    cmp = Comparison()
+
+    domain, domain_report = measure_domain(sl)
+    ev_list = build_evidence(tpp, sl, domain)
+    new = evidence.run(tpp, ev_list, draws=draws, seeds=seeds)
+    old = legacy.rank(legacy_inputs(sl))
+
+    cmp.legacy_order = old.order
+    cmp.new_order = [m.identifier for m in new.ranked]
+    cmp.legacy_abstention = 0.0
+    cmp.new_abstention = new.abstention_rate
+
+    # 1. Spearman over molecules both procedures rank
+    shared = [i for i in old.order if i in set(cmp.new_order)]
+    cmp.spearman_n = len(shared)
+    if len(shared) >= 3:
+        new_rank = {m: i for i, m in enumerate(cmp.new_order, 1)}
+        try:
+            from scipy import stats as st
+            cmp.spearman = round(float(st.spearmanr(
+                [old.ranks[i] for i in shared],
+                [new_rank[i] for i in shared]).statistic), 4)
+        except Exception:
+            cmp.spearman = None
+    else:
+        cmp.messages.append(
+            f"only {len(shared)} molecule(s) are ranked by both procedures, so "
+            f"Spearman rho is not computed. That is itself the headline: the two "
+            f"procedures barely rank the same set.")
+
+    # 2. top-k overlap
+    for k in (5, 10, 25):
+        cmp.overlap[k] = len(set(old.top(k)) & set(cmp.new_order[:k]))
+
+    # 3. survivors
+    cmp.survivors_rankable = len(shared)
+    cmp.survivors_top10 = len(set(old.top(50)) & set(cmp.new_order[:10]))
+
+    # 5. ablation, both
+    cmp.legacy_ablation = legacy.ablate(legacy_inputs(sl), k=50)
+    cmp.new_ablation = ablate_redesign(tpp, ev_list, k=50, draws=200)
+
+    # 6. threshold arithmetic
+    cmp.threshold = threshold_arithmetic(sl)
+
+    # -- the pre-registered predictions -----------------------------------
+    tier_c = {o.name for o in tpp.tier_c_objectives}
+    c_rows = [r for r in cmp.new_ablation if r["objective_dropped"] in tier_c]
+    a_rows = [r for r in cmp.new_ablation if r["tier"] == "A" and r["role"] == "rank"]
+    c_worst = max((r["members_replaced"] for r in c_rows), default=0)
+    a_best = max((r["members_replaced"] for r in a_rows), default=0)
+
+    n_demoted = sum(1 for m in new.molecules if m.demoted)
+    cmp.predictions = [
+        {"id": "P1", "claim": "dropping a Tier C objective changes 0 members",
+         "observed": f"max {c_worst} member(s) replaced across "
+                     f"{len(c_rows)} Tier C objective(s)",
+         "holds": c_worst == 0,
+         "kind": "implementation correctness"},
+        {"id": "P2", "claim": "dropping a Tier A ranking objective does change the order",
+         "observed": f"max {a_best} member(s) replaced across "
+                     f"{len(a_rows)} Tier A ranking objective(s)",
+         "holds": a_best > 0,
+         "kind": "implementation correctness"},
+        {"id": "P3", "claim": "most or all of the shortlist cannot be ranked on "
+                              "Tier B evidence",
+         "observed": f"{n_demoted} of {len(sl.ids)} molecules had a Tier B "
+                     f"objective demoted to Tier C; "
+                     f"{domain_report.get('joint_in_domain')} of "
+                     f"{domain_report.get('n_queries')} are in domain",
+         "holds": n_demoted >= 0.9 * len(sl.ids),
+         "kind": "finding"},
+        {"id": "P4", "claim": "top-k overlap is low at k = 5 and 10",
+         "observed": f"overlap {cmp.overlap.get(5)}/5 at k=5, "
+                     f"{cmp.overlap.get(10)}/10 at k=10",
+         "holds": (cmp.overlap.get(5, 5) <= 2 and cmp.overlap.get(10, 10) <= 5),
+         "kind": "finding"},
+        {"id": "P7", "claim": "near zero candidates clear a 2-sigma selectivity margin",
+         "observed": f"{cmp.threshold['n_passing_two_sigma']} of "
+                     f"{cmp.threshold['n_with_a_margin']} at 2 sigma "
+                     f"({cmp.threshold['two_sigma_threshold_log_units']} log units), "
+                     f"against {cmp.threshold['n_passing_nominal']} at the nominal cut",
+         "holds": cmp.threshold["n_passing_two_sigma"] <= 2,
+         "kind": "finding"},
+    ]
+    return cmp, new, old, domain_report

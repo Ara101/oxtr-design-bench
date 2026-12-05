@@ -225,16 +225,67 @@ def cmd_audit(args: argparse.Namespace) -> int:
 
     # -- checks that need docking output ---------------------------------
     backend = tpp.docking_backend(args.modality)
-    for name, why in (
-            ("controls", "needs dual-state docking scores for the control set"),
-            ("replicates", "needs replicate docking scores"),
-            ("null_model", "needs several structures of one identical sequence"),
-            ("size_confound", "needs paired predictions and docking scores")):
-        checks.append({"check": name, "verdict": "NOT_RUN", "messages": [
-            f"{why}. Backend for {args.modality} is '{backend}'"
-            + (f": {dock_cfg.get('reason', '')}" if backend == "none" else "")
-            + ". Supply scores via the library API to run it."]})
-        rec.not_run(name, why)
+    if args.scores:
+        from .audit import controls as controls_mod
+        from .audit import null_models, replicates, size_confound
+        from .ingest import load as load_scores
+
+        sl = load_scores(args.scores)
+        rec.dataset("shortlist", path=Path(args.scores) / "candidates.csv",
+                    role="released shortlist", n_candidates=len(sl.ids))
+        for note in sl.notes:
+            rec.note(note)
+
+        from .ingest.shortlist import (to_control_scores, to_null_inputs,
+                                       to_replicate_scores,
+                                       to_size_confound_inputs)
+
+        # controls -- the gate rests only on structure_conflict == "none"
+        cscores = to_control_scores(sl.controls)
+        qmw = [c["mw"] for c in sl.candidates if c["mw"] is not None]
+        crep = controls_mod.score_controls(
+            tpp, "peptide", cscores, query_mw=qmw,
+            rmsd_pass=float((tpp.raw.get("audit") or {}).get(
+                "redock_rmsd_pass_angstrom", 2.0)))
+        checks.append(crep.as_dict())
+
+        # replicates -- conditions ordered so delta reads active minus inactive
+        rscores = to_replicate_scores(sl.replicates)
+        rrep = replicates.audit_replicates(
+            rscores,
+            requested=int((tpp.raw.get("audit") or {}).get(
+                "conformer_replicates", 5)),
+            conditions=("inactive", "active"))
+        checks.append(rrep.as_dict())
+
+        # null model -- wild-type model pairs build the null
+        reference, groups, nnotes = to_null_inputs(sl.genotypes)
+        nrep = null_models.audit_null(
+            reference, groups, conformer_floor=rrep.noise_floor,
+            basis="paired per-candidate mean difference between two independent "
+                  "structure predictions of the identical wild-type sequence")
+        nrep.messages.extend(nnotes)
+        checks.append(nrep.as_dict())
+
+        # size confound -- predicted affinity vs replicate-mean docking vs MW
+        a, b, size, sids = to_size_confound_inputs(sl)
+        srep = size_confound.report(
+            a, b, size, labels=("pred_affinity", "dock_affinity", "mw"))
+        srep.messages.append(
+            f"computed over the {len(sids)} candidate(s) carrying both a "
+            f"prediction and replicate docking.")
+        checks.append(srep.as_dict())
+    else:
+        for name, why in (
+                ("controls", "needs dual-state docking scores for the control set"),
+                ("replicates", "needs replicate docking scores"),
+                ("null_model", "needs several structures of one identical sequence"),
+                ("size_confound", "needs paired predictions and docking scores")):
+            checks.append({"check": name, "verdict": "NOT_RUN", "messages": [
+                f"{why}. Backend for {args.modality} is '{backend}'"
+                + (f": {dock_cfg.get('reason', '')}" if backend == "none" else "")
+                + ". Pass --scores <dir> to run it."]})
+            rec.not_run(name, why)
 
     text = report.audit_report(checks, tpp.name, args.modality, rec.run_id)
     md = report.write(out / "audit_report.md", text)
@@ -341,14 +392,103 @@ def cmd_bench(args: argparse.Namespace) -> int:
 
 
 def cmd_triage(args: argparse.Namespace) -> int:
-    print("triage needs predictions with intervals and a run id, which the CLI "
-          "cannot invent.")
-    print("Use the library API: oxtr_design_bench.triage.rank.run(...) with a "
-          "Prediction per objective per molecule.")
-    print("A molecule without an interval and a domain status is reported as an "
-          "abstention, by design -- so there is no way to triage from a bare "
-          "score column.")
-    return 2
+    """Rank a released score directory under the evidence tiers."""
+    from . import compare as compare_mod
+    from . import report
+    from .ingest import load as load_scores
+    from .provenance import RunRecorder
+    from .tpp import load_tpp
+
+    if not args.scores:
+        print("triage needs real values to rank. Pass --scores <dir> (see "
+              "data/shortlist/), or use the library API:")
+        print("  oxtr_design_bench.triage.evidence.run(tpp, evidence_list)")
+        print("A molecule with a number but no domain support abstains, by "
+              "design, so there is no way to triage from a bare score column.")
+        return 2
+
+    tpp = load_tpp(args.tpp)
+    sl = load_scores(args.scores)
+    out = Path(args.out)
+    rec = RunRecorder(out, tpp=tpp, modality="small_molecule",
+                      config={"command": "triage", "scores": str(args.scores)},
+                      repo_root=REPO_ROOT)
+    rec.dataset("shortlist", path=Path(args.scores) / "candidates.csv",
+                role="released shortlist", n_candidates=len(sl.ids))
+    rec.seed("monte_carlo", int(args.seed))
+
+    domain, domain_report = compare_mod.measure_domain(sl)
+    ev = compare_mod.build_evidence(tpp, sl, domain)
+    rep = evidence_run = __import__(
+        "oxtr_design_bench.triage.evidence", fromlist=["run"]).run(
+        tpp, ev, draws=int(args.draws), seeds=[int(args.seed)])
+
+    text = report.evidence_report(rep.as_dict(), domain_report, rec.run_id)
+    md = report.write(out / "triage_report.md", text)
+    js = report.write_json(out / "triage_report.json", rep.as_dict(), rec.run_id)
+    rec.output(md, role="report")
+    rec.output(js, role="report-json")
+    rec.write()
+
+    print(text)
+    print(f"
+wrote {md}")
+    print(f"ABSTENTION RATE: "
+          f"{'n/a' if rep.abstention_rate is None else f'{100 * rep.abstention_rate:.1f}%'} "
+          f"({len(rep.abstained)} of {rep.n_input})")
+    return 0
+
+
+def cmd_compare(args: argparse.Namespace) -> int:
+    """Run both ranking procedures and write verdict.md."""
+    from . import compare as compare_mod
+    from . import report
+    from .ingest import load as load_scores
+    from .provenance import RunRecorder
+    from .tpp import load_tpp
+
+    tpp = load_tpp(args.tpp)
+    sl = load_scores(args.scores)
+    out = Path(args.out)
+    rec = RunRecorder(out, tpp=tpp, modality="small_molecule",
+                      config={"command": "compare", "draws": args.draws},
+                      repo_root=REPO_ROOT)
+    rec.dataset("shortlist", path=Path(args.scores) / "candidates.csv",
+                role="released shortlist", n_candidates=len(sl.ids))
+    rec.dataset("train_oxtr", path=Path(args.scores) / "train_oxtr.csv",
+                role="applicability reference")
+    for s in (tpp.raw.get("ranking") or {}).get("stability", {}).get(
+            "seeds", [20261205]):
+        rec.seed(f"monte_carlo_{s}", int(s))
+
+    cmp, new, old, domain_report = compare_mod.run(tpp, sl, draws=int(args.draws))
+    for n in sl.notes:
+        rec.note(n)
+
+    text = report.verdict_report(cmp.as_dict(), new.as_dict(), old.as_dict(),
+                                 domain_report, sl.notes, rec.run_id)
+    verdict = report.write(Path(args.verdict), text)
+    js = report.write_json(out / "comparison.json",
+                           {"comparison": cmp.as_dict(),
+                            "redesigned": new.as_dict(),
+                            "legacy": old.as_dict(),
+                            "applicability": domain_report}, rec.run_id)
+    rec.output(js, role="comparison-json")
+    manifest = rec.write()
+
+    print(text)
+    print(f"
+wrote {verdict}
+      {js}
+      {manifest}")
+    failed = [p for p in cmp.predictions
+              if p["kind"] == "implementation correctness" and not p["holds"]]
+    if failed:
+        print("
+IMPLEMENTATION CHECK FAILED: "
+              + ", ".join(p["id"] for p in failed))
+        return 1
+    return 0
 
 
 def cmd_manifest(args: argparse.Namespace) -> int:
@@ -465,6 +605,9 @@ def build_parser() -> argparse.ArgumentParser:
                                             "co-crystal ligand when omitted")
     p.add_argument("--train", type=Path, help="CSV of training molecules")
     p.add_argument("--query", type=Path, help="CSV of query molecules")
+    p.add_argument("--scores", type=Path,
+                   help="directory of real score files (see data/shortlist/). "
+                        "Without it, the checks that need scores report NOT_RUN.")
     p.set_defaults(func=cmd_audit)
 
     p = sub.add_parser("bench", help="run a benchmark")
@@ -483,11 +626,23 @@ def build_parser() -> argparse.ArgumentParser:
     pb.add_argument("--seed", type=int, default=42)
     pb.set_defaults(func=cmd_bench)
 
-    p = sub.add_parser("triage", help="rank a scored set")
-    p.add_argument("--tpp", type=Path)
+    p = sub.add_parser("triage", help="rank a scored set under the evidence tiers")
+    p.add_argument("--tpp", type=Path, default=Path("tpps/tocolytic.yaml"))
+    p.add_argument("--scores", type=Path, help="directory of real score files")
     p.add_argument("--in", dest="input", type=Path)
     p.add_argument("--out", type=Path, default=Path("out/triage"))
+    p.add_argument("--draws", type=int, default=2000)
+    p.add_argument("--seed", type=int, default=20261205)
     p.set_defaults(func=cmd_triage)
+
+    p = sub.add_parser("compare",
+                       help="run the legacy and redesigned rankings and write verdict.md")
+    p.add_argument("--tpp", type=Path, default=Path("tpps/tocolytic.yaml"))
+    p.add_argument("--scores", type=Path, default=Path("data/shortlist"))
+    p.add_argument("--out", type=Path, default=Path("out/compare"))
+    p.add_argument("--verdict", type=Path, default=Path("verdict.md"))
+    p.add_argument("--draws", type=int, default=2000)
+    p.set_defaults(func=cmd_compare)
 
     p = sub.add_parser("manifest", help="verify a run's provenance")
     msub = p.add_subparsers(dest="manifest_action", required=True)
