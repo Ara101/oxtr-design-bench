@@ -39,39 +39,205 @@ rediscovery_validation:
     claim stronger than that needs the assay-level pull.
 
 objectives:
-  - name: oxtr_affinity
-    weight: 0.55
-    goal: maximize
-    role: rank
-    note: Predicted pActivity at OXTR, reported only with its interval and domain status.
-  - name: selectivity_margin_v1ar
+  # ---------------------------------------------------------------------------
+  # TIER A -- deterministic, or empirical with a published error. These rank.
+  #
+  # The breakpoints below are PUBLISHED PRECEDENT VALUES, cited per objective.
+  # They are oral small-molecule drug-likeness thresholds, NOT OXTR tocolytic
+  # thresholds: no one has published desirability curves for this target. Two
+  # consequences a reader must carry:
+  #   - they encode "looks like an orally available drug", not "will work as a
+  #     tocolytic";
+  #   - CNS MPO (Wager et al., ACS Chem Neurosci 2010) is the usual precedent for
+  #     this method and is deliberately NOT used, because its thresholds select
+  #     for brain penetration and a tocolytic acts on myometrium. Borrowing them
+  #     would have optimised for the wrong compartment.
+  # Replace them with target-specific values when the lab has them.
+  # ---------------------------------------------------------------------------
+  - name: qed
     weight: 0.30
     goal: maximize
+    tier: A
     role: rank
+    source: "Bickerton et al., Nat Chem 4:90-98 (2012)"
     note: >-
-      OXTR minus V1aR, in log units. Requires counter-screen predictions from
-      the SAME run id; a margin assembled from two runs is not a margin.
-  - name: synthetic_accessibility
-    weight: 0.15
-    goal: maximize
-    role: rank
-    note: Negated SAScore, so higher is easier to make.
+      QED is itself a desirability aggregation over eight properties fitted to
+      oral drugs, so it is used directly rather than re-deriving its curves. Its
+      presence is also why MW, cLogP and TPSA are not separate ranking terms:
+      that would double-count them.
+    desirability:
+      shape: larger_is_better
+      lower: 0.10
+      target: 0.70
+      citation: >-
+        Bickerton et al., Nat Chem 4:90-98 (2012). QED is reported on [0,1];
+        0.70 is a commonly used "attractive" level and 0.10 the practical floor.
 
-  # Bias is a flag, never a ranker. A bias model that mis-orders carbetocin and
-  # oxytocin -- the two ligands whose pathway behaviour is actually documented --
-  # cannot order a shortlist of agonists, whatever its reported accuracy.
-  - name: pathway_bias
-    role: flag
+  - name: synthetic_accessibility
+    weight: 0.25
+    goal: minimize
+    tier: A
+    role: rank
+    source: "Ertl & Schuffenhauer, J Cheminform 1:8 (2009)"
+    note: Lower SAScore is easier to make; the scale runs 1 (easy) to 10 (hard).
+    desirability:
+      shape: smaller_is_better
+      lower: 7.0
+      target: 3.0
+      citation: >-
+        Ertl & Schuffenhauer, J Cheminform 1:8 (2009). SAScore 1-10; the paper
+        places most drug-like synthesisable molecules below ~6, so 3 is taken as
+        fully desirable and 7 as the practical ceiling.
+
+  - name: aqueous_solubility
+    weight: 0.20
     goal: maximize
+    tier: A
+    role: rank
+    source: "Delaney, J Chem Inf Comput Sci 44:1000-1005 (2004)"
+    note: >-
+      ESOL log S. Tier A rather than B because it is an empirical model with a
+      published error (RMSE ~0.87 log units on its test set), not an
+      unvalidated prediction -- but that error is wide and the interval carries it.
+    desirability:
+      shape: larger_is_better
+      lower: -6.5
+      target: -4.0
+      citation: >-
+        Delaney, J Chem Inf Comput Sci 44:1000-1005 (2004). log S < -6 is
+        conventionally "insoluble" and > -4 comfortably soluble for an oral drug.
+
+  - name: oral_absorption_shape
+    weight: 0.25
+    goal: maximize
+    tier: A
+    role: rank
+    source: "Veber et al., J Med Chem 45:2615-2623 (2002)"
+    note: >-
+      TPSA, as the single property Veber found to separate oral bioavailability.
+      Two-sided: too polar stops permeation, too apolar stops dissolution.
+      Veber's data are RAT oral bioavailability, which is the main reason to
+      treat this as shape-of-molecule evidence and not a prediction of human PK.
+    desirability:
+      shape: hump
+      lower: 20.0
+      target: 40.0
+      target_upper: 90.0
+      upper: 140.0
+      citation: >-
+        Veber et al., J Med Chem 45:2615-2623 (2002): TPSA <= 140 A^2 predicts
+        good rat oral bioavailability. The 40-90 A^2 plateau is the interval
+        reported as most favourable for passive absorption.
+
+  # ---------------------------------------------------------------------------
+  # TIER B -- a model prediction WITH quantified uncertainty AND the query inside
+  # the model's domain. Ranks, with an interval. Tier is decided PER MOLECULE at
+  # triage: this same objective is Tier C for an out-of-domain molecule, and on
+  # the current data that is expected to be all of them.
+  # ---------------------------------------------------------------------------
+  - name: oxtr_affinity
+    weight: 0.0
+    goal: maximize
+    tier: B
+    role: flag
+    validated: true
+    source: "random forest on the public Papyrus OXTR set; independent test R^2 = 0.459, RMSE 0.73 log units"
+    note: >-
+      Declared Tier B, carried as a FLAG with no weight, and promoted to a
+      ranking term only for a molecule inside the model's applicability domain.
+      It is not given a weight here because the domain check decides per
+      molecule, and on this shortlist no molecule passes it: an RMSE of 0.73 log
+      units is roughly 5-fold in potency, and the shortlist sits at Tanimoto
+      0.18-0.20 to a training set whose own internal similarity is 0.76-0.81.
+      The triage stage reports it with an interval where it qualifies and
+      abstains where it does not.
+
+  # ---------------------------------------------------------------------------
+  # TIER C -- out-of-domain, unvalidated, or non-reproducible. Gate or flag only.
+  # The loader REFUSES to give any of these a weight.
+  # ---------------------------------------------------------------------------
+  - name: pathway_bias
+    goal: maximize
+    tier: C
+    role: flag
+    validated: false
+    source: "BiasNet 2021 classifier"
+    note: >-
+      Non-discriminating and mis-ordered on the only ligands whose pathway
+      behaviour is documented: it assigns 96.4% of the library to one class,
+      correlates with affinity at r = +0.03, and ranks carbetocin below
+      oxytocin when carbetocin is the experimentally Gq-preferring one. Under
+      the legacy composite this term alone replaced 37 of the top 50.
+
+  - name: selectivity_margin_v1ar
+    goal: maximize
+    tier: C
+    role: flag
+    validated: false
+    source: "random forests on public V1aR/V1bR/V2R sets"
+    note: >-
+      NON-REPRODUCIBLE, which is why it cannot gate either. Two executions
+      against the same four models assigned the same 50 molecules indices
+      correlating at r = 0.02 and differing by 1.22 log units; 50/50 cleared the
+      nominal 10-fold margin under one run and 1/50 under the other. Propagating
+      each model's own test error gives sigma = 1.03 log units, so a "10-fold
+      selectivity" claim is a 0.98-sigma claim.
+
+  - name: predicted_toxicity
+    goal: maximize
+    tier: C
+    role: flag
     validated: false
     note: >-
-      Unvalidated until assay. Reported beside its control concordance, never
-      used to rank. For an antagonist profile it is informational only.
+      Placeholder, deliberately unimplemented. Predicted hERG/Ames/hepatotoxicity
+      endpoints are Tier C unless a validation statistic AND an applicability
+      domain are supplied with them. Structural alerts are a different thing:
+      PAINS and Brenk are deterministic given the catalog and sit in Tier A as
+      hard gates below.
+
+  # ---------------------------------------------------------------------------
+  # Gates. Deterministic given the catalog, so Tier A -- but gates, not weights.
+  # ---------------------------------------------------------------------------
+  - name: structural_alerts
+    goal: maximize
+    tier: A
+    role: gate
+    note: PAINS and Brenk via RDKit FilterCatalog; deterministic, so a gate.
 
   - name: applicability_domain
-    role: gate
     goal: maximize
-    note: Out-of-domain queries abstain. An abstention is a result, not a gap.
+    tier: A
+    role: gate
+    note: >-
+      Deterministic given the training set and the fingerprint. Out of domain
+      means abstain, which is what demotes oxtr_affinity from Tier B to Tier C
+      per molecule.
+
+ranking:
+  # Two rankings, reported together. Where they disagree, that disagreement is
+  # the finding: a molecule high by desirability but on a deep Pareto front is a
+  # weighting artifact.
+  desirability:
+    aggregation: geometric_mean
+    citation: >-
+      Derringer & Suich, J Qual Technol 12:214-219 (1980). Geometric mean, not
+      arithmetic: any d = 0 then eliminates the compound, which is the correct
+      semantics for a hard requirement and the behaviour a weighted sum lacks.
+  pareto:
+    enabled: true
+    note: >-
+      Non-dominated sorting over the Tier A/B objectives. Needs no weights at
+      all, which is the point -- it is the ranking that survives the objection
+      that the weights were arbitrary.
+  stability:
+    draws: 2000
+    k_values: [5, 10, 25]
+    seeds: [20261205, 20261206]
+    note: >-
+      A point rank implies a precision the inputs lack. Each Tier B prediction
+      is drawn from its interval and the ranking recomputed, reporting
+      P(in top-k) and a rank interval. Two seeds, so the probabilities can be
+      shown stable to +/-0.01 rather than asserted to be.
 
 hard_gates:
   small_molecule:

@@ -1,35 +1,52 @@
 #!/usr/bin/env python
 """
-leak_check.py -- refuse to let private material reach this repo.
+leak_check.py -- refuse to let private material reach this repo, except what is
+deliberately released.
 
 This repo is a clean-room rebuild. The project it draws its lessons from holds
 candidate structures in its results, its data and its git history. Nothing from
 that side may appear here, in the working tree OR in any commit this repo has
-ever made.
+ever made -- unless a path is named in the release allow-list.
 
 WHAT IT SCANS
     1. every tracked and untracked file in the working tree
     2. `git log -p --all` -- the full patch text of every commit on every ref,
        because a file deleted in a later commit is still in the history
 
-WHAT IT LOOKS FOR
-    - canonical SMILES and InChIKeys of GENERATED molecules, read from a
-      deny-list that lives OUTSIDE this repo and is never committed
-    - shortlist identifiers (rank01..rank50, top50_candidates, ...)
-    - private infrastructure strings (usernames, cluster paths)
-    - file extensions that carry coordinates, weights or office documents
+THREE CLASSES OF FORBIDDEN CONTENT, AND THEY ARE NOT EQUIVALENT
+
+    MOLECULES            canonical SMILES and InChIKeys of GENERATED molecules,
+                         read from a deny-list that lives OUTSIDE this repo
+    SHORTLIST_IDENTIFIERS  rank01..rank50, top50_candidates, ranked_candidates_
+    PRIVATE_INFRA        usernames, cluster paths, private job names
+
+The distinction is the point. Releasing a shortlist means releasing molecules and
+the identifiers that cite them. It NEVER means releasing a cluster path or a
+username, and it never means releasing a file nobody signed off on.
+
+THE RELEASE ALLOW-LIST
+    `data/shortlist/RELEASED.txt` names repo-relative paths whose private content
+    is deliberately released, under a sign-off recorded in that file. A listed
+    path is exempt from the MOLECULE deny-list and from SHORTLIST_IDENTIFIERS --
+    and from NOTHING ELSE. PRIVATE_INFRA and the forbidden extensions still
+    apply inside a released file.
+
+    Absent or empty allow-list means the strict default: nothing is released.
+
+    Publication is irreversible. A structure pushed to a public git history
+    cannot be withdrawn, so the allow-list is deliberately explicit, per-path,
+    and refuses directories and globs.
 
 THE DENY-LIST IS BUILT FROM GENERATED MOLECULES ONLY
     Public OXTR ligands legitimately appear on both sides: the control set here
     and the training data there are the same public Papyrus/ChEMBL compounds. A
     deny-list built from every molecule in the source repo would therefore block
-    this repo's own controls. The builder subtracts the public set; this checker
-    trusts that subtraction and says so in its output, so a deny-list built the
-    wrong way is visible rather than silently over-blocking.
+    this repo's own controls. The builder subtracts the public set.
 
 USAGE
     python tools/leak_check.py --denylist /path/outside/repo/oxtr_denylist.txt
-    python tools/leak_check.py --denylist ... --no-history     # tree only, faster
+    python tools/leak_check.py --denylist ... --deep        # before every push
+    python tools/leak_check.py --denylist ... --no-history  # tree only, faster
 
 Exit codes: 0 clean, 1 hit found, 2 could not run the check.
 """
@@ -42,33 +59,39 @@ import sys
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
-# Literal strings that must never appear. Shortlist identifiers, the private
-# cluster's account and path conventions, and the source project's owner handle.
-FORBIDDEN_SUBSTRINGS: tuple[str, ...] = (
+# Identifiers that cite a specific shortlist member. Releasing a shortlist means
+# releasing these; they are exempt inside an allow-listed path and nowhere else.
+SHORTLIST_IDENTIFIERS: tuple[str, ...] = (
     *(f"rank{i:02d}" for i in range(1, 51)),
     "top50_candidates",
     "ranked_candidates_",
-    "fold_oxytocin",
+)
+
+# Private infrastructure. NEVER releasable, allow-list or not: a cluster path or
+# a username is not science and publishing one serves no one.
+PRIVATE_INFRA: tuple[str, ...] = (
     "ltukei",
     "/gscratch",
     "klone",
     "ara1o1",
+    "fold_oxytocin",
 )
 
 # Extensions that carry coordinates, trained weights or office documents. None
-# of these belong in this repo; see README, "What this repo does not contain".
+# belong in this repo, inside a released path or out of it.
 FORBIDDEN_EXTENSIONS: tuple[str, ...] = (
     ".cif", ".mlp", ".pkl", ".pptx", ".docx",
 )
 
-# This file necessarily names the things it forbids, and the README explains the
-# policy. Both are allowed to contain the literals; nothing else is.
+ALLOWLIST_PATH = "data/shortlist/RELEASED.txt"
+
+# This file necessarily names the things it forbids, and the README and notice
+# explain the policy. They may contain the literals; nothing else may.
 SELF_EXEMPT = {
     "tools/leak_check.py",
     "tools/build_denylist.py",
 }
 
-# Binary and vendored paths are not scanned for text hits.
 SKIP_DIR_PARTS = {".git", "__pycache__", ".pytest_cache", "node_modules",
                   ".ruff_cache", ".venv", "venv", "build", "dist"}
 
@@ -77,6 +100,9 @@ TEXT_SUFFIXES = {
     ".csv", ".tsv", ".sh", ".sbatch", ".smi", ".rst", ".gitignore",
     ".gitattributes", "",
 }
+
+_SMILES_TOKEN = re.compile(r"[A-Za-z0-9@+\-\[\]()=#$%:/\\.*]{8,}")
+_INCHIKEY = re.compile(r"\b[A-Z]{14}-[A-Z]{10}-[A-Z]\b")
 
 
 class Hit:
@@ -92,7 +118,6 @@ class Hit:
 
 # ---------------------------------------------------------------------------
 def load_denylist(path: Path) -> tuple[set[str], set[str], str]:
-    """Parse the external deny-list into (smiles, inchikeys, header)."""
     if not path.is_file():
         raise SystemExit(
             f"leak_check: deny-list not found at {path}\n"
@@ -126,6 +151,50 @@ def load_denylist(path: Path) -> tuple[set[str], set[str], str]:
     return smiles, keys, " | ".join(header)
 
 
+def load_allowlist(root: Path) -> tuple[set[str], list[str], list[str]]:
+    """Read the release allow-list.
+
+    Returns (released paths, sign-off lines, problems). A malformed entry is a
+    PROBLEM and not a silent pass: a directory or a glob is refused, because an
+    allow-list that can match a file nobody looked at is not a sign-off.
+    """
+    path = root / ALLOWLIST_PATH
+    if not path.is_file():
+        return set(), [], []
+    released: set[str] = set()
+    signoff: list[str] = []
+    problems: list[str] = []
+    for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        s = raw.strip()
+        if not s:
+            continue
+        if s.startswith("#"):
+            signoff.append(s.lstrip("# ").rstrip())
+            continue
+        if any(ch in s for ch in "*?["):
+            problems.append(f"glob patterns are refused: {s!r}")
+            continue
+        if s.endswith("/"):
+            problems.append(f"directories are refused, name each file: {s!r}")
+            continue
+        p = (root / s)
+        if p.is_dir():
+            problems.append(f"{s!r} is a directory; name each file")
+            continue
+        if not p.is_file():
+            problems.append(f"{s!r} is listed as released but does not exist")
+            continue
+        released.add(s)
+
+    # The allow-list is itself released, because it has to name the identifiers
+    # it exempts in order to describe the release. It is exempt from the
+    # molecule deny-list and the shortlist identifiers like any released path,
+    # and -- like every released path -- still subject to PRIVATE_INFRA and the
+    # forbidden extensions. A cluster path inside the allow-list still fails.
+    released.add(ALLOWLIST_PATH)
+    return released, signoff, problems
+
+
 def iter_tree_files(root: Path):
     for p in sorted(root.rglob("*")):
         if not p.is_file():
@@ -148,43 +217,44 @@ def read_text(path: Path) -> str | None:
     return data.decode("utf-8", errors="replace")
 
 
-# Characters that can appear in a SMILES string. Splitting on everything else
-# yields the candidate tokens: a SMILES written as a CSV field, a JSON value, a
-# Python literal or a word in prose is a maximal run of these characters.
-_SMILES_TOKEN = re.compile(r"[A-Za-z0-9@+\-\[\]()=#$%:/\\.*]{8,}")
-_INCHIKEY = re.compile(r"\b[A-Z]{14}-[A-Z]{10}-[A-Z]\b")
-
-
 def scan_text(label: str, text: str, smiles: set[str], keys: set[str],
-              exempt: bool = False, deep: bool = False) -> list[Hit]:
+              self_exempt: bool = False, released: bool = False,
+              deep: bool = False) -> list[Hit]:
     """Scan one blob of text.
 
-    MATCHING IS LINEAR IN THE TEXT, NOT IN THE DENY-LIST. With 25,000 denied
-    molecules and a git history of thousands of added lines, testing containment
-    of every entry in every line is hundreds of millions of substring searches
-    and does not finish. Instead the text is split into SMILES-shaped tokens and
-    intersected with the deny-list as a hash set, which is one pass either way.
+    ``released`` exempts the molecule deny-list and the shortlist identifiers.
+    It does NOT exempt PRIVATE_INFRA. ``self_exempt`` additionally exempts
+    PRIVATE_INFRA, and is only for the two tools that must name what they
+    forbid.
 
-    A token scan catches a SMILES anywhere it is delimited -- a CSV field, a JSON
-    value, a code literal, a word in prose -- which covers every realistic way a
-    structure reaches a file. What it does not catch is a denied SMILES
-    concatenated into a longer unbroken string. ``deep=True`` adds the full
-    substring scan for that case; it is slow and is meant for the final check
-    before a push, not for every run.
+    MATCHING IS LINEAR IN THE TEXT, NOT IN THE DENY-LIST. With 25,000 denied
+    molecules and thousands of added lines of history, testing containment of
+    every entry against every line does not finish. The text is split into
+    SMILES-shaped tokens and intersected with the deny-list as a hash set. That
+    catches a SMILES anywhere it is delimited -- a CSV field, a JSON value, a
+    code literal, a word in prose. ``deep=True`` adds the full substring scan,
+    which also catches one concatenated into a longer unbroken string.
     """
     hits: list[Hit] = []
+    lowered = text.lower()
 
-    if not exempt:
-        lowered = text.lower()
-        for frag in FORBIDDEN_SUBSTRINGS:
+    if not self_exempt:
+        for frag in PRIVATE_INFRA:
             if frag.lower() in lowered:
-                hits.append(Hit(label, f"forbidden string {frag!r}"))
+                hits.append(Hit(label, f"PRIVATE_INFRA {frag!r}",
+                                "never releasable" if released else ""))
+        if not released:
+            for frag in SHORTLIST_IDENTIFIERS:
+                if frag.lower() in lowered:
+                    hits.append(Hit(label, f"shortlist identifier {frag!r}"))
+
+    if released:
+        return hits
 
     if keys:
         for m in set(_INCHIKEY.findall(text)):
             if m in keys:
                 hits.append(Hit(label, "generated-molecule InChIKey", m))
-
     if smiles:
         for token in set(_SMILES_TOKEN.findall(text)):
             if token in smiles:
@@ -199,25 +269,27 @@ def scan_text(label: str, text: str, smiles: set[str], keys: set[str],
 
 
 def scan_tree(root: Path, smiles: set[str], keys: set[str],
-               deep: bool = False) -> tuple[list[Hit], int]:
+              released: set[str], deep: bool = False) -> tuple[list[Hit], int]:
     hits: list[Hit] = []
     n = 0
     for path in iter_tree_files(root):
         rel = path.relative_to(root).as_posix()
         if path.suffix.lower() in FORBIDDEN_EXTENSIONS:
-            hits.append(Hit(rel, f"forbidden file extension {path.suffix}"))
+            hits.append(Hit(rel, f"forbidden file extension {path.suffix}",
+                            "released paths are not exempt from this"
+                            if rel in released else ""))
         text = read_text(path)
         if text is None:
             continue
         n += 1
         hits.extend(scan_text(rel, text, smiles, keys,
-                              exempt=rel in SELF_EXEMPT, deep=deep))
+                              self_exempt=rel in SELF_EXEMPT,
+                              released=rel in released, deep=deep))
     return hits, n
 
 
 def scan_history(root: Path, smiles: set[str], keys: set[str],
-                  deep: bool = False) -> tuple[list[Hit], int]:
-    """Scan the patch text of every commit on every ref."""
+                 released: set[str], deep: bool = False) -> tuple[list[Hit], int]:
     head = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", "HEAD"],
                           capture_output=True, text=True)
     if head.returncode != 0:
@@ -248,7 +320,8 @@ def scan_history(root: Path, smiles: set[str], keys: set[str],
             continue
         label = f"history {commit} {current_file}".rstrip()
         hits.extend(scan_text(label, line[1:], smiles, keys,
-                              exempt=current_file in SELF_EXEMPT, deep=deep))
+                              self_exempt=current_file in SELF_EXEMPT,
+                              released=current_file in released, deep=deep))
     return hits, n_commits
 
 
@@ -260,11 +333,10 @@ def main() -> int:
                     help="path to the deny-list, which must be OUTSIDE this repo")
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     ap.add_argument("--no-history", action="store_true",
-                    help="scan the working tree only (faster; not sufficient to push)")
+                    help="scan the working tree only (not sufficient to push)")
     ap.add_argument("--deep", action="store_true",
-                    help="also run the full substring scan, which catches a denied "
-                         "SMILES concatenated inside a longer unbroken string. Slow; "
-                         "intended for the final check before a push.")
+                    help="also run the full substring scan. Slow; run it before "
+                         "every push.")
     args = ap.parse_args()
 
     root = args.root.resolve()
@@ -279,6 +351,7 @@ def main() -> int:
         return 2
 
     smiles, keys, header = load_denylist(deny)
+    released, signoff, problems = load_allowlist(root)
 
     print("=" * 78)
     print("LEAK CHECK")
@@ -286,26 +359,43 @@ def main() -> int:
     print(f"  repo            : {root}")
     print(f"  deny-list       : {deny}  (not in repo)")
     print(f"  entries         : {len(smiles)} SMILES, {len(keys)} InChIKeys")
-    print(f"  forbidden text  : {len(FORBIDDEN_SUBSTRINGS)} substrings, "
+    print(f"  forbidden text  : {len(SHORTLIST_IDENTIFIERS)} shortlist identifiers, "
+          f"{len(PRIVATE_INFRA)} private-infra strings, "
           f"{len(FORBIDDEN_EXTENSIONS)} extensions")
     print(f"  matching        : {'token + deep substring' if args.deep else 'token'}")
-    if header:
-        print(f"  deny-list build : {header}")
     if "public_subtracted" not in header:
         print("  WARNING: the deny-list header does not record a public-set")
-        print("           subtraction. If it was built from every molecule in the")
-        print("           source repo it will block this repo's own public")
-        print("           controls. Rebuild it with tools/build_denylist.py.")
+        print("           subtraction; rebuild it with tools/build_denylist.py.")
+
+    print()
+    if released:
+        print(f"  RELEASED PATHS ({len(released)}), exempt from the molecule")
+        print(f"  deny-list and shortlist identifiers -- and nothing else:")
+        for rel in sorted(released):
+            print(f"    {rel}")
+        if signoff:
+            print("  sign-off recorded in the allow-list:")
+            for line in signoff:
+                print(f"    {line}")
+    else:
+        print(f"  RELEASED PATHS: none. Strict default -- no private content is")
+        print(f"  releasable. (Allow-list: {ALLOWLIST_PATH})")
+    if problems:
+        print()
+        print("  ALLOW-LIST PROBLEMS -- these entries release nothing:")
+        for p in problems:
+            print(f"    {p}")
     print()
 
-    tree_hits, n_files = scan_tree(root, smiles, keys, deep=args.deep)
+    tree_hits, n_files = scan_tree(root, smiles, keys, released, deep=args.deep)
     print(f"  working tree    : {n_files} text files scanned, {len(tree_hits)} hit(s)")
 
     hist_hits: list[Hit] = []
     if args.no_history:
         print("  git history     : SKIPPED (--no-history). Not sufficient to push.")
     else:
-        hist_hits, n_commits = scan_history(root, smiles, keys, deep=args.deep)
+        hist_hits, n_commits = scan_history(root, smiles, keys, released,
+                                            deep=args.deep)
         if n_commits == 0:
             print("  git history     : no commits yet")
         else:
@@ -314,6 +404,11 @@ def main() -> int:
 
     hits = tree_hits + hist_hits
     print()
+    if problems:
+        print("=" * 78)
+        print("FAIL -- the release allow-list is malformed; fix it before pushing.")
+        print("=" * 78)
+        return 1
     if hits:
         print("=" * 78)
         print(f"FAIL -- {len(hits)} hit(s). Nothing may be pushed until these are gone.")
@@ -323,18 +418,19 @@ def main() -> int:
         if len(hits) > 200:
             print(f"  ... and {len(hits) - 200} more")
         print()
-        print("  A hit in the WORKING TREE: delete or rewrite the offending content.")
+        print("  A hit in the WORKING TREE: delete or rewrite the offending content,")
+        print(f"  or -- for a molecule or a shortlist identifier only -- add its path")
+        print(f"  to {ALLOWLIST_PATH} under a recorded sign-off.")
         print("  A hit in the HISTORY: the history must be rebuilt. This repo is a")
         print("  clean room -- start a fresh `git init` rather than rewriting.")
         return 1
 
     print("=" * 78)
     print("PASS -- no private material in the working tree" +
-          ("" if args.no_history else " or the history") + ".")
+          ("" if args.no_history else " or the history") +
+          (f", beyond the {len(released)} released path(s) above." if released
+           else "."))
     print("=" * 78)
-    if not args.no_history:
-        print("  Delete the deny-list when the port is finished:")
-        print(f"    rm {deny}")
     return 0
 
 

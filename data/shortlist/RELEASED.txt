@@ -1,0 +1,51 @@
+# RELEASE ALLOW-LIST
+#
+# Paths listed below are exempt from the molecule deny-list and from the
+# shortlist identifiers (rank01..rank50, top50_candidates, ranked_candidates_).
+# They are exempt from NOTHING ELSE: private infrastructure strings (usernames,
+# cluster paths, private job names) and the forbidden file extensions still
+# apply inside every file named here.
+#
+# One file per line. Directories and globs are refused, because an allow-list
+# that can match a file nobody looked at is not a sign-off.
+#
+# PUBLICATION IS IRREVERSIBLE. A structure pushed to a public git history cannot
+# be withdrawn.
+#
+# ---------------------------------------------------------------------------
+# SIGN-OFF
+#
+# Released by: K. Lionel Tukei (Imoukhuede Lab, UW Bioengineering), 2026-12-05.
+# Scope: the 50 shortlist candidate structures and their identifiers, their
+#   predicted property values, and the dual-state and genotype docking
+#   replicates for the 20 of them that were docked.
+# Basis: decision recorded by the owner on 2026-12-05 for the Nucleate PNW x
+#   CDL-Seattle Women's Health Research Acceleration Challenge submission
+#   (due 2026-12-06), which requires a public repository link.
+#
+# OUTSTANDING AT THE TIME OF SIGN-OFF -- recorded, not resolved:
+#   - UW CoMotion has not chosen a licence; there is still no LICENSE file.
+#   - Co-authors (Chansky, Sundaram, Fang, Frolova, England) had not been
+#     notified that these structures were being published. The manuscript is in
+#     preparation and the novelty position is theirs too.
+#   - Organizer IP terms had not been received.
+# These were put to the owner before the release and the owner elected to
+# proceed and accept responsibility. They are listed here so that the record
+# shows what was known at the time, not to imply they were cleared.
+#
+# NOT RELEASED, and still refused by the strict default:
+#   - the other ~24,950 generated molecules
+#   - the 7,498-molecule filtered pool
+#   - model weights, receptor coordinates, cluster paths, usernames
+# ---------------------------------------------------------------------------
+
+data/shortlist/candidates.csv
+data/shortlist/predicted.csv
+data/shortlist/dualstate_replicates.csv
+data/shortlist/genotype.csv
+
+# Documentation of the released content. These cite the identifiers above, which
+# is their purpose; they carry no structures.
+data/shortlist/README.md
+README.md
+VALIDATION_PLAN.md
