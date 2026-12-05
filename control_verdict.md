@@ -89,6 +89,16 @@ unlucky; the two agree within 2 points everywhere except SAScore in the pool.
 | C1 | QED ≥ 0.70 share ≤ 78% in each draw | gen 74%; **pool 90%**; **229-set 98%** | **partly** — gen only |
 | C2 | d = 1.0000 share ≤ 46% in each draw | gen 32%; pool 42%; **229-set 72%** | **partly** — gen and pool |
 | C3 | all five peptides in the bottom five; small-molecule median > peptide median | peptides are the bottom five, all at d = 0.0000; medians 0.7787 vs 0.0000 | **YES** |
+
+> C3 was pre-registered over the **14** controls then in the repo (5 peptides, 9
+> small molecules). Two further independent antagonists — SSR-126768A and
+> L-371,257 — were sourced from PubChem and added afterwards, taking the set to
+> **16**. C3 is reported above on the pre-registered 14 and **holds identically
+> on all 16**: the peptides are still the bottom five at d = 0.0000 and the
+> small-molecule median is still 0.7787. The addition strengthened the
+> conclusion rather than changing it, because L-371,257 is `structure_conflict:
+> none` and scores 0.9416, taking the load-bearing controls from two to three.
+> `VALIDATION_PLAN_control.md` is not edited to match; it stands as committed.
 | C4 | both shares monotone non-decreasing along gen → pool → 229 → 50 | QED 0.74 ≤ 0.90 ≤ 0.96 ≤ 0.98 holds; **tie share 0.34 ≤ 0.41 ≤ 0.71 > 0.66** | **partly** — QED only |
 
 C1 and C2 failing on the later populations is the finding, not a
@@ -137,35 +147,59 @@ molecules. Oxytocin and carbetocin are in routine obstetric use; the scale says
 nothing about whether they work. This is the limitation already stated in the
 README and `tpps/tocolytic.yaml`, now with evidence behind it.
 
-Critically, **the two controls that carry any weight both score well**:
-nolasiban d = 1.0000 and cligosiban d = 0.9215, the only controls both
-structurally independent of the co-crystals and size-matched to the candidates,
-and the closest real-world match to the oral antagonist the `tocolytic` TPP
-describes. The scale is therefore **not mis-set for the molecule class the TPP
-asks for** — which is the one way C3 could have been bad news.
+Critically, **the three controls that carry any weight all score well**:
+nolasiban d = 1.0000, L-371,257 d = 0.9416 and cligosiban d = 0.9215 — the
+controls that are both structurally independent of the co-crystals and
+size-matched to the candidates, and the closest real-world match to the oral
+antagonist the `tocolytic` TPP describes. The scale is therefore **not mis-set
+for the molecule class the TPP asks for** — which is the one way C3 could have
+been bad news.
 
 | # | control | modality | direction | conflict | MW | d |
 |---|---|---|---|---|---|---|
 | 1 | **nolasiban** | small_molecule | antagonist | none | 338.41 | **1.0000** |
-| 2 | **cligosiban** | small_molecule | antagonist | none | 419.84 | **0.9215** |
-| 3 | epelsiban | small_molecule | antagonist | scaffold_analog | 518.66 | 0.8568 |
-| 4 | LIT-001 | small_molecule | agonist | none | 531.69 | 0.8092 |
-| 5 | retosiban | small_molecule | antagonist | *cocrystal_inactive* | 494.59 | 0.7787 |
-| 6 | TC OT 39 | small_molecule | agonist | none | 600.79 | 0.7577 |
-| 7 | L-367,773 | small_molecule | antagonist | none | 510.70 | 0.7137 |
-| 8 | L-368,899 | small_molecule | antagonist | none | 554.78 | 0.4290 |
-| 9 | WAY-267464 | small_molecule | agonist | none | 581.68 | 0.4240 |
-| 10–14 | oxytocin\*, carbetocin, atosiban, barusiban, vasopressin | peptide | — | \*cocrystal_active | 830–1084 | 0.0000 |
+| 2 | **L-371,257** | small_molecule | antagonist | none | 507.59 | **0.9416** |
+| 3 | **cligosiban** | small_molecule | antagonist | none | 419.84 | **0.9215** |
+| 4 | epelsiban | small_molecule | antagonist | scaffold_analog | 518.66 | 0.8568 |
+| 5 | LIT-001 | small_molecule | agonist | none | 531.69 | 0.8092 |
+| 6 | retosiban | small_molecule | antagonist | *cocrystal_inactive* | 494.59 | 0.7787 |
+| 7 | TC OT 39 | small_molecule | agonist | none | 600.79 | 0.7577 |
+| 8 | L-367,773 | small_molecule | antagonist | none | 510.70 | 0.7137 |
+| 9 | SSR-126768A | small_molecule | antagonist | none | **604.53** | 0.5161 |
+| 10 | L-368,899 | small_molecule | antagonist | none | 554.78 | 0.4290 |
+| 11 | WAY-267464 | small_molecule | agonist | none | 581.68 | 0.4240 |
+| 12–16 | oxytocin\*, carbetocin, atosiban, barusiban, vasopressin | peptide | — | \*cocrystal_active | 830–1084 | 0.0000 |
 
 > Controls are scored over **three** Tier A objectives (qed, synthetic
 > accessibility, TPSA), not four: ESOL is never computed in this repo — it is
 > carried from the campaign store, which does not contain the controls. The
 > pre-registration forbids substituting a different solubility model, so the
 > objective set was restricted and the same restriction applied to both sides
-> (released-50 median on the same three objectives: 1.0000). The nine
-> small-molecule controls now span 338–601 Da and overlap the candidates' range,
+> (released-50 median on the same three objectives: 1.0000). The eleven
+> small-molecule controls span 338–605 Da and overlap the candidates' range,
 > which is what the peptide-only control set could not do — the audit's
 > `controls` check reports NOT RUN precisely because of that 330 Da gap.
+
+**SSR-126768A is a finding about the gates, not about the compound.** At 604.53
+Da it fails the `tocolytic` profile's own `mw_max` of 600.0 — by 4.5 Da — so the
+pipeline would refuse a compound that is a potent (Ki 0.44 nM), orally active,
+OXTR-selective antagonist which delayed parturition in rats. It is kept in the
+`none` group because that group is about structural independence from the
+co-crystals, not about passing gates, and hiding it would hide the gate's
+behaviour. A hard cutoff at a round number will do this; the number is a
+drug-likeness convention, not a tocolytic threshold, exactly as the Tier A
+breakpoints are.
+
+(TC OT 39, at 600.79 Da, is *not* a counterexample: it is a control for the
+`labor_induction` and `pph_heat_stable` profiles, whose `mw_max` is 650.0, and
+it passes there.)
+
+**L-371,257 also sharpens the V1aR problem.** Its human OXTR Ki is 4.6 nM with
+>800-fold selectivity over human V1aR and V2R, but its **rat** V1aR Ki is 3.7 nM
+— essentially no selectivity in rat. The margin this profile treats as the
+clinical question is therefore species-dependent in the one reference compound
+where both numbers are published, which is worth holding next to the
+non-reproducible V1aR screen in `verdict.md`.
 
 ## Does `verdict.md` need a stated limitation?
 

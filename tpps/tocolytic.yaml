@@ -262,7 +262,13 @@ hard_gates:
 # cannot test whether the setup generalizes.
 controls:
   small_molecule:
-    none: [cligosiban, nolasiban, "L-368,899", "L-367,773"]
+    # SSR-126768A is 604.5 Da and so fails this profile's own mw_max of 600.0.
+    # It stays in the 'none' group because the group is about STRUCTURAL
+    # independence from the co-crystals, not about passing the gates -- and a
+    # compound that delayed parturition in rats being gated out on size is
+    # evidence about the gate, which the report should show rather than hide.
+    none: [cligosiban, nolasiban, "L-368,899", "L-367,773", SSR-126768A,
+           "L-371,257"]
     cocrystal_inactive: [retosiban]
     scaffold_analog_of_cocrystal: [epelsiban]
   peptide:

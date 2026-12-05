@@ -107,6 +107,38 @@ These 150 are not candidates. Nothing in `data/control/` was triaged, docked or
 assayed, and no molecule there is proposed for synthesis — they measure what the
 library looks like *before* selection.
 
+### Reference controls: 16, not 14
+
+`controls_oxtr.json` gained **SSR-126768A** (CID 10461270) and **L-371,257**
+(CID 6918320), both sourced from PubChem and both `structure_conflict: none`.
+Every one of the 16 reproduces its recorded InChIKey offline, and all 16 were
+re-verified against PubChem by CID over the network
+(`OXTR_BENCH_NETWORK_TESTS=1 pytest tests/test_controls.py -m network`). **Do not
+add a control by writing its SMILES from memory** — the file's own rule, and the
+test will catch it.
+
+Why these two matter:
+
+- **L-371,257** scores d = 0.9416 and is independent and size-matched, which
+  takes the load-bearing controls from two to **three** (with nolasiban and
+  cligosiban). A PASS/FAIL claim about the desirability scale may rest only on
+  those three.
+- It also sharpens the V1aR question: human OXTR Ki 4.6 nM with >800-fold
+  selectivity over human V1aR, but **rat V1aR Ki 3.7 nM — no selectivity in
+  rat**. The margin this project treats as the clinical question is
+  species-dependent in the one reference compound where both are published.
+- **SSR-126768A** is 604.53 Da and so **fails the tocolytic profile's `mw_max` of
+  600.0 by 4.5 Da**, despite being a potent (Ki 0.44 nM) orally active antagonist
+  that delayed parturition in rats. Kept in the `none` group deliberately: those
+  groups are about structural independence, not about passing gates, and the
+  refusal is evidence about the gate. (TC OT 39 at 600.79 Da is not a
+  counterexample — it belongs to the agonist profiles, whose `mw_max` is 650.)
+
+**L-372,662** was wanted too — Bell et al., J Med Chem 41:2146 (1998), the
+follow-up lead with 90%/96% oral bioavailability in rat/dog — but it has **no
+PubChem CID under any name variant tried**, so it was left out rather than
+transcribed. Add it if you find a CID.
+
 The leak check needs a deny-list built outside both repos — it does not ship with
 one:
 

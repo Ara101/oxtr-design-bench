@@ -19,12 +19,18 @@ before any molecule was drawn.
 | `pool_random50.csv` | the 7,498-molecule filtered pool | 50 | `alt_*` columns only — a different run on a different scale |
 | `selective229_random50.csv` | the 229 molecules that were actually ranked | 50 | `legacy_*` filled — the same scale that selected the released 50 |
 
-`controls_reference.csv` carries all **14** public OXTR reference controls from
-`oxtr_design_bench/data/controls_oxtr.json` — 5 peptides and 9 small molecules —
-with `modality`, `direction`, `structure_conflict` and `role` as columns, so
-every meaningful slice of the table is available without re-deriving it. All 14
+`controls_reference.csv` carries all **16** public OXTR reference controls from
+`oxtr_design_bench/data/controls_oxtr.json` — 5 peptides and 11 small molecules
+— with `modality`, `direction`, `structure_conflict` and `role` as columns, so
+every meaningful slice of the table is available without re-deriving it. All 16
 are included deliberately: choosing which controls to report is itself a
 selection decision.
+
+Note that `tier_a_d3` for SSR-126768A is reported even though that compound
+fails the `tocolytic` profile's `mw_max` of 600.0 at 604.53 Da. The
+`structure_conflict` groups are about structural independence from the
+co-crystals, not about passing gates, and a gate that refuses an orally active
+antagonist which delayed parturition in rats is worth showing.
 
 Note it is a different thing from `../shortlist/controls.csv`, which holds
 **docking** replicates for four peptides only. There are no docking scores for

@@ -270,6 +270,50 @@
       "citation": "Pettibone et al., Adv Exp Med Biol 395:601 (1995)."
     },
     {
+      "name": "SSR-126768A",
+      "modality": "small_molecule",
+      "direction": "antagonist",
+      "role": "independent_antagonist",
+      "smiles": "CCN(CC1=CN=CC=C1)C(=O)C2=CC(=C(C=C2)Cl)[C@]3(C4=C(C=CC(=C4)Cl)N(C3=O)CC5=C(C=C(C=C5)OC)OC)C",
+      "inchikey": "UENRBNCNIZQNTR-XIFFEERXSA-N",
+      "pubchem_cid": 10461270,
+      "formula": "C33H31Cl2N3O4",
+      "mw": 604.53,
+      "heavy_atoms": 42,
+      "murcko_scaffold": "O=C(NCc1cccnc1)c1cccc(C2C(=O)N(Cc3ccccc3)c3ccccc32)c1",
+      "structure_conflict": "none",
+      "structure_conflict_basis": "Morgan(r=3) Tanimoto 0.088 to oxytocin, 0.081 to retosiban (all < 0.50); no shared Murcko scaffold",
+      "tanimoto_to_cocrystal": {
+        "oxytocin": 0.088,
+        "retosiban": 0.081
+      },
+      "expected_behavior": "Orally active nonpeptide OXTR antagonist (Sanofi-Synthelabo), structurally unrelated to the DKP series. NOTE it is 604.5 Da and therefore FAILS this profile's own small_molecule mw_max of 600.0: a compound that delayed parturition in rats is gated out by the size rule, which is evidence about the gate rather than about the compound. Preclinical only -- no human efficacy or safety data was found.",
+      "counter_target_activity": "Reported Ki 0.44 nM at rat and human OT receptors with much weaker binding at V1aR, V1bR and V2R, and no interaction with a broad panel at 1 uM. One drug database nonetheless lists V1aR as a secondary target, so treat the margin as reported-not-verified.",
+      "citation": "Serradeil-Le Gal et al., J Pharmacol Exp Ther 309:414-424 (2004). PubChem CID 10461270."
+    },
+    {
+      "name": "L-371,257",
+      "modality": "small_molecule",
+      "direction": "antagonist",
+      "role": "independent_antagonist",
+      "smiles": "CC(=O)N1CCC(CC1)OC2=CC(=C(C=C2)C(=O)N3CCC(CC3)N4C5=CC=CC=C5COC4=O)OC",
+      "inchikey": "WDERJSQJYIJOPD-UHFFFAOYSA-N",
+      "pubchem_cid": 6918320,
+      "formula": "C28H33N3O6",
+      "mw": 507.59,
+      "heavy_atoms": 37,
+      "murcko_scaffold": "O=C(c1ccc(OC2CCNCC2)cc1)N1CCC(N2C(=O)OCc3ccccc32)CC1",
+      "structure_conflict": "none",
+      "structure_conflict_basis": "Morgan(r=3) Tanimoto 0.080 to oxytocin, 0.135 to retosiban (all < 0.50); no shared Murcko scaffold",
+      "tanimoto_to_cocrystal": {
+        "oxytocin": 0.08,
+        "retosiban": 0.135
+      },
+      "expected_behavior": "Orally bioavailable nonpeptide OXTR antagonist from the Merck benzoxazinone series, the direct predecessor of L-368,899/L-367,773 work and proposed for premature labour. Poor blood-brain-barrier penetration, so its action is peripheral -- which suits a tocolytic.",
+      "counter_target_activity": "Human OXTR Ki 4.6 nM with >800-fold selectivity over human V1aR and V2R, BUT rat V1aR Ki is 3.7 nM -- i.e. essentially no selectivity in rat. The V1aR margin this profile cares about is therefore species-dependent, and any rodent read-across should not assume it.",
+      "citation": "Williams et al., J Med Chem 38:4634-4636 (1995). Follow-up series: Bell et al., J Med Chem 41:2146 (1998). PubChem CID 6918320."
+    },
+    {
       "name": "WAY-267464",
       "modality": "small_molecule",
       "direction": "agonist",
