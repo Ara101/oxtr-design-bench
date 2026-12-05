@@ -34,9 +34,40 @@
 #   - Organizer IP terms for the challenge had not been received at release.
 # Listed so the record shows what was settled and what was not.
 #
+# ---------------------------------------------------------------------------
+# SECOND SIGN-OFF -- the selection-effect control draws, 2026-12-05
+#
+# Released by: K. Lionel Tukei (Imoukhuede Lab, UW Bioengineering), 2026-12-05.
+# Scope: 150 molecules -- three uniform random draws of 50, one each from the
+#   25,000 generated set, the 7,498-molecule filtered pool, and the
+#   229-molecule ranking input -- with their recomputed properties, and the
+#   legacy composite scores of those that carry them. Seed 20261205.
+# Basis: decision recorded by the owner on 2026-12-05, so that the selection
+#   -effect control behind control_verdict.md is independently checkable rather
+#   than resting on reported aggregates.
+#
+# THIS SUPERSEDES the first sign-off's "NOT RELEASED" line below, which refused
+# the generated set and the filtered pool in full. That refusal still holds for
+# everything except these 150 named molecules.
+#
+# OUTSTANDING AT THIS SIGN-OFF -- recorded, not resolved:
+#   - The co-author agreement recorded above covers the 50 SHORTLIST structures.
+#     These 150 are a random sample of the GENERATOR's output, which exposes the
+#     model's output distribution rather than a curated selection. The
+#     co-authors were not asked about that wider scope, and the manuscript is
+#     still in preparation.
+#   - VALIDATION_PLAN_control.md pre-registered release only if the tie proved
+#     "largely" a selection artifact. The control found roughly half, so this
+#     release is broader than the pre-registered trigger. The pre-registration
+#     is NOT edited to match; it stands as committed and this note records the
+#     divergence.
+# These were put to the owner before the release and the owner elected to
+# proceed and accept responsibility.
+# ---------------------------------------------------------------------------
+#
 # NOT RELEASED, and still refused by the strict default:
-#   - the other ~24,950 generated molecules
-#   - the 7,498-molecule filtered pool
+#   - the ~24,800 generated molecules other than the 150 named above
+#   - the filtered pool other than the 100 named above
 #   - model weights, receptor coordinates, cluster paths, usernames
 # ---------------------------------------------------------------------------
 
@@ -51,6 +82,18 @@ data/shortlist/README.md
 README.md
 VALIDATION_PLAN.md
 verdict.md
+
+# The selection-effect control. These cite shortlist identifiers and the source
+# ranking-run filenames, which is their purpose: the control's whole argument is
+# about which set the released 50 were selected from.
+VALIDATION_PLAN_control.md
+control_verdict.md
+
+# The 150 drawn structures, under the SECOND SIGN-OFF above.
+data/control/generated_random50.csv
+data/control/pool_random50.csv
+data/control/selective229_random50.csv
+data/control/README.md
 
 # Source that cites released identifiers by name. compare.py names rank08 and
 # rank16 because predictions P5 and P6 were pre-registered about those two
