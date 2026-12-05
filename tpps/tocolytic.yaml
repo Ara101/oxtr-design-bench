@@ -143,14 +143,9 @@ objectives:
     validated: true
     source: "random forest on the public Papyrus OXTR set; independent test R^2 = 0.459, RMSE 0.73 log units"
     note: >-
-      Declared Tier B, carried as a FLAG with no weight, and promoted to a
-      ranking term only for a molecule inside the model's applicability domain.
-      It is not given a weight here because the domain check decides per
-      molecule, and on this shortlist no molecule passes it: an RMSE of 0.73 log
-      units is roughly 5-fold in potency, and the shortlist sits at Tanimoto
-      0.18-0.20 to a training set whose own internal similarity is 0.76-0.81.
-      The triage stage reports it with an interval where it qualifies and
-      abstains where it does not.
+      Affinity is a zero-weight flag in this profile. The domain and
+      uncertainty checks qualify the evidence per candidate. An in-domain
+      result remains a flag. Out-of-domain results are demoted to Tier C.
 
   # ---------------------------------------------------------------------------
   # TIER C -- out-of-domain, unvalidated, or non-reproducible. Gate or flag only.
@@ -163,11 +158,8 @@ objectives:
     validated: false
     source: "BiasNet 2021 classifier"
     note: >-
-      Non-discriminating and mis-ordered on the only ligands whose pathway
-      behaviour is documented: it assigns 96.4% of the library to one class,
-      correlates with affinity at r = +0.03, and ranks carbetocin below
-      oxytocin when carbetocin is the experimentally Gq-preferring one. Under
-      the legacy composite this term alone replaced 37 of the top 50.
+      The source validation could not resolve carbetocin from oxytocin.
+      The released values are kept as flags and carry zero ranking weight.
 
   - name: selectivity_margin_v1ar
     goal: maximize

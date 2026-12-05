@@ -196,6 +196,9 @@ class RunRecorder:
                 "sha256": fingerprint(tpp),
                 "path": str(tpp.source_path) if tpp.source_path else None,
             }
+            if tpp.source_path:
+                self.dataset("target_product_profile", path=tpp.source_path,
+                             role="ranking and audit configuration")
 
     # -- recording --------------------------------------------------------
     def seed(self, name: str, value: int) -> int:
@@ -247,10 +250,12 @@ class RunRecorder:
         self.m.notes.append(text)
 
     def output(self, path: str | Path, role: str = "") -> dict[str, Any]:
-        p = Path(path)
-        rec = {"path": str(p.relative_to(self.out_dir))
-               if p.is_relative_to(self.out_dir) else str(p),
-               "role": role}
+        p = Path(path).resolve()
+        try:
+            recorded_path = os.path.relpath(p, self.out_dir)
+        except ValueError:  # Windows paths on different drives
+            recorded_path = str(p)
+        rec = {"path": Path(recorded_path).as_posix(), "role": role}
         if p.is_file():
             rec["sha256"] = sha256_file(p)
             rec["bytes"] = p.stat().st_size

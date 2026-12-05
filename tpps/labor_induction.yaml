@@ -173,11 +173,8 @@ objectives:
     validated: false
     source: "BiasNet 2021 classifier"
     note: >-
-      Non-discriminating and mis-ordered on the only ligands whose pathway
-      behaviour is documented: it assigns 96.4% of the library to one class,
-      correlates with affinity at r = +0.03, and ranks carbetocin below
-      oxytocin when carbetocin is the experimentally Gq-preferring one. Under
-      the legacy composite this term alone replaced 37 of the top 50.
+      The source validation could not resolve carbetocin from oxytocin.
+      The released values are kept as flags and carry zero ranking weight.
 
   - name: selectivity_margin_v1ar
     goal: maximize

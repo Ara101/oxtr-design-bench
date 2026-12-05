@@ -1,16 +1,4 @@
-"""
-The before/after comparison, against the metrics pre-registered in
-VALIDATION_PLAN.md.
-
-Runs both ranking procedures over the identical input and reports the six
-metrics and the eight predictions. Two of those predictions (P1, P2) are
-correctness checks on the implementation rather than findings: if dropping a
-Tier C objective changes the redesigned order at all, Tier C has ranking
-authority and the code is wrong.
-
-Nothing here chooses a metric after seeing a result. The metrics are read off
-the plan; where a prediction fails, the failure is reported.
-"""
+"""Compare both ranking procedures on the same released score tables."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -18,6 +6,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 import numpy as np
+from scipy import stats
 
 from .audit import applicability
 from .ingest.shortlist import Shortlist
@@ -44,6 +33,8 @@ class Comparison:
     spearman: float | None = None
     spearman_n: int = 0
     overlap: dict[int, int] = field(default_factory=dict)
+    overlap_bounds: dict[int, tuple[int, int]] = field(default_factory=dict)
+    stored_legacy_top10_overlap: int | None = None
     survivors_rankable: int = 0
     survivors_top10: int = 0
     legacy_abstention: float = 0.0
@@ -62,6 +53,8 @@ class Comparison:
             "spearman_rho": self.spearman,
             "spearman_n": self.spearman_n,
             "top_k_overlap": {str(k): v for k, v in self.overlap.items()},
+            "top_k_overlap_bounds": {str(k): v for k, v in self.overlap_bounds.items()},
+            "stored_legacy_top10_overlap_id_order": self.stored_legacy_top10_overlap,
             "survivors_rankable": self.survivors_rankable,
             "survivors_in_new_top10": self.survivors_top10,
             "abstention_rate_legacy": self.legacy_abstention,
@@ -170,6 +163,7 @@ def ablate_redesign(tpp, ev_list: list[evidence.MoleculeEvidence],
     import copy
 
     base = evidence.run(tpp, ev_list, draws=draws, seeds=[20261205])
+    base_order = [(m.identifier, m.desirability_rank) for m in base.ranked]
     base_top = [m.identifier for m in base.ranked][:k]
     base_set = set(base_top)
 
@@ -202,6 +196,8 @@ def ablate_redesign(tpp, ev_list: list[evidence.MoleculeEvidence],
             "role": obj.role,
             "top_k": k,
             "members_replaced": len(base_set - alt_set),
+            "order_changed": base_order != [
+                (m.identifier, m.desirability_rank) for m in alt.ranked],
         })
     rows.sort(key=lambda r: (-r["members_replaced"], r["objective_dropped"]))
     return rows
@@ -218,28 +214,20 @@ def threshold_arithmetic(sl: Shortlist) -> dict[str, Any]:
     two_sigma = 2.0 * SELECTIVITY_SIGMA
     nominal_pass = [cid for cid, v in present if v >= NOMINAL_MARGIN_LOG10]
     two_sigma_pass = [cid for cid, v in present if v >= two_sigma]
-    try:
-        from scipy import stats as st
-        conf = float(st.norm.cdf(NOMINAL_MARGIN_LOG10 / SELECTIVITY_SIGMA))
-    except Exception:
-        conf = None
     return {
         "n_with_a_margin": n,
         "sigma_log_units": SELECTIVITY_SIGMA,
         "nominal_threshold_log_units": NOMINAL_MARGIN_LOG10,
         "nominal_threshold_in_sigma": round(
             NOMINAL_MARGIN_LOG10 / SELECTIVITY_SIGMA, 3),
-        "one_sided_confidence_at_nominal": (round(conf, 4) if conf else None),
         "n_passing_nominal": len(nominal_pass),
         "two_sigma_threshold_log_units": round(two_sigma, 3),
         "n_passing_two_sigma": len(two_sigma_pass),
-        "passing_two_sigma": two_sigma_pass[:10],
         "note": (
-            f"the nominal 10-fold cut is a "
-            f"{NOMINAL_MARGIN_LOG10 / SELECTIVITY_SIGMA:.2f}-sigma claim. The "
-            f"screen that produced these margins is also non-reproducible "
-            f"(r = 0.02 between two runs), so neither count should be read as a "
-            f"count of selective molecules."),
+            "These counts apply two cutoffs to inherited scores. The 2-sigma "
+            "cut uses an assumed error scale, without calibration for the "
+            "minimum across counter-targets. Candidate selectivity requires "
+            "traceable predictions and independent validation."),
     }
 
 
@@ -277,6 +265,24 @@ def genotype_verdicts(sl: Shortlist, conformer_floor: float | None) -> dict[str,
             "notes": notes}
 
 
+def top_k_overlap_bounds(reference: Sequence[str],
+                         ranked: Sequence[evidence.RankedMolecule],
+                         k: int) -> tuple[int, int]:
+    """Possible overlaps as the redesigned tie at position k is resolved."""
+    reference_top = set(reference[:k])
+    if len(ranked) <= k:
+        count = sum(m.identifier in reference_top for m in ranked)
+        return count, count
+    cutoff = ranked[k - 1].desirability
+    fixed = [m.identifier for m in ranked if m.desirability > cutoff]
+    tied = [m.identifier for m in ranked if m.desirability == cutoff]
+    fixed_hits = len(reference_top.intersection(fixed))
+    tied_hits = len(reference_top.intersection(tied))
+    slots = k - len(fixed)
+    return (fixed_hits + max(0, slots - (len(tied) - tied_hits)),
+            fixed_hits + min(slots, tied_hits))
+
+
 def run(tpp, sl: Shortlist, draws: int = 2000,
         seeds: Sequence[int] | None = None) -> tuple[Comparison,
                                                      evidence.EvidenceRankingReport,
@@ -295,26 +301,25 @@ def run(tpp, sl: Shortlist, draws: int = 2000,
     cmp.new_abstention = new.abstention_rate
 
     # 1. Spearman over molecules both procedures rank
-    shared = [i for i in old.order if i in set(cmp.new_order)]
+    scores = {m.identifier: m.desirability for m in new.ranked}
+    shared = [i for i in old.order if i in scores]
     cmp.spearman_n = len(shared)
-    if len(shared) >= 3:
-        new_rank = {m: i for i, m in enumerate(cmp.new_order, 1)}
-        try:
-            from scipy import stats as st
-            cmp.spearman = round(float(st.spearmanr(
-                [old.ranks[i] for i in shared],
-                [new_rank[i] for i in shared]).statistic), 4)
-        except Exception:
-            cmp.spearman = None
-    else:
-        cmp.messages.append(
-            f"only {len(shared)} molecule(s) are ranked by both procedures, so "
-            f"Spearman rho is not computed. That is itself the headline: the two "
-            f"procedures barely rank the same set.")
+    if len(shared) >= 3 and len({scores[i] for i in shared}) > 1:
+        rho = stats.spearmanr([old.scores[i] for i in shared],
+                             [scores[i] for i in shared]).statistic
+        if np.isfinite(rho):
+            cmp.spearman = round(float(rho), 4)
 
     # 2. top-k overlap
     for k in (5, 10, 25):
         cmp.overlap[k] = len(set(old.top(k)) & set(cmp.new_order[:k]))
+        cmp.overlap_bounds[k] = top_k_overlap_bounds(old.order, new.ranked, k)
+
+    source_ranks = [c.get("legacy_final_rank") for c in sl.candidates]
+    if all(r is not None and np.isfinite(r) for r in source_ranks):
+        source_order = sorted(sl.candidates, key=lambda c: c["legacy_final_rank"])
+        cmp.stored_legacy_top10_overlap = len(
+            {c["candidate_id"] for c in source_order[:10]} & set(cmp.new_order[:10]))
 
     # 3. survivors
     cmp.survivors_rankable = len(shared)
@@ -334,6 +339,10 @@ def run(tpp, sl: Shortlist, draws: int = 2000,
     # -- replicate and genotype verdicts, for P5, P6 and P8 ---------------
     rv = replicate_verdicts(sl)
     gv = genotype_verdicts(sl, rv.get("noise_floor"))
+    rank08 = rv["per_candidate"].get("rank08")
+    rank16 = rv["per_candidate"].get("rank16")
+    active_resolved = [name for name, d in rv["per_candidate"].items()
+                       if d["verdict"] == "resolved" and d["delta"] < 0]
     cmp.replicates = rv
     cmp.genotypes = gv
 
@@ -341,22 +350,18 @@ def run(tpp, sl: Shortlist, draws: int = 2000,
     tier_c = {o.name for o in tpp.tier_c_objectives}
     c_rows = [r for r in cmp.new_ablation if r["objective_dropped"] in tier_c]
     a_rows = [r for r in cmp.new_ablation if r["tier"] == "A" and r["role"] == "rank"]
-    c_worst = max((r["members_replaced"] for r in c_rows), default=0)
-    a_best = max((r["members_replaced"] for r in a_rows), default=0)
+    c_changed = sum(r["order_changed"] for r in c_rows)
+    a_changed = sum(r["order_changed"] for r in a_rows)
 
     n_demoted = sum(1 for m in new.molecules if m.demoted)
     cmp.predictions = [
-        {"id": "P1", "claim": f"dropping a Tier C objective changes 0 of the top "
-                              f"{cmp.ablation_k}",
-         "observed": f"max {c_worst} member(s) replaced across "
-                     f"{len(c_rows)} Tier C objective(s)",
-         "holds": c_worst == 0,
+        {"id": "P1", "claim": "dropping a Tier C objective leaves shared ranks unchanged",
+         "observed": f"{c_changed} of {len(c_rows)} ablations changed the order",
+         "holds": c_changed == 0 if c_rows else None,
          "kind": "implementation correctness"},
-        {"id": "P2", "claim": f"dropping a Tier A ranking objective does change "
-                              f"the top {cmp.ablation_k}",
-         "observed": f"max {a_best} member(s) replaced across "
-                     f"{len(a_rows)} Tier A ranking objective(s)",
-         "holds": a_best > 0,
+        {"id": "P2", "claim": "at least one Tier A ablation changes shared ranks",
+         "observed": f"{a_changed} of {len(a_rows)} ablations changed the order",
+         "holds": a_changed > 0 if a_rows else None,
          "kind": "implementation correctness"},
         {"id": "P3", "claim": "most or all of the shortlist cannot be ranked on "
                               "Tier B evidence",
@@ -367,22 +372,22 @@ def run(tpp, sl: Shortlist, draws: int = 2000,
          "holds": n_demoted >= 0.9 * len(sl.ids),
          "kind": "finding"},
         {"id": "P4", "claim": "top-k overlap is low at k = 5 and 10",
-         "observed": f"overlap {cmp.overlap.get(5)}/5 at k=5, "
-                     f"{cmp.overlap.get(10)}/10 at k=10",
-         "holds": (cmp.overlap.get(5, 5) <= 2 and cmp.overlap.get(10, 10) <= 5),
+         "observed": ", ".join(
+             f"{low}–{high} of {k}" for k, (low, high) in cmp.overlap_bounds.items()
+             if k in (5, 10)),
+         "holds": (cmp.overlap_bounds[5][1] <= 2 and cmp.overlap_bounds[10][1] <= 5),
          "kind": "finding"},
         {"id": "P5", "claim": "rank08 fails on replication (unresolved)",
          "observed": (f"rank08 delta "
                       f"{_show(rv['per_candidate'].get('rank08'))}"),
-         "holds": (rv["per_candidate"].get("rank08", {}).get("verdict")
-                   != "resolved"),
+         "holds": (None if not rank08 or rank08["n"] < 2
+                   else rank08["verdict"] == "unresolved"),
          "kind": "finding"},
-        {"id": "P6", "claim": "rank16 has a resolved active-state preference",
+        {"id": "P6", "claim": "only rank16 passes the active-state heuristic",
          "observed": (f"rank16 delta "
                       f"{_show(rv['per_candidate'].get('rank16'))}"),
-         "holds": (rv["per_candidate"].get("rank16", {}).get("verdict")
-                   == "resolved"
-                   and (rv["per_candidate"].get("rank16", {}).get("delta") or 0) < 0),
+         "holds": (None if not rank16 or rank16["n"] < 2
+                   else active_resolved == ["rank16"]),
          "kind": "finding"},
         {"id": "P8", "claim": "genotype effects are CONFOUNDED or within prediction noise",
          "observed": (
@@ -392,14 +397,15 @@ def run(tpp, sl: Shortlist, draws: int = 2000,
              f"{(gv.get('null') or {}).get('max_abs_delta')})"),
          "holds": all(e["verdict"] in ("CONFOUNDED", "within prediction noise",
                                        "within conformer noise")
-                      for e in gv["effects"]) if gv["effects"] else False,
+                      for e in gv["effects"]) if gv["effects"] else None,
          "kind": "finding"},
         {"id": "P7", "claim": "near zero candidates clear a 2-sigma selectivity margin",
          "observed": f"{cmp.threshold['n_passing_two_sigma']} of "
                      f"{cmp.threshold['n_with_a_margin']} at 2 sigma "
                      f"({cmp.threshold['two_sigma_threshold_log_units']} log units), "
                      f"against {cmp.threshold['n_passing_nominal']} at the nominal cut",
-         "holds": cmp.threshold["n_passing_two_sigma"] <= 2,
+         "holds": (cmp.threshold["n_passing_two_sigma"] <= 2
+                   if cmp.threshold["n_with_a_margin"] else None),
          "kind": "finding"},
     ]
     return cmp, new, old, domain_report

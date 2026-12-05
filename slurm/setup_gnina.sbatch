@@ -14,6 +14,7 @@
 # Env:
 #   BIN_DIR        where to put it       (default: ./bin)
 #   GNINA_VERSION  release tag           (default: v1.3)
+#   GNINA_SHA256   trusted SHA-256 of the selected release binary (required)
 #
 #   sbatch --account=<acct> --partition=<part> slurm/setup_gnina.sbatch
 #
@@ -37,20 +38,38 @@ GNINA_VERSION="${GNINA_VERSION:-v1.3}"
 GNINA_BIN="$BIN_DIR/gnina"
 URL="https://github.com/gnina/gnina/releases/download/${GNINA_VERSION}/gnina"
 
+if [[ ! "${GNINA_SHA256:-}" =~ ^[[:xdigit:]]{64}$ ]]; then
+    echo "Set GNINA_SHA256 to the trusted checksum for gnina $GNINA_VERSION." >&2
+    exit 1
+fi
+
+verify_digest() {
+    printf '%s  %s\n' "${GNINA_SHA256,,}" "$1" | sha256sum --check --status
+}
+
 mkdir -p "$BIN_DIR"
 
 if [ -x "$GNINA_BIN" ]; then
+    if ! verify_digest "$GNINA_BIN"; then
+        echo "Installed GNINA checksum mismatch at $GNINA_BIN." >&2
+        exit 1
+    fi
     echo "gnina already present at $GNINA_BIN"
     echo "  to replace it: rm $GNINA_BIN && re-run"
 else
     echo "downloading gnina $GNINA_VERSION from $URL"
     # To a temporary name first, so an interrupted download cannot leave a
     # truncated binary that looks installed and fails cryptically per task.
-    tmp="$GNINA_BIN.partial.$$"
+    tmp=$(mktemp "$BIN_DIR/gnina.partial.XXXXXX")
+    trap 'rm -f -- "$tmp"' EXIT
     if command -v curl >/dev/null 2>&1; then
         curl -fL --retry 3 -o "$tmp" "$URL"
     else
         wget -q --show-progress -O "$tmp" "$URL"
+    fi
+    if ! verify_digest "$tmp"; then
+        echo "Downloaded GNINA checksum mismatch for $GNINA_VERSION." >&2
+        exit 1
     fi
     chmod +x "$tmp"
     mv "$tmp" "$GNINA_BIN"

@@ -23,15 +23,16 @@
 #   CDL-Seattle Women's Health Research Acceleration Challenge submission
 #   (due 2026-12-06), which requires a public repository link.
 #
-# OUTSTANDING AT THE TIME OF SIGN-OFF -- recorded, not resolved:
-#   - UW CoMotion has not chosen a licence; there is still no LICENSE file.
-#   - Co-authors (Chansky, Sundaram, Fang, Frolova, England) had not been
-#     notified that these structures were being published. The manuscript is in
-#     preparation and the novelty position is theirs too.
-#   - Organizer IP terms had not been received.
-# These were put to the owner before the release and the owner elected to
-# proceed and accept responsibility. They are listed here so that the record
-# shows what was known at the time, not to imply they were cleared.
+# APPROVALS
+#   - P. Imoukhuede (PI) signed off on release, 2026-12-05.
+#   - The manuscript co-authors agreed to publication of these structures.
+#
+# OUTSTANDING -- recorded, not resolved:
+#   - UW CoMotion has not reviewed the provisional LICENSE (PolyForm
+#     Noncommercial 1.0.0) or confirmed the copyright holder. See NOTICE_TODO.md
+#     section 1.
+#   - Organizer IP terms for the challenge had not been received at release.
+# Listed so the record shows what was settled and what was not.
 #
 # NOT RELEASED, and still refused by the strict default:
 #   - the other ~24,950 generated molecules

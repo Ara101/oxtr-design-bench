@@ -12,6 +12,8 @@ The claims worth testing are the refusals and the arithmetic, not the chemistry:
 """
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 import pytest
 import yaml
@@ -142,6 +144,7 @@ def test_ties_are_reported_as_ties(tpp):
     evs = [make(tpp, f"m{i}", 0.5, 0.5) for i in range(4)]
     rep = evidence.run(tpp, evs, draws=50, seeds=[1])
     assert any("TIES" in m for m in rep.messages)
+    assert {m.desirability_rank for m in rep.ranked} == {1}
 
 
 # -- the geometric mean -----------------------------------------------------
@@ -192,20 +195,29 @@ def test_pareto_needs_no_weights(tpp):
 
 # -- stability --------------------------------------------------------------
 def test_monte_carlo_is_reproducible_across_seeds(tpp):
+    objectives = tuple(
+        replace(obj, weight=0.25, role="rank",
+                desirability=Desirability(
+                    shape="larger_is_better", lower=0.0, target=10.0, citation="fixture"))
+        if obj.name == "modelled" else replace(obj, weight=0.375)
+        if obj.role == "rank" else obj for obj in tpp.objectives
+    )
+    tpp = replace(tpp, objectives=objectives)
     evs = [make(tpp, f"m{i}", 0.2 * i, 0.2 * i, modelled=7.0, in_domain=True,
                 interval=(6.0, 8.0)) for i in range(1, 5)]
     rep = evidence.run(tpp, evs, draws=800, seeds=[1, 2])
     assert rep.stability_max_delta is not None
+    assert all(m.p_top for m in rep.ranked)
     assert rep.stability_max_delta <= 0.05
     assert any("stable" in m or "move by up to" in m for m in rep.messages)
 
 
-def test_probabilities_are_degenerate_without_tier_b_uncertainty(tpp):
-    """With no interval to draw from, P(top-k) can only be 0 or 1 -- say so."""
+def test_probabilities_are_omitted_without_rank_uncertainty(tpp):
     evs = [make(tpp, f"m{i}", 0.2 * i, 0.2 * i) for i in range(1, 4)]
     rep = evidence.run(tpp, evs, draws=200, seeds=[1])
     for m in rep.ranked:
-        assert all(v in (0.0, 1.0) for v in m.p_top.values())
+        assert not m.p_top
+        assert m.rank_interval is None
     assert any("no uncertainty to propagate" in m for m in rep.messages)
 
 

@@ -1,124 +1,65 @@
-# Verdict: evidence-tiered ranking versus the legacy composite
+# Released shortlist comparison
 
-- run id: `38b1a99562e69b50`
-- metrics pre-registered in [VALIDATION_PLAN.md](VALIDATION_PLAN.md), committed before this ran
-- molecules: 50
+The offline workflow audits the evidence behind a 50-candidate shortlist for
+OXTR research. It reconstructs the legacy fixed-weight composite from the
+released score tables and compares it with an evidence-tiered ranking on the
+same inputs. This is a retrospective workflow evaluation. The release includes
+no measured OXTR activity for these candidates.
 
-## Limits: read this before any number below
+Run `oxtr-bench compare --out out/compare` from a clean checkout, then
+`oxtr-bench manifest verify out/compare --strict`. The generated verdict,
+machine-readable comparison, and manifest are written together. Verification
+checks the input and output hashes of the new comparison. The original
+counter-screening, ranking, and docking run remains unverified.
 
-- **Nothing here is assayed.** There is no measured OXTR activity for any of these molecules, so this cannot show the redesigned ranking finds better compounds. It shows whether the ordering depended on evidence that does not support an ordering.
-- **20 of 50 candidates have replicate docking. The other 30 were ranked on predictions and never docked, so every replicate-based verdict speaks about 20 molecules, not 50.**
+## Results
 
-## 1-4. Agreement, overlap, survivors, abstention
-
-| metric | value |
+| Metric | Result |
 |---|---|
-| Spearman rho (both-ranked molecules) | 0.372 over n=50 |
-| top-5 overlap | 2/5 |
-| top-10 overlap | 5/10 |
-| top-25 overlap | 18/25 |
-| legacy top-50 still rankable | 50 |
-| legacy top-50 in the redesigned top-10 | 10 |
-| abstention, legacy | 0.0% |
-| abstention, redesigned | 0.0% |
+| Candidates inside the affinity applicability domain | 0 of 50, against the supplied 381-entry reference |
+| Highest drug-likeness desirability | 33 candidates tied at 1.0 |
+| Agreement with the reconstructed legacy composite | Tie-aware Spearman rho = -0.035 over 50 |
+| Possible top-5 overlap with the reconstructed composite | 0 to 2 of 5 |
+| Possible top-10 overlap with the reconstructed composite | 0 to 5 of 10 |
+| Possible top-25 overlap with the reconstructed composite | 10 to 18 of 25 |
+| Top-10 overlap against the stored legacy rank, in identifier order for the redesign's ties | 4 of 10 |
+| Replicate docking coverage | 20 of 50 |
+| Recorded scores meeting the two selectivity-margin cutoffs | 50 at 1.00 log units, 2 at 2.06 log units |
 
-## 5. Ablation: which objectives decide the order
+The main failure case is the affinity model's coverage. All 50 predictions
+are demoted to Tier C and carry zero ranking weight. The remaining calculations
+rank drug-likeness. The 33 tied candidates share first place, and the report
+omits top-k probabilities because no ranked objective supplied an uncertainty
+interval. A synthesis decision would need additional evidence.
 
-Leave one objective out and count how many of the top 10 are replaced. k is well below the set size on purpose: at k = n the top k is the whole set, membership cannot change, and the count is a structural zero whatever the ordering did.
+The selectivity counts are arithmetic on inherited scores. The 2.06 cutoff
+uses an assumed error scale. The error of the minimum across the three
+counter-targets has not been calibrated, and the source shortlist cannot be
+traced to a matching committed ranking run. Individual selectivity claims
+remain unsupported.
 
-**Legacy:**
+## Evaluation deviations
 
+[The original plan](VALIDATION_PLAN.md) specified top-50 replacement counts
+for a 50-candidate input. That cutoff always includes every ranked candidate
+when all 50 are rankable. The top-10 ablation is exploratory and uses
+identifier order for ties. Dropping synthetic accessibility replaces three
+entries under that display convention. Dropping Tier C flags leaves the
+shared ranks unchanged.
 
-| objective dropped | top-10 replaced | Spearman rho |
-|---|---|---|
-| pred_affinity | 3 | 0.814 |
-| bias_score | 3 | 0.615 |
-| pred_selectivity_min_counter | 3 | 0.872 |
-| legacy_overall_rl_score | 2 | 0.924 |
-| qed | 1 | 0.966 |
-| sascore | 0 | 0.955 |
+The source plan already included the numerical docking results used in P5 and
+P6. These checks are retrospective. The `rank16` active-minus-inactive mean
+passes the two-standard-error heuristic with three pairs. Its conventional
+paired 95% interval is approximately -0.668 to +0.021 kcal/mol. This is a
+docking-score observation. The genotype comparison operates on the released
+score table and its wild-type flags. Verification of the underlying model
+constructs requires the source receptor files.
 
+## Failure case for the demo
 
-**Redesigned** - the same ablation. A Tier C objective must replace zero members, because Tier C has no ranking authority:
-
-
-| objective dropped | tier | role | top-10 replaced |
-|---|---|---|---|
-| synthetic_accessibility | A | rank | 3 |
-| aqueous_solubility | A | rank | 0 |
-| oral_absorption_shape | A | rank | 0 |
-| oxtr_affinity | B | flag | 0 |
-| pathway_bias | C | flag | 0 |
-| predicted_toxicity | C | flag | 0 |
-| qed | A | rank | 0 |
-| selectivity_margin_v1ar | C | flag | 0 |
-
-## 6. Threshold arithmetic
-
-| quantity | value |
-|---|---|
-| candidates with a margin | 50 |
-| propagated sigma (log units) | 1.03 |
-| nominal 10-fold cut, in sigma | 0.971 |
-| one-sided confidence at the nominal cut | 83.4% |
-| passing the nominal cut | 50 |
-| 2-sigma cut (log units) | 2.06 |
-| **passing 2 sigma** | **2** |
-
-
-> the nominal 10-fold cut is a 0.97-sigma claim. The screen that produced these margins is also non-reproducible (r = 0.02 between two runs), so neither count should be read as a count of selective molecules.
-
-## Pre-registered predictions
-
-| id | kind | prediction | observed | holds |
-|---|---|---|---|---|
-| P1 | implementation correctness | dropping a Tier C objective changes 0 of the top 10 | max 0 member(s) replaced across 3 Tier C objective(s) | YES |
-| P2 | implementation correctness | dropping a Tier A ranking objective does change the top 10 | max 3 member(s) replaced across 4 Tier A ranking objective(s) | YES |
-| P3 | finding | most or all of the shortlist cannot be ranked on Tier B evidence | 50 of 50 molecules had a Tier B objective demoted to Tier C; 0 of 50 are in domain | YES |
-| P4 | finding | top-k overlap is low at k = 5 and 10 | overlap 2/5 at k=5, 5/10 at k=10 | YES |
-| P5 | finding | rank08 fails on replication (unresolved) | rank08 delta -0.227 +/- 0.817 (n=3) -> unresolved | YES |
-| P6 | finding | rank16 has a resolved active-state preference | rank16 delta -0.323 +/- 0.139 (n=3) -> resolved | YES |
-| P8 | finding | genotype effects are CONFOUNDED or within prediction noise | 4 of 4 effects within the same-sequence null (max |delta| with no cause: 0.4412) | YES |
-| P7 | finding | near zero candidates clear a 2-sigma selectivity margin | 2 of 50 at 2 sigma (2.06 log units), against 50 at the nominal cut | YES |
-
-## The redesigned ranking
-
-| rank | molecule | desirability | Pareto front | P(top-5) | P(top-10) | P(top-25) | legacy rank |
-|---|---|---|---|---|---|---|---|
-| 1 | `rank03` | 1.0000 | 1 | 1.00 | 1.00 | 1.00 | 4 |
-| 2 | `rank04` | 1.0000 | 1 | 1.00 | 1.00 | 1.00 | 3 |
-| 3 | `rank09` | 1.0000 | 1 | 1.00 | 1.00 | 1.00 | 10 |
-| 4 | `rank10` | 1.0000 | 1 | 1.00 | 1.00 | 1.00 | 9 |
-| 5 | `rank11` | 1.0000 | 1 | 1.00 | 1.00 | 1.00 | 8 |
-| 6 | `rank12` | 1.0000 | 1 | 0.00 | 1.00 | 1.00 | 11 |
-| 7 | `rank13` | 1.0000 | 1 | 0.00 | 1.00 | 1.00 | 14 |
-| 8 | `rank14` | 1.0000 | 1 | 0.00 | 1.00 | 1.00 | 13 |
-| 9 | `rank15` | 1.0000 | 1 | 0.00 | 1.00 | 1.00 | 12 |
-| 10 | `rank16` | 1.0000 | 1 | 0.00 | 1.00 | 1.00 | 15 |
-| 11 | `rank17` | 1.0000 | 1 | 0.00 | 0.00 | 1.00 | 18 |
-| 12 | `rank18` | 1.0000 | 1 | 0.00 | 0.00 | 1.00 | 16 |
-| 13 | `rank22` | 1.0000 | 1 | 0.00 | 0.00 | 1.00 | 22 |
-| 14 | `rank23` | 1.0000 | 1 | 0.00 | 0.00 | 1.00 | 21 |
-| 15 | `rank24` | 1.0000 | 1 | 0.00 | 0.00 | 1.00 | 20 |
-| 16 | `rank25` | 1.0000 | 1 | 0.00 | 0.00 | 1.00 | 23 |
-| 17 | `rank26` | 1.0000 | 1 | 0.00 | 0.00 | 1.00 | 30 |
-| 18 | `rank27` | 1.0000 | 1 | 0.00 | 0.00 | 1.00 | 25 |
-| 19 | `rank28` | 1.0000 | 1 | 0.00 | 0.00 | 1.00 | 24 |
-| 20 | `rank30` | 1.0000 | 1 | 0.00 | 0.00 | 1.00 | 37 |
-| 21 | `rank31` | 1.0000 | 1 | 0.00 | 0.00 | 1.00 | 28 |
-| 22 | `rank33` | 1.0000 | 1 | 0.00 | 0.00 | 1.00 | 43 |
-| 23 | `rank34` | 1.0000 | 1 | 0.00 | 0.00 | 1.00 | 31 |
-| 24 | `rank35` | 1.0000 | 1 | 0.00 | 0.00 | 1.00 | 35 |
-| 25 | `rank36` | 1.0000 | 1 | 0.00 | 0.00 | 1.00 | 38 |
-
-
-> TIES: 35 of 50 ranked molecules share a desirability with at least one other, the largest group being 33 molecules at d=1.0000. Positions within a tied group were decided by the identifier tie-break, not by evidence. Read a tied group as one bucket.
-
-
-> Monte-Carlo probabilities are stable to 0.000 across 2 seeds at 2000 draws (tolerance 0.01), so the P(top-k) values below are reproducible rather than one draw's artifact.
-
-
-> No molecule carried a Tier B interval, so the Monte Carlo had no uncertainty to propagate and every P(top-k) is 0 or 1. The ranking rests entirely on Tier A evidence -- which is the honest position when no prediction qualifies for Tier B.
-
-
-> 50 of 50 molecules had a Tier B objective demoted to Tier C. The commonest cause is the applicability domain: a prediction from a model that has never seen anything like the query is not an uncertain estimate, it is an extrapolation, and it gets no ranking authority.
+Start with the released tables and reproduce the comparison. The expected
+scientific result is zero affinity predictions eligible for ranking. The
+expected integrity result is a passing manifest check on a clean checkout.
+In a disposable copy, change the generated verdict or a recorded input and
+verify again. A failing hash check identifies the changed artifact. These two
+checks show how the workflow handles weak evidence and changed files.

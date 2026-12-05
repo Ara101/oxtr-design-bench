@@ -226,6 +226,34 @@ def test_verify_fails_when_an_input_changes(tmp_path, tpp):
     assert any("has changed" in f.what for f in rep.failures)
 
 
+def test_verify_fails_when_a_recorded_input_disappears(tmp_path, tpp):
+    source = tmp_path / "scores.csv"
+    source.write_text("test input", encoding="utf-8")
+    rec = manifest.RunRecorder(tmp_path / "out", tpp=tpp)
+    rec.dataset("scores", path=source)
+    rec.write()
+
+    source.unlink()
+    rep = verify.verify(rec.out_dir)
+    assert any(f.what == "dataset scores is gone" for f in rep.failures)
+
+
+def test_relative_report_outside_the_run_directory_is_verified(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    rec = manifest.RunRecorder(Path("out") / "compare")
+    verdict = Path("out") / "verdict.md"
+    verdict.write_text("report", encoding="utf-8")
+    rec.output(verdict)
+    rec.write()
+    rep = verify.verify(rec.out_dir)
+    assert rep.checked["outputs"] == 1
+    assert all("output" not in f.what for f in rep.failures)
+
+    verdict.write_text("changed report", encoding="utf-8")
+    rep = verify.verify(rec.out_dir)
+    assert any("has been modified" in f.what for f in rep.failures)
+
+
 def test_verify_fails_when_an_output_is_edited(tmp_path, tpp):
     rec = manifest.RunRecorder(tmp_path / "out", tpp=tpp, command=["test"])
     out = tmp_path / "out" / "result.json"

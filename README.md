@@ -1,13 +1,130 @@
 # oxtr-design-bench
 
 A design-and-triage pipeline for **oxytocin receptor (OXTR) ligands for labor and
-delivery** that works for small molecules and peptides through one interface, and
-that measures how far to trust itself at every stage.
+delivery** that measures how far to trust itself at every stage. One interface covers both
+small molecules and peptides; the audit and ranking comparison reported here was
+run on 50 small-molecule candidates, and it leaves their potency unranked for
+want of supporting evidence.
 
-> **Private repository.** No licence is declared and no copyright is claimed yet;
-> see [NOTICE_TODO.md](NOTICE_TODO.md). Organizer IP terms for the December 2026
-> challenge have not been received, so this is not to be shared or made public
-> before they are.
+**Women's Health Research Acceleration Challenge** — Nucleate PNW, Creative
+Destruction Lab Seattle, and Anthropic's AI for Science program, December 4–6,
+2026. Built with Claude Code.
+
+**Team.** [Keith Lionel Tukei](https://www.linkedin.com/in/kltukei/),
+[Justina Žurauskienė](https://www.linkedin.com/in/justina-%C5%BEurauskien%C4%97-654b64106/),
+Yashita Tanwar and
+[Ike Keku](https://www.linkedin.com/in/ike-keku-27a2b6195/) —
+[Imoukhuede Lab](https://sites.bioe.uw.edu/imoukhuede/), University of Washington
+Bioengineering.
+
+## In brief
+
+**What it is.** An audit and ranking layer that sits downstream of a generative
+drug-design pipeline and reports which of its scores can support a shortlist
+decision. Six checks, each aimed at a specific way a modelling result can be
+confidently wrong, plus a ranking procedure that refuses to rank on evidence it
+cannot stand behind.
+
+**What it found.** Run against a real 50-candidate OXTR shortlist: **zero of 50**
+molecules fall inside any scoring model's applicability domain, so every affinity
+prediction is demoted and **33 candidates tie at rank 1** with nothing to separate
+them. The redesigned order correlates with the original at **ρ = −0.035**. Under
+the nominal 10-fold selectivity bar all 50 pass — that bar is a 0.97σ claim, and
+at 2σ two pass.
+
+**What it does not show.** Nothing here is assayed. There is no measured OXTR
+activity for any of these 50 compounds, so this is not evidence that the
+redesigned ranking finds *better* molecules — only that the original ordering
+rested on evidence that cannot support an ordering. Full limits:
+[What this does not show](#what-this-does-not-show).
+
+
+| Submission component | Link |
+|---|---|
+| MVP / workflow | this repository |
+| Project writeup (2–3 pp.) | `<LINK PENDING>` |
+| Recorded demonstration (2–3 min) | `<LINK PENDING>` |
+| Pitch deck | `<LINK PENDING>` |
+| Evidence of the result | [verdict.md](verdict.md) and the [original plan](VALIDATION_PLAN.md) |
+
+> **Working sentence.** For computational teams evaluating OXTR candidates for
+> labor and delivery research, we audit which scores can support a shortlist
+> decision. We compare the fixed-weight baseline with a ranking that records
+> eligibility, demotions, and ties on the same 50 candidates.
+
+> **Release status.** Released with the PI's sign-off and the agreement of the
+> manuscript co-authors, under [PolyForm Noncommercial 1.0.0](LICENSE) — free for
+> research and teaching, commercial rights reserved, because the method here is an
+> intermediate stage of ongoing research. That licence is **provisional**: UW
+> CoMotion has not approved it and may replace it. PolyForm Noncommercial is not
+> an OSI-approved open-source licence. The
+> [shortlist release record](data/shortlist/RELEASED.txt) documents the recorded
+> scope. See [NOTICE_TODO.md](NOTICE_TODO.md) for what remains open.
+
+---
+
+![Legacy composite versus evidence-tiered ranking on the same 50 candidates: the legacy order assigns 50 distinct ranks; the evidence-tiered order leaves 33 tied at rank 1, with none of the 50 inside any scoring model's applicability domain](docs/figures/ranking-comparison.svg)
+
+The same 50 candidates under both procedures. The legacy composite separates all
+50. The evidence-tiered procedure demotes every affinity prediction for want of
+applicability-domain support, which leaves 33 of them tied at the top with
+nothing to tell them apart. Reproduce with `oxtr-bench compare`; the numbers are
+in [verdict.md](verdict.md).
+
+---
+
+## For judges: the five-minute path
+
+After the one-time environment setup, this demo runs offline from a clean
+checkout using the committed score tables. It needs no API key, GPU, or docking
+binary.
+
+```bash
+conda env create -f environment/environment.yml
+conda activate oxtr-design-bench
+pip install -e .
+python -m pytest -m "not network"
+oxtr-bench compare --out out/compare
+oxtr-bench manifest verify out/compare --strict
+```
+
+Open `out/compare/verdict.md` for the regenerated report. Verify from the repo
+root so manifest paths resolve. The run ID includes the code revision and
+libraries. A clean commit and matching inputs support reproducing a specific run.
+
+**Input.** [Released score tables](data/shortlist/) for 50 candidates, including
+120 inherited docking scores covering 20 candidates.
+
+**Baseline and test.** Reconstruct the legacy composite on the same inputs and
+compare it against the evidence-tiered procedure. The demo passes when unsupported
+affinity scores receive zero ranking weight, ties receive shared ranks, and the
+verifier catches a changed input or report. This is a retrospective workflow
+test. The [verdict](verdict.md) documents deviations from the original plan.
+
+**Result and failure case.** Zero of 50 candidates are within the affinity
+model's measured applicability domain. The workflow demotes all 50 affinity
+predictions and reports a 33-way tie at the highest drug-likeness desirability.
+The user sees why these inputs fail to support an OXTR potency ranking. The
+historical counter-screening run and individual selectivity claims remain unverified.
+
+**One more check, if you have network access.** The easiest result here to see at a
+glance: a check that asks whether the software was even aimed at the drug
+target. On two public structures it FAILs — the aim is off by 164 Å, and the
+check names the *other* protein it was measuring instead — then PASSes at 4.4 Å
+once the structures are lined up. It sits outside the offline path only because
+it downloads the structures. See
+[Was the software even looking at the drug target?](#was-the-software-even-looking-at-the-drug-target).
+
+### Where to find each thing judges are scoring
+
+| Criterion | Where |
+|---|---|
+| Women's health need | [The clinical problem](#the-clinical-problem), [The bottleneck this repo addresses](#the-bottleneck-this-repo-addresses) |
+| MVP and approach | [What this does](#what-this-does), [examples/oxtr/README.md](examples/oxtr/README.md), [Claude's role](#claudes-role) |
+| Validation and learning | [verdict.md](verdict.md), [VALIDATION_PLAN.md](VALIDATION_PLAN.md), [What the audit still cannot validate](#what-the-audit-could-not-reach) |
+| Failure analysis | [The faults this is built around](#the-faults-this-is-built-around) — eleven, each with the check that catches it; [the alignment gate](#was-the-software-even-looking-at-the-drug-target) shown failing and passing |
+| Translation | [Translation and next step](#translation-and-next-step) |
+| Limits and responsibility | [What the benchmark cannot validate](#what-the-benchmark-cannot-validate), [Scope of the repository](#scope-of-the-repository) |
 
 ---
 
@@ -18,17 +135,33 @@ severalfold between patients, and overshooting is associated with uterine
 hyperstimulation, fetal heart-rate changes, postpartum hemorrhage and cesarean
 delivery. There were **3,628,934 births in the United States in 2024** (CDC/NCHS).
 
-On the other side of the same receptor, preterm labor has no reliably effective
-tocolytic: atosiban is licensed in the EU and not FDA-approved, and barusiban was
-*more* OXTR-selective and still failed to delay delivery. For postpartum
-hemorrhage, heat-stable carbetocin was non-inferior to oxytocin in the WHO
-CHAMPION trial and needs no refrigeration — the one place where a designed
-property has already changed practice.
+In preterm labor, tocolytics can delay delivery in the short term. More
+effective options remain a research goal.
+[Cochrane review](https://www.cochrane.org/evidence/CD014978_are-medicines-delay-start-labour-tocolytics-effective-delaying-preterm-birth).
+After vaginal birth, heat-stable carbetocin met the CHAMPION trial's
+noninferiority criterion for the composite of blood loss of at least 500 mL or
+additional uterotonic use. The separate outcome of blood loss of at least
+1,000 mL did not meet that criterion.
+[CHAMPION trial](https://pubmed.ncbi.nlm.nih.gov/29949473/).
 
-Two figures often quoted alongside this — the share of births receiving oxytocin,
-and the fold-range of effective doses — are **not stated here**, because they have
-not been re-sourced to a current citation. They should not appear in anything
-public until they are.
+Two figures often quoted alongside this — the share of births receiving oxytocin
+and the fold-range of effective doses — remain **not stated here**: neither has
+been re-sourced to a current citation. What is sourced is the trend. Induction of
+labor among US singleton births rose from 24.9% to 34.5% between 2016 and 2024
+(NCHS). Dose requirements vary between individuals, with higher maximum doses
+associated with diabetes, fetal macrosomia, intrapartum fever, magnesium
+administration and induction itself, and rare OXTR variants have been identified
+in laboring women requiring high doses.
+
+**Why a Gq-preferring agonist is the design target.** Prolonged exposure
+desensitizes the receptor: in cultured human myometrial cells, 10 nM oxytocin
+half-inactivated responsiveness after 4.2 hours, and intermittent exposure
+preserves responsiveness better than continuous exposure does. Part of why the
+dose climbs is that the receptor stops answering. A ligand that drives
+Gq-mediated contraction while engaging less β-arrestin is the mechanistic
+hypothesis behind the `labor_induction` profile — a hypothesis, not a result.
+Our lab's review of the OXTR lifecycle sets out that evidence and what remains
+unresolved: [Žurauskienė et al., *Front. Endocrinol.* 2026](https://doi.org/10.3389/fendo.2026.1996063).
 
 ## The bottleneck this repo addresses
 
@@ -76,50 +209,43 @@ protocol — `represent`, `featurize`, `propose`, `gates`, `dock`,
 Objectives, gates, controls, counter-targets and the docking backend all come
 from a profile in [`tpps/`](tpps/). Nothing about OXTR is hard-coded in the code.
 
-## What the benchmark cannot validate
+### Claude's role
 
-**The benchmark measures rediscovery of OXTR *binders*. It cannot measure
-rediscovery of *agonists*.**
+Claude is **not in the scoring path.** No ranking, gate, verdict or number in
+[verdict.md](verdict.md) comes from a language model; every one is computed by
+deterministic code in this repository and reproducible from the committed data.
+That is deliberate — the whole argument here is about which evidence may hold
+ranking authority, and an unvalidated model output may not.
 
-Public pChEMBL values aggregate pKi, pKd, pIC50 and pEC50 — a binding constant
-and a functional potency averaged into one figure, with mechanism discarded. The
-potent end of the public small-molecule set is antagonist (the
-retosiban/epelsiban diketopiperazine series), and known nonpeptide OXTR agonists
-number in the single digits.
+Claude Code (`claude-opus-5-5`) was used to build the pipeline: implementing the
+audit checks and the evidence-tiering logic, writing tests, and drafting
+the documentation. Its most load-bearing contribution was adversarial rather
+than generative — working through what the audit checks *could not* conclude,
+which is how the control check came to report NOT RUN instead of PASS, and how
+the structural-circularity measurement on the control list was added. Human
+correction was required throughout on the domain claims: provenance of the
+structures, which clinical figures could be cited, and what the released data
+was permitted to contain.
 
-Consequently:
-
-| Profile | Clinical need | Direction | Benchmarkable? |
-|---|---|---|---|
-| [`tocolytic`](tpps/tocolytic.yaml) | preterm labor | antagonist | **yes** — enough antagonist series to hold out |
-| [`labor_induction`](tpps/labor_induction.yaml) | induction / augmentation | agonist | **no** — and this is the clinically motivating case |
-| [`pph_heat_stable`](tpps/pph_heat_stable.yaml) | PPH without a cold chain | agonist | **no** — peptide SAR not yet assembled |
-
-All three ship and all three run end to end. A design-only profile produces
-gates, applicability domain, audit, triage, abstentions and a manifest; what it
-does not produce is a validation number. Each one states why, and what would
-change it. The profiles were kept rather than cut so the limitation stays visible
-instead of being worked around.
-
-**Success here is honest reporting, not a high recovery number.** A negative
-result with calibrated uncertainty and a stated abstention rate is a valid
-headline — and on roughly ten usable folds, the likelier one.
+For the final review pass, Codex checked the original audit against this checkout,
+corrected the report and provenance checks, and reran the offline evaluation.
 
 ## The faults this is built around
 
 Each row is a way a modelling result can be confidently wrong, and the feature
-that catches it. The numbers behind these were measured in a private study and
-are `<APPROVAL PENDING>` until released.
+that catches it. The numbers behind these were measured in the design campaign
+this bench was built to audit; those released for publication are in
+[verdict.md](verdict.md) and [data/shortlist/](data/shortlist/).
 
 | # | Fault | What answers it |
 |---|---|---|
-| 1 | Active-state receptor sat far from the search box; every "active" score was against the G protein. 7QVM contains Gα/β/γ and scFv16; 6TPK is receptor-only, which is how a shared box lands on the G protein | **`audit/alignment.py`** — box-on-pocket distance in both states, a hard gate, and it names which chain was actually nearest |
+| 1 | **The search box was not on the drug target.** The activated structure sat far from the box, so every "activated" score measured the G protein instead. 7QVM ships with Gα/β/γ and scFv16 attached; 6TPK is receptor-only, which is how one shared box lands on the wrong protein — see [the worked example](#was-the-software-even-looking-at-the-drug-target) | **`audit/alignment.py`** — box-to-target distance in both shapes, a hard gate, and it names which protein was actually nearest |
 | 2 | **Docking score is dominated by molecular size.** Two stages appeared to corroborate each other; partial out weight and the agreement vanished | **`audit/size_confound.py`** — raw, size-partialled and within-bin statistics returned together. No consensus claim without them |
 | 3 | Controls and candidates were different modalities and sizes: ~1,000 Da peptide controls, ~300–500 Da small-molecule candidates. Given #2, a passing peptide control says little about a small-molecule setup | **Modality- and size-matched controls**, with both MW ranges printed side by side and a refusal if they do not overlap |
 | 4 | **Circular validation.** The inactive structure's co-crystal ligand was itself a candidate control | **`structure_conflict`** on every control; self-docking reported separately as pose RMSD; the circular series held out as its own fold |
 | 5 | Zero generated molecules were inside any scoring model's applicability domain — every number was an extrapolation | **`audit/applicability.py`** — self-calibrated domain floor, and out-of-domain means **abstain**, not a wider interval |
 | 6 | A counter-screen run twice gave unrelated results, and the acted-on shortlist came from a run whose models were not in the repo | **`provenance/`** — content-derived run id, every input hashed, `verify` fails on disagreement |
-| 7 | A pathway-bias model mis-ordered the two ligands whose behaviour is actually documented | Bias is a **flag, never a ranker**. The TPP schema refuses to give a flag a weight |
+| 7 | The source BiasNet validation could not resolve carbetocin from oxytocin | Bias is a **flag, never a ranker**. The TPP schema refuses to give a flag a weight |
 | 8 | Single-conformer docking spread was the same size as the effects being reported; one candidate flipped sign | **`audit/replicates.py`** — mean ± sd over independent seeds, and `unresolved` when an effect does not clear its own scatter |
 | 9 | Genotype "effects" were prediction noise from single-structure models | **`audit/null_models.py`** — same-sequence null. With one structure per sequence, every effect is `CONFOUNDED`, whatever its p-value |
 | 10 | The generator favored molecules with hydrolytic and synthesis alerts | RDKit FilterCatalog (PAINS, Brenk) and SAScore as hard gates |
@@ -172,7 +298,7 @@ model is Tier B for an in-domain molecule and Tier C for an out-of-domain one,
 so it is decided per molecule.
 
 Three outputs replace the single score: **desirability aggregation** by
-geometric mean (any d = 0 eliminates, which a weighted sum cannot do),
+geometric mean (any included d = 0 sets the aggregate score to zero),
 **Pareto non-dominated sorting** (no weights at all — the ranking that survives
 the objection that the weights were arbitrary), and **Monte-Carlo rank
 stability**, because a point rank implies a precision the inputs lack.
@@ -182,17 +308,79 @@ Run it:
 ```bash
 oxtr-bench audit   --tpp tpps/tocolytic.yaml --scores data/shortlist                    --train data/shortlist/train_oxtr.csv                    --query data/shortlist/candidates.csv --out out/audit
 oxtr-bench triage  --tpp tpps/tocolytic.yaml --scores data/shortlist --out out/triage
-oxtr-bench compare --tpp tpps/tocolytic.yaml --scores data/shortlist --verdict verdict.md
+oxtr-bench compare --tpp tpps/tocolytic.yaml --scores data/shortlist --out out/compare
 oxtr-bench manifest verify out/compare
 ```
 
-Metrics were pre-registered in [VALIDATION_PLAN.md](VALIDATION_PLAN.md) before
-either procedure ran; results are in [verdict.md](verdict.md).
+The [original plan](VALIDATION_PLAN.md) is preserved. [The verdict](verdict.md)
+documents the retrospective analysis and the exploratory change to top-10 ablation.
 
-## What the audit still cannot validate
+## Was the software even looking at the drug target?
 
-The six checks now run against real scores, and three of them FAIL. That is the
-intended behaviour: a check that fails has found something.
+Before any chemistry, one check asks whether the search box was aimed at the
+drug target at all. If it is pointed at the wrong place the software still runs,
+still produces confident scores, and every one of them is about the wrong
+object. It never complains.
+
+Run on the two published OXTR structures, it **FAILs**: the box lands 163.99 Å
+from the activated receptor with zero of its atoms inside, and the check names
+what *was* being measured — chain A, the G protein the receptor grips when it
+switches on. Superpose the two structures first and the same check **PASSes** at
+4.40 Å with 431 atoms inside. The gate is 5 Å.
+
+One check, two public structures, a FAIL and a PASS, computed from coordinates
+with no model in the path. The number is from the raw deposited files and is not
+the offset measured in the original campaign; what transfers is the mechanism.
+
+**[Full walkthrough, with the commands and both tables →](docs/alignment-check.md)**
+
+
+## What this does not show
+
+Three separate limits, in order of how much they matter: what the
+benchmark cannot measure, what the audit could not reach a verdict on, and
+what was not attempted this round.
+
+### What the benchmark cannot validate
+
+**The benchmark measures rediscovery of OXTR *binders*. It cannot measure
+rediscovery of *agonists*.**
+
+ChEMBL expresses individual measurements such as Ki, Kd, IC50, and EC50 on a
+common pChEMBL scale. The dataset builder can average those different endpoint
+types for a compound, so the resulting label can mix binding and functional
+measurements. [ChEMBL documentation](https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/chembl-data-questions#what-is-pchembl).
+
+The potent end of the public small-molecule set is antagonist (the
+retosiban/epelsiban diketopiperazine series), and known nonpeptide OXTR agonists
+number in the single digits.
+
+Consequently:
+
+| Profile | Clinical need | Direction | Benchmarkable? |
+|---|---|---|---|
+| [`tocolytic`](tpps/tocolytic.yaml) | preterm labor | antagonist | **yes** — enough antagonist series to hold out |
+| [`labor_induction`](tpps/labor_induction.yaml) | induction / augmentation | agonist | **no** — and this is the clinically motivating case |
+| [`pph_heat_stable`](tpps/pph_heat_stable.yaml) | PPH without a cold chain | agonist | **no** — peptide SAR not yet assembled |
+
+All three ship and all three run end to end. A design-only profile produces
+gates, applicability domain, audit, triage, abstentions and a manifest; what it
+does not produce is a validation number. Each one states why, and what would
+change it. The profiles were kept rather than cut so the limitation stays visible
+instead of being worked around.
+
+**Success here is honest reporting, not a high recovery number.** A negative
+result with calibrated uncertainty and a stated abstention rate is a valid
+headline — and on roughly ten usable folds, the likelier one.
+
+### What the audit could not reach
+
+The offline audit reports `FAIL` for applicability and the size confound,
+`PARTIAL` for replicates, and `WARN` for the genotype null. Controls report
+`NOT_RUN`. The alignment gate runs once receptor structures are supplied — see
+[Was the software even looking at the drug target?](#was-the-software-even-looking-at-the-drug-target) — which takes
+five of the six checks to a verdict. Integrity verification is a separate check
+on the artifacts.
 
 - **The control check cannot reach a verdict at all.** It reports NOT RUN, for
   two reasons that are both findings. Every control that was docked is an
@@ -212,61 +400,98 @@ intended behaviour: a check that fails has found something.
 - **The desirability thresholds are drug-likeness precedents, not target
   values.** Each is cited in the profile. They encode "looks like an orally
   available small molecule", not "will work as a tocolytic".
-- **Only 20 of the 50 were ever docked** with replicates, so every
+- **Only 20 of the 50 have released docking replicates**, so every
   replicate-based verdict speaks about those 20.
+
+### Not attempted this round
+
+Not done: no model is trained or shipped, so the rediscovery benchmark still
+measures the nearest-neighbour baseline against itself; no new docking was run
+this round, and the alignment check confirms the box is on the pocket without
+rescoring anything through it.
+
+Design runs on private data are **not** performed here or at the event.
+
+
+## Translation and next step
+
+**Who adopts this.** Academic and biotech computational chemistry groups that
+run generative design and then have to decide what to synthesize. The unit of
+value is a synthesis decision avoided: a single small-molecule series pushed to
+synthesis and assay on a modelling artifact costs far more than the audit that
+would have caught it. The second adopter is the reviewer — a funder, an internal
+go/no-go committee, or a journal — who currently has no way to ask a design
+pipeline what it cannot tell them.
+
+**How it integrates.** The pipeline consumes a CSV of candidates plus their
+predicted properties, which is what every design stack already produces, and a
+YAML profile describing the target. It does not require adopting the generator,
+the docking backend or the models — it sits downstream of whatever is already in
+use. `oxtr-bench compare` can be run before a shortlist leaves the computational
+group.
+
+**Market assumptions and competition.** The near neighbours are compound triage
+and ADMET filtering platforms, which rank, and reproducibility tooling, which
+records. Neither refuses. The claim here is that the missing primitive is
+abstention with a stated reason, and that assumption has not been market-tested;
+no adopter interview has been conducted.
+
+**Regulatory pathway.** None applies to this repository. It is research
+software, not a device and not a clinical decision tool, and it touches no
+patient data. Regulatory exposure begins only for a molecule that eventually
+emerges, on the ordinary IND path, and nothing here is near that.
+
+**The next validation step is the one that matters most.** Nothing in this
+repository is assayed, so it cannot yet show the redesigned ranking finds better
+molecules — only that the old ordering rested on evidence that does not support
+an ordering. The test is a retrospective one on a target where held-out measured
+activity exists: run both procedures, and check whether the molecules the
+evidence tiers refuse to rank are the ones that fail. That requires no new
+chemistry and is the first thing to do after the event.
 
 ## Install
 
-```bash
-conda env create -f environment/environment.yml
-conda activate oxtr-design-bench
-pip install -e .
-pytest
-```
+The commands are in [the five-minute path](#for-judges-the-five-minute-path)
+above; this is the reason behind one of them.
 
 RDKit and scikit-learn are pinned exactly: RDKit changes fingerprints between
 releases and scikit-learn changes predictions, so a floating version silently
 changes whether the pipeline abstains. The manifest records both and `verify`
 reports when either has moved.
 
-## What this repo does not contain
+## Scope of the repository
 
-- candidate structures, shortlists or rankings from any private design run
-- model weights of any kind, and nothing here trains a model
-- receptor coordinates, ChEMBL dumps, or structure-prediction outputs
+The 50-candidate score bundle is committed. The historical ranked export, model
+weights, receptor coordinates, and the larger generated pool are outside it.
+The demo uses the released score tables as inputs.
 
-Public data — ChEMBL bioactivity, PubChem control structures, RCSB receptors — is
-fetched **at runtime** and hashed into the run manifest, so the repo owns its own
-provenance chain rather than redistributing a third-party dump.
+Other workflows can fetch public ChEMBL activity data and RCSB receptor
+coordinates. Public control structures are packaged with the repo.
 
-Anything the pipeline *generates* is recorded as a salted hash plus aggregate
-properties unless `--keep-structures` is passed, and that flag is refused in
-benchmark mode. `tools/leak_check.py` enforces the rest against the working tree
-**and the full git history**, using a deny-list built from generated molecules
-only and kept outside the repo.
-
-## Status
-
-Pre-event foundation: clean-room audit core, repo scaffolding, leak-check
-tooling, TPP schema and profiles, verified public control list, modality
-interface, rediscovery benchmark, uncertainty-aware triage, run-manifest
-verification, reports. 141 tests pass on public and synthetic data.
-
-The audit now runs on the real released shortlist: six checks with verdicts,
-three of them FAIL, and the control check reports NOT RUN because no
-structurally independent control was ever docked. The ranking redesign runs and
-the before/after comparison is in verdict.md against pre-registered metrics.
-
-Not done: no model is trained or shipped, so the rediscovery benchmark still
-measures the nearest-neighbour baseline against itself; no new docking was run
-this round.
-
-Design runs on private data are **not** performed here or at the event.
+`tools/leak_check.py` scans the working tree and Git patches for known private
+identifiers and deny-listed structures. It takes a private deny-list kept
+outside the repo and applies the current path allow-list to the scan.
 
 ## Open items
 
-Tracked in [NOTICE_TODO.md](NOTICE_TODO.md): licence and copyright holder (PI, UW
-CoMotion); GNINA and BiasNet licence terms (unverified — DrugEx is MIT, verified);
+Tracked in [NOTICE_TODO.md](NOTICE_TODO.md): confirmation of the copyright holder
+and CoMotion's approval of the provisional [LICENSE](LICENSE); GNINA and BiasNet licence terms (unverified — DrugEx is MIT, verified);
 organizer IP terms; which private-study numbers may be released; whether to
 re-pull ChEMBL at assay level with mechanism retained, which is the one change
 that could make an agonist profile benchmarkable.
+
+---
+
+## Collaborators
+
+| | GitHub |
+|---|---|
+| Keith Lionel Tukei | [@Ara101](https://github.com/Ara101) |
+| Justina Žurauskienė | |
+| Yashita Tanwar | |
+| Ike Keku | |
+
+[Imoukhuede Lab](https://sites.bioe.uw.edu/imoukhuede/), University of Washington
+Bioengineering.
+
+**Repository:** <https://github.com/Ara101/oxtr-design-bench>

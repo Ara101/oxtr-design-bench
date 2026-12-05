@@ -53,6 +53,7 @@ class Shortlist:
     controls: list[dict[str, Any]] = field(default_factory=list)
     genotypes: list[dict[str, Any]] = field(default_factory=list)
     train_smiles: list[str] = field(default_factory=list)
+    source_files: list[Path] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
 
     @property
@@ -74,7 +75,13 @@ def load(root: str | Path) -> Shortlist:
     root = Path(root)
     sl = Shortlist(root=root)
 
-    for row in _read(root / "candidates.csv"):
+    def read(name: str) -> list[dict[str, str]]:
+        path = root / name
+        rows = _read(path)
+        sl.source_files.append(path)
+        return rows
+
+    for row in read("candidates.csv"):
         sl.candidates.append({
             "candidate_id": row["candidate_id"],
             "smiles": row.get("smiles", ""),
@@ -89,7 +96,7 @@ def load(root: str | Path) -> Shortlist:
             "legacy_composite_score": _f(row.get("legacy_composite_score")),
         })
 
-    for row in _read(root / "predicted.csv"):
+    for row in read("predicted.csv"):
         sl.predicted[row["candidate_id"]] = {
             k: _f(row.get(k)) for k in
             ("pred_affinity", "pred_selectivity_v1ar",
@@ -100,7 +107,7 @@ def load(root: str | Path) -> Shortlist:
 
     for name, target in (("dualstate_replicates.csv", sl.replicates),
                          ("controls.csv", sl.controls)):
-        for row in _read(root / name):
+        for row in read(name):
             target.append({"candidate_id": row["candidate_id"],
                            "state": row["state"],
                            "conformer": int(row["conformer"]),
@@ -108,7 +115,7 @@ def load(root: str | Path) -> Shortlist:
 
     gpath = root / "genotype.csv"
     if gpath.is_file():
-        for row in _read(gpath):
+        for row in read(gpath.name):
             sl.genotypes.append({
                 "candidate_id": row["candidate_id"],
                 "genotype": row["genotype"],
@@ -120,14 +127,14 @@ def load(root: str | Path) -> Shortlist:
 
     tpath = root / "train_oxtr.csv"
     if tpath.is_file():
-        sl.train_smiles = [r["smiles"] for r in _read(tpath) if r.get("smiles")]
+        sl.train_smiles = [r["smiles"] for r in read(tpath.name) if r.get("smiles")]
 
     n_missing = len(sl.ids) - len(sl.docked_ids)
     if n_missing > 0:
         sl.notes.append(
             f"{len(sl.docked_ids)} of {len(sl.ids)} candidates have replicate "
-            f"docking. The other {n_missing} were ranked on predictions and "
-            f"never docked, so every replicate-based verdict speaks about "
+            f"docking. The other {n_missing} have no replicate docking in "
+            f"this release, so every replicate-based verdict speaks about "
             f"{len(sl.docked_ids)} molecules, not {len(sl.ids)}.")
     return sl
 
@@ -142,13 +149,18 @@ def to_replicate_scores(rows: Iterable[dict[str, Any]]
     Conformer order is sorted so the pairing in the paired delta is per
     conformer, which is what removes the conformer as a source of variance.
     """
-    tmp: dict[str, dict[str, list[tuple[int, float | None]]]] = {}
+    tmp: dict[str, dict[str, dict[int, float | None]]] = {}
     for r in rows:
-        tmp.setdefault(r["candidate_id"], {}).setdefault(r["state"], []).append(
-            (int(r["conformer"]), r["affinity"]))
+        cid, state, conformer = r["candidate_id"], r["state"], int(r["conformer"])
+        values = tmp.setdefault(cid, {}).setdefault(state, {})
+        if conformer in values:
+            raise ValueError(f"duplicate score for {cid}, {state}, conformer {conformer}")
+        values[conformer] = r["affinity"]
     out: dict[str, dict[str, list[float | None]]] = {}
     for cid, states in tmp.items():
-        out[cid] = {s: [a for _, a in sorted(v)] for s, v in states.items()}
+        ids = sorted({conformer for values in states.values() for conformer in values})
+        out[cid] = {state: [values.get(i) for i in ids]
+                    for state, values in states.items()}
     return out
 
 

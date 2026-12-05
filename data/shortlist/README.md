@@ -1,13 +1,12 @@
 # The released shortlist
 
-The 50 candidates from the source project's ranking, released under the sign-off
-recorded in [`RELEASED.txt`](RELEASED.txt). These are the molecules the
-redesigned ranking is validated against: the point of releasing them is that the
-before/after comparison in [`../../verdict.md`](../../verdict.md) can be checked.
+The 50 candidates from the source project's ranking are documented in
+[`RELEASED.txt`](RELEASED.txt). These tables support a retrospective comparison
+of ranking procedures. The original counter-screening, ranking, and docking
+run is unverified. See the [comparison results](../../verdict.md).
 
-`controls.csv` and `train_oxtr.csv` are **public** data and need no release: the
-four controls are public OXTR ligands, and the reference set is the public
-Papyrus/ChEMBL OXTR series.
+`controls.csv` carries inherited docking scores for four public OXTR ligands.
+`train_oxtr.csv` is the supplied Papyrus/ChEMBL OXTR training extract.
 
 ## Files
 
@@ -32,7 +31,7 @@ prefers the active state.
 
 ## Three things the data does not contain, and what follows
 
-**1. Only 20 of the 50 were ever docked with replicates.** The shortlist was
+**1. The release includes replicate docking for 20 of the 50.** The shortlist was
 ranked on predictions, and only its top 20 went to replicate docking
 (`rank01`–`rank20`). `rank21`–`rank50` have a single-conformer score in
 `predicted.csv` and nothing else. So every replicate-based verdict — dual-state

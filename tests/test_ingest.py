@@ -93,6 +93,21 @@ def test_conformers_are_paired_in_order(sl):
         assert scores[cid][state] == expected
 
 
+def test_missing_conformer_preserves_pair_alignment():
+    rows = [
+        {"candidate_id": "synthetic", "state": state,
+         "conformer": conformer, "affinity": affinity}
+        for state, conformer, affinity in (
+            ("active", 1, -8.), ("active", 3, -9.),
+            ("inactive", 2, -5.), ("inactive", 3, -7.),
+        )
+    ]
+    scores = ing.to_replicate_scores(rows)["synthetic"]
+    delta = replicates.paired_delta("synthetic", scores["active"], scores["inactive"])
+    assert delta.n == 1
+    assert delta.mean == -2.0
+
+
 # -- the same-sequence null -------------------------------------------------
 def test_wildtype_samples_build_the_null_and_variants_do_not(sl):
     reference, groups, notes = ing.to_null_inputs(sl.genotypes)

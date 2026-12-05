@@ -511,12 +511,11 @@ def verdict_report(cmp: dict[str, Any], new: dict[str, Any],
                    old: dict[str, Any], domain: dict[str, Any] | None = None,
                    data_notes: list[str] | None = None,
                    run_id: str | None = None) -> str:
-    """Render verdict.md against the pre-registered metrics."""
+    """Render the released-score comparison and its evaluation limits."""
     out = [_h("Verdict: evidence-tiered ranking versus the legacy composite", 1)]
     out.append(
         f"- run id: `{run_id or 'not recorded'}`\n"
-        f"- metrics pre-registered in [VALIDATION_PLAN.md](VALIDATION_PLAN.md), "
-        f"committed before this ran\n"
+        f"- evaluation: retrospective, with an exploratory top-k ablation\n"
         f"- molecules: {new.get('n_input')}\n")
 
     out.append(_h("Limits: read this before any number below", 2))
@@ -525,6 +524,8 @@ def verdict_report(cmp: dict[str, Any], new: dict[str, Any],
         "of these molecules, so this cannot show the redesigned ranking finds "
         "better compounds. It shows whether the ordering depended on evidence "
         "that does not support an ordering.",
+        "The manifest verifies this analysis of the released score tables. "
+        "The historical selectivity, ranking, and docking run remains unverified.",
     ]
     for n in (data_notes or []):
         bullets.append(f"**{n}**")
@@ -538,25 +539,28 @@ def verdict_report(cmp: dict[str, Any], new: dict[str, Any],
     out.append("")
 
     out.append(_h("1-4. Agreement, overlap, survivors, abstention", 2))
+    bounds = cmp.get("top_k_overlap_bounds") or {}
     out.append(_table(["metric", "value"], [
-        ("Spearman rho (both-ranked molecules)",
+        ("Spearman rho with tied scores (both-ranked molecules)",
          f"{_fmt(cmp.get('spearman_rho'))} over n={cmp.get('spearman_n')}"),
-        ("top-5 overlap", f"{(cmp.get('top_k_overlap') or {}).get('5')}/5"),
-        ("top-10 overlap", f"{(cmp.get('top_k_overlap') or {}).get('10')}/10"),
-        ("top-25 overlap", f"{(cmp.get('top_k_overlap') or {}).get('25')}/25"),
+        *[(f"top-{k} overlap with reconstructed legacy",
+           f"{low}–{high} of {k}") for k, (low, high) in bounds.items()],
+        ("top-10 overlap with stored legacy, using identifier order for ties",
+         cmp.get("stored_legacy_top10_overlap_id_order")),
         ("legacy top-50 still rankable", cmp.get("survivors_rankable")),
         ("legacy top-50 in the redesigned top-10", cmp.get("survivors_in_new_top10")),
         ("abstention, legacy", _pct(cmp.get("abstention_rate_legacy"))),
         ("abstention, redesigned", _pct(cmp.get("abstention_rate_redesigned"))),
     ]))
 
-    out.append(_h("5. Ablation: which objectives decide the order", 2))
+    out.append(_h("5. Exploratory ablation", 2))
     k_abl = cmp.get("ablation_k", 10)
     out.append(f"Leave one objective out and count how many of the top {k_abl} "
                f"are replaced. k is well below the set size on purpose: at k = n "
                f"the top k is the whole set, membership cannot change, and the "
-               f"count is a structural zero whatever the ordering did.\n\n"
-               f"**Legacy:**\n\n")
+               f"count is a structural zero. The original plan specified top 50. "
+               f"These counts use identifier order for ties.\n\n"
+               f"**Reconstructed legacy**\n\n")
     out.append(_table(["objective dropped", f"top-{k_abl} replaced", "Spearman rho"],
                       [(r["objective_dropped"], r["members_replaced"],
                         _fmt(r.get("spearman_rho")))
@@ -575,8 +579,6 @@ def verdict_report(cmp: dict[str, Any], new: dict[str, Any],
         ("candidates with a margin", th.get("n_with_a_margin")),
         ("propagated sigma (log units)", th.get("sigma_log_units")),
         ("nominal 10-fold cut, in sigma", th.get("nominal_threshold_in_sigma")),
-        ("one-sided confidence at the nominal cut",
-         _pct(th.get("one_sided_confidence_at_nominal"))),
         ("passing the nominal cut", th.get("n_passing_nominal")),
         ("2-sigma cut (log units)", th.get("two_sigma_threshold_log_units")),
         ("**passing 2 sigma**", f"**{th.get('n_passing_two_sigma')}**"),
@@ -584,18 +586,19 @@ def verdict_report(cmp: dict[str, Any], new: dict[str, Any],
     if th.get("note"):
         out.append(f"\n> {th['note']}\n")
 
-    out.append(_h("Pre-registered predictions", 2))
+    out.append(_h("Checks against the original plan", 2))
+    out.append("P4 and P7 use retrospective thresholds. P5 and P6 revisit "
+               "docking results already cited in the plan and use the "
+               "two-standard-error heuristic.\n")
     out.append(_table(
         ["id", "kind", "prediction", "observed", "holds"],
         [(p["id"], p["kind"], p["claim"], p["observed"],
-          "YES" if p["holds"] else "**NO**")
+          "NOT RUN" if p["holds"] is None else ("YES" if p["holds"] else "**NO**"))
          for p in cmp.get("predictions", [])]))
-    failed = [p for p in cmp.get("predictions", []) if not p["holds"]]
+    failed = [p for p in cmp.get("predictions", []) if p["holds"] is False]
     if failed:
         out.append(
-            "\n> Predictions that did not hold are reported as not holding. "
-            "The metrics were fixed in advance precisely so this column could "
-            "say NO.\n")
+            "\n> The comparison did not support every check.\n")
         impl = [p for p in failed if p["kind"] == "implementation correctness"]
         if impl:
             out.append(
@@ -607,17 +610,17 @@ def verdict_report(cmp: dict[str, Any], new: dict[str, Any],
     out.append(_h("The redesigned ranking", 2))
     ranked = [m for m in new.get("molecules", []) if m.get("status") == "ranked"]
     if ranked:
-        ks = sorted({int(k) for m in ranked for k in (m.get("p_top_k") or {})})
+        # Include the full tie at the display boundary.
+        last_rank = ranked[min(24, len(ranked) - 1)]["desirability_rank"]
+        visible = [m for m in ranked if m["desirability_rank"] <= last_rank]
         out.append(_table(
-            ["rank", "molecule", "desirability", "Pareto front",
-             *[f"P(top-{k})" for k in ks], "legacy rank"],
+            ["shared rank", "molecule", "desirability", "Pareto front",
+             "reconstructed legacy rank"],
             [(m["desirability_rank"], f"`{m['identifier']}`",
               _fmt(m["desirability"], 4), m["pareto_front"],
-              *[_fmt((m.get("p_top_k") or {}).get(str(k)), 2) for k in ks],
               (old.get("order", []).index(m["identifier"]) + 1
                if m["identifier"] in old.get("order", []) else "--"))
-             for m in sorted(ranked,
-                             key=lambda x: x["desirability_rank"] or 999)[:25]]))
+             for m in visible]))
     else:
         out.append("**Nothing was ranked.**\n")
 

@@ -418,8 +418,13 @@ def run(tpp,
 
     ordered = sorted((m for m in rep.molecules if m.desirability is not None),
                      key=lambda m: (-m.desirability, m.identifier))
+    previous = None
     for i, m in enumerate(ordered, 1):
-        m.desirability_rank = i
+        if previous is not None and m.desirability == previous.desirability:
+            m.desirability_rank = previous.desirability_rank
+        else:
+            m.desirability_rank = i
+        previous = m
 
     # Reorder the report itself, so `.ranked` is in RANKING order rather than
     # input order. Without this every consumer that reads `.ranked` as an
@@ -440,9 +445,8 @@ def run(tpp,
         rep.messages.append(
             f"TIES: {sum(tied.values())} of {len(ordered)} ranked molecules share "
             f"a desirability with at least one other, the largest group being "
-            f"{biggest[1]} molecules at d={biggest[0]:.4f}. Positions within a "
-            f"tied group were decided by the identifier tie-break, not by "
-            f"evidence. Read a tied group as one bucket.")
+            f"{biggest[1]} molecules at d={biggest[0]:.4f}. Tied molecules "
+            f"share a rank and appear in identifier order.")
 
     # -- Pareto -------------------------------------------------------------
     if (cfg.get("pareto") or {}).get("enabled", True):
@@ -460,15 +464,13 @@ def run(tpp,
                 "Pareto front could be computed over a common objective set.")
 
     # -- stability ----------------------------------------------------------
-    results = []
-    for seed in seeds:
-        results.append(rank_stability(base_d, uncertain, tpp, ks, draws, seed))
-    p_top, interval = results[0]
-    for i, m_id in enumerate(p_top):
-        by_id[m_id].p_top = {k: round(v, 4) for k, v in p_top[m_id].items()}
-        if m_id in interval:
-            by_id[m_id].rank_interval = interval[m_id]
-
+    results = [rank_stability(base_d, uncertain, tpp, ks, draws, seed)
+               for seed in seeds] if uncertain else []
+    if results:
+        p_top, interval = results[0]
+        for m_id, probabilities in p_top.items():
+            by_id[m_id].p_top = {k: round(v, 4) for k, v in probabilities.items()}
+            by_id[m_id].rank_interval = interval.get(m_id)
     if len(results) > 1:
         deltas = [abs(results[0][0][m][k] - results[1][0][m][k])
                   for m in results[0][0] for k in results[0][0][m]]
@@ -488,10 +490,8 @@ def run(tpp,
                 f"below are reproducible rather than one draw's artifact.")
     if not uncertain:
         rep.messages.append(
-            "No molecule carried a Tier B interval, so the Monte Carlo had no "
-            "uncertainty to propagate and every P(top-k) is 0 or 1. The ranking "
-            "rests entirely on Tier A evidence -- which is the honest position "
-            "when no prediction qualifies for Tier B.")
+            "No ranking objective supplied an interval, so there was no "
+            "uncertainty to propagate. Top-k probabilities are omitted.")
 
     # -- disagreement between the two rankings ------------------------------
     disagree = [m for m in rep.ranked
