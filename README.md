@@ -9,7 +9,8 @@ Destruction Lab Seattle, and Anthropic's AI for Science program, December 4–6,
 2026. Built with Claude Code.
 
 **Team.** Keith Lionel Tukei, Justina Žurauskienė, Yashita Tanwar and Ike Keku —
-Imoukhuede Lab, University of Washington Bioengineering.
+[Imoukhuede Lab](https://sites.bioe.uw.edu/imoukhuede/), University of Washington
+Bioengineering.
 
 | Submission component | Link |
 |---|---|
