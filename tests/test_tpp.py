@@ -15,13 +15,24 @@ from oxtr_design_bench.tpp import TPPError, fingerprint, load_tpp
 
 TPP_DIR = Path(__file__).resolve().parents[1] / "tpps"
 
+# A ranking objective now needs an evidence tier and a desirability block with
+# a citation. Both are deliberate: a bare weight is the procedure the redesign
+# replaces, and an uncited breakpoint is a scientific judgement with no owner.
+DESIRABILITY = {
+    "shape": "larger_is_better",
+    "lower": 0.0,
+    "target": 1.0,
+    "citation": "synthetic fixture, not a real threshold",
+}
+
 MINIMAL = {
     "name": "demo",
     "clinical_need": "a need",
     "direction": "antagonist",
     "modalities": ["small_molecule"],
     "rediscovery_validation": {"available": True, "reason": "enough data"},
-    "objectives": [{"name": "affinity", "weight": 1.0, "goal": "maximize"}],
+    "objectives": [{"name": "affinity", "weight": 1.0, "goal": "maximize",
+                    "tier": "A", "desirability": dict(DESIRABILITY)}],
 }
 
 
@@ -123,8 +134,10 @@ def test_benchmarkable_without_validation_is_refused(tmp_path):
 def test_a_flag_with_a_weight_is_refused(tmp_path):
     doc = dict(MINIMAL)
     doc["objectives"] = [
-        {"name": "affinity", "weight": 1.0, "goal": "maximize"},
-        {"name": "bias", "weight": 0.5, "goal": "maximize", "role": "flag"},
+        {"name": "affinity", "weight": 1.0, "goal": "maximize", "tier": "A",
+         "desirability": dict(DESIRABILITY)},
+        {"name": "bias", "weight": 0.5, "goal": "maximize", "role": "flag",
+         "tier": "A"},
     ]
     with pytest.raises(TPPError, match="gate or a flag must not also be a ranker"):
         load_tpp(write(tmp_path, doc))
@@ -133,8 +146,10 @@ def test_a_flag_with_a_weight_is_refused(tmp_path):
 def test_weights_must_sum_to_one(tmp_path):
     doc = dict(MINIMAL)
     doc["objectives"] = [
-        {"name": "a", "weight": 0.5, "goal": "maximize"},
-        {"name": "b", "weight": 0.2, "goal": "maximize"},
+        {"name": "a", "weight": 0.5, "goal": "maximize", "tier": "A",
+         "desirability": dict(DESIRABILITY)},
+        {"name": "b", "weight": 0.2, "goal": "maximize", "tier": "A",
+         "desirability": dict(DESIRABILITY)},
     ]
     with pytest.raises(TPPError, match="sum to"):
         load_tpp(write(tmp_path, doc))
@@ -165,3 +180,118 @@ def test_fingerprint_is_stable_and_content_sensitive(tmp_path):
     assert fingerprint(a) == fingerprint(b), "same content, same hash"
     c = load_tpp(write(tmp_path, dict(MINIMAL, clinical_need="other"), "c.yaml"))
     assert fingerprint(a) != fingerprint(c)
+
+
+# ---------------------------------------------------------------------------
+# Evidence tiers. The rule the schema exists to enforce is that unreliable
+# predictions get no ranking authority, so these are refusals.
+# ---------------------------------------------------------------------------
+def test_an_objective_without_a_tier_is_refused(tmp_path):
+    doc = dict(MINIMAL)
+    doc["objectives"] = [{"name": "affinity", "weight": 1.0, "goal": "maximize",
+                          "desirability": dict(DESIRABILITY)}]
+    with pytest.raises(TPPError, match="evidence tier"):
+        load_tpp(write(tmp_path, doc))
+
+
+def test_a_tier_c_objective_with_a_weight_is_refused(tmp_path):
+    """The central rule: Tier C evidence may not rank."""
+    doc = dict(MINIMAL)
+    doc["objectives"] = [
+        {"name": "affinity", "weight": 1.0, "goal": "maximize", "tier": "A",
+         "desirability": dict(DESIRABILITY)},
+        {"name": "bias", "weight": 0.0, "goal": "maximize", "role": "flag",
+         "tier": "C"},
+    ]
+    ok = load_tpp(write(tmp_path, doc))          # flag with no weight is fine
+    assert [o.name for o in ok.tier_c_objectives] == ["bias"]
+
+    doc["objectives"][1]["weight"] = 0.5
+    doc["objectives"][1]["role"] = "rank"
+    with pytest.raises(TPPError, match="Tier C"):
+        load_tpp(write(tmp_path, doc))
+
+
+def test_a_tier_c_objective_cannot_have_role_rank(tmp_path):
+    doc = dict(MINIMAL)
+    doc["objectives"] = [
+        {"name": "affinity", "weight": 1.0, "goal": "maximize", "tier": "C",
+         "role": "rank", "desirability": dict(DESIRABILITY)}]
+    with pytest.raises(TPPError, match="Tier C"):
+        load_tpp(write(tmp_path, doc))
+
+
+def test_an_unknown_tier_is_refused(tmp_path):
+    doc = dict(MINIMAL)
+    doc["objectives"] = [{"name": "affinity", "weight": 1.0, "goal": "maximize",
+                          "tier": "Z", "desirability": dict(DESIRABILITY)}]
+    with pytest.raises(TPPError, match="tier"):
+        load_tpp(write(tmp_path, doc))
+
+
+def test_a_ranking_objective_needs_a_desirability_block(tmp_path):
+    doc = dict(MINIMAL)
+    doc["objectives"] = [{"name": "affinity", "weight": 1.0, "goal": "maximize",
+                          "tier": "A"}]
+    with pytest.raises(TPPError, match="desirability"):
+        load_tpp(write(tmp_path, doc))
+
+
+def test_a_desirability_block_needs_a_citation(tmp_path):
+    """A breakpoint is a scientific judgement; it must say where it came from."""
+    doc = dict(MINIMAL)
+    d = {k: v for k, v in DESIRABILITY.items() if k != "citation"}
+    doc["objectives"] = [{"name": "affinity", "weight": 1.0, "goal": "maximize",
+                          "tier": "A", "desirability": d}]
+    with pytest.raises(TPPError, match="citation"):
+        load_tpp(write(tmp_path, doc))
+
+
+def test_shipped_profiles_never_weight_tier_c():
+    for path in sorted(TPP_DIR.glob("*.yaml")):
+        tpp = load_tpp(path)
+        for o in tpp.tier_c_objectives:
+            assert o.weight == 0.0, f"{tpp.name}: {o.name} is Tier C with a weight"
+            assert o.role in ("gate", "flag")
+
+
+def test_the_defective_models_are_all_tier_c():
+    """bias, selectivity and predicted toxicity are the known-defective terms."""
+    tpp = load_tpp(TPP_DIR / "tocolytic.yaml")
+    names = {o.name for o in tpp.tier_c_objectives}
+    assert {"pathway_bias", "selectivity_margin_v1ar"} <= names
+
+
+# ---------------------------------------------------------------------------
+# Desirability transforms, on values where the answer is arithmetic.
+# ---------------------------------------------------------------------------
+def test_larger_is_better_desirability():
+    from oxtr_design_bench.tpp import Desirability
+    d = Desirability("larger_is_better", lower=0.1, target=0.7, citation="x")
+    assert d(0.05) == 0.0
+    assert d(0.7) == 1.0
+    assert d(0.9) == 1.0
+    assert d(0.4) == pytest.approx(0.5)
+    assert d(None) is None, "a missing value is not an undesirable value"
+
+
+def test_smaller_is_better_desirability():
+    from oxtr_design_bench.tpp import Desirability
+    d = Desirability("smaller_is_better", lower=7.0, target=3.0, citation="x")
+    assert d(8.0) == 0.0
+    assert d(3.0) == 1.0
+    assert d(1.0) == 1.0
+    assert d(5.0) == pytest.approx(0.5)
+
+
+def test_hump_desirability_is_two_sided():
+    from oxtr_design_bench.tpp import Desirability
+    d = Desirability("hump", lower=20.0, target=40.0, target_upper=90.0,
+                     upper=140.0, citation="x")
+    assert d(10.0) == 0.0
+    assert d(40.0) == 1.0
+    assert d(65.0) == 1.0
+    assert d(90.0) == 1.0
+    assert d(150.0) == 0.0
+    assert d(30.0) == pytest.approx(0.5)
+    assert d(115.0) == pytest.approx(0.5)

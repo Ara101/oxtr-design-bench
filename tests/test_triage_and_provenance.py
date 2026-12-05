@@ -40,8 +40,10 @@ def entities(sm):
 
 
 def _preds(entities, in_domain=True, interval=True, run_id="r1"):
-    out = {"oxtr_affinity": {}, "selectivity_margin_v1ar": {},
-           "synthetic_accessibility": {}}
+    # The tocolytic profile's RANKING objectives are now its Tier A terms: the
+    # Tier B/C ones lost their ranking authority, which is the point of the
+    # redesign and is asserted in test_tpp.py.
+    out = {o.name: {} for o in load_tpp("tpps/tocolytic.yaml").rank_objectives}
     for i, e in enumerate(entities):
         for j, name in enumerate(out):
             v = 7.0 + 0.5 * i + 0.1 * j
@@ -82,7 +84,10 @@ def test_an_out_of_domain_molecule_abstains_rather_than_ranking_low(sm, tpp, ent
 
 def test_a_missing_prediction_is_an_abstention_not_a_zero(sm, tpp, entities):
     preds = _preds(entities)
-    del preds["oxtr_affinity"][entities[1].identifier]
+    # Drop one ranking objective for one molecule, whichever it is: the
+    # profile decides the names, and the test is about the behaviour.
+    first_objective = sorted(preds)[0]
+    del preds[first_objective][entities[1].identifier]
     rep = triage_run(tpp, sm, entities, preds, gates={}, run_id="r1")
     abst = [r for r in rep.abstained if r.identifier == entities[1].identifier]
     assert abst, "a molecule without one objective must abstain"

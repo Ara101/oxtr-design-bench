@@ -30,6 +30,13 @@ SELECTIVITY_SIGMA = 1.03
 NOMINAL_MARGIN_LOG10 = 1.0          # "10-fold selectivity"
 
 
+def _show(d: dict[str, Any] | None) -> str:
+    if not d or d.get("delta") is None:
+        return "not available"
+    sd = f" +/- {d['sd']:.3f}" if d.get("sd") is not None else ""
+    return f"{d['delta']:+.3f}{sd} (n={d.get('n')}) -> {d.get('verdict')}"
+
+
 @dataclass
 class Comparison:
     legacy_order: list[str] = field(default_factory=list)
@@ -44,6 +51,9 @@ class Comparison:
     legacy_ablation: list[dict[str, Any]] = field(default_factory=list)
     new_ablation: list[dict[str, Any]] = field(default_factory=list)
     threshold: dict[str, Any] = field(default_factory=dict)
+    ablation_k: int = 10
+    replicates: dict[str, Any] = field(default_factory=dict)
+    genotypes: dict[str, Any] = field(default_factory=dict)
     predictions: list[dict[str, Any]] = field(default_factory=list)
     messages: list[str] = field(default_factory=list)
 
@@ -56,9 +66,12 @@ class Comparison:
             "survivors_in_new_top10": self.survivors_top10,
             "abstention_rate_legacy": self.legacy_abstention,
             "abstention_rate_redesigned": self.new_abstention,
+            "ablation_k": self.ablation_k,
             "ablation_legacy": self.legacy_ablation,
             "ablation_redesigned": self.new_ablation,
             "threshold_arithmetic": self.threshold,
+            "replicate_verdicts": self.replicates,
+            "genotype_verdicts": self.genotypes,
             "predictions": self.predictions,
             "messages": self.messages,
         }
@@ -230,6 +243,40 @@ def threshold_arithmetic(sl: Shortlist) -> dict[str, Any]:
     }
 
 
+def replicate_verdicts(sl: Shortlist) -> dict[str, Any]:
+    """Dual-state resolvability per candidate, for predictions P5 and P6.
+
+    Delta is ACTIVE minus INACTIVE, so negative means the ligand prefers the
+    active state. The pair order is explicit because reversing it inverts every
+    conclusion while still producing plausible numbers.
+    """
+    from .audit import replicates as rep_mod
+    from .ingest.shortlist import to_replicate_scores
+
+    scores = to_replicate_scores(sl.replicates)
+    rep = rep_mod.audit_replicates(scores, requested=5,
+                                   conditions=("active", "inactive"))
+    out = {d.name: {"delta": d.mean, "sd": d.sd, "n": d.n, "verdict": d.verdict}
+           for d in rep.deltas}
+    return {"per_candidate": out, "noise_floor": rep.noise_floor,
+            "n_resolved": sum(1 for d in rep.deltas if d.verdict == "resolved"),
+            "n_total": len(rep.deltas)}
+
+
+def genotype_verdicts(sl: Shortlist, conformer_floor: float | None) -> dict[str, Any]:
+    """Genotype effects against the same-sequence null, for prediction P8."""
+    from .audit import null_models
+    from .ingest.shortlist import to_null_inputs
+
+    reference, groups, notes = to_null_inputs(sl.genotypes)
+    rep = null_models.audit_null(reference, groups,
+                                 conformer_floor=conformer_floor)
+    return {"verdict": rep.verdict,
+            "null": rep.null.as_dict() if rep.null else None,
+            "effects": [e.as_dict() for e in rep.effects],
+            "notes": notes}
+
+
 def run(tpp, sl: Shortlist, draws: int = 2000,
         seeds: Sequence[int] | None = None) -> tuple[Comparison,
                                                      evidence.EvidenceRankingReport,
@@ -274,11 +321,21 @@ def run(tpp, sl: Shortlist, draws: int = 2000,
     cmp.survivors_top10 = len(set(old.top(50)) & set(cmp.new_order[:10]))
 
     # 5. ablation, both
-    cmp.legacy_ablation = legacy.ablate(legacy_inputs(sl), k=50)
-    cmp.new_ablation = ablate_redesign(tpp, ev_list, k=50, draws=200)
+    # k must be a PROPER subset of the set, or membership cannot change and
+    # the ablation is structurally incapable of showing anything.
+    abl_k = max(5, min(10, len(sl.ids) // 3))
+    cmp.ablation_k = abl_k
+    cmp.legacy_ablation = legacy.ablate(legacy_inputs(sl), k=abl_k)
+    cmp.new_ablation = ablate_redesign(tpp, ev_list, k=abl_k, draws=200)
 
     # 6. threshold arithmetic
     cmp.threshold = threshold_arithmetic(sl)
+
+    # -- replicate and genotype verdicts, for P5, P6 and P8 ---------------
+    rv = replicate_verdicts(sl)
+    gv = genotype_verdicts(sl, rv.get("noise_floor"))
+    cmp.replicates = rv
+    cmp.genotypes = gv
 
     # -- the pre-registered predictions -----------------------------------
     tier_c = {o.name for o in tpp.tier_c_objectives}
@@ -289,12 +346,14 @@ def run(tpp, sl: Shortlist, draws: int = 2000,
 
     n_demoted = sum(1 for m in new.molecules if m.demoted)
     cmp.predictions = [
-        {"id": "P1", "claim": "dropping a Tier C objective changes 0 members",
+        {"id": "P1", "claim": f"dropping a Tier C objective changes 0 of the top "
+                              f"{cmp.ablation_k}",
          "observed": f"max {c_worst} member(s) replaced across "
                      f"{len(c_rows)} Tier C objective(s)",
          "holds": c_worst == 0,
          "kind": "implementation correctness"},
-        {"id": "P2", "claim": "dropping a Tier A ranking objective does change the order",
+        {"id": "P2", "claim": f"dropping a Tier A ranking objective does change "
+                              f"the top {cmp.ablation_k}",
          "observed": f"max {a_best} member(s) replaced across "
                      f"{len(a_rows)} Tier A ranking objective(s)",
          "holds": a_best > 0,
@@ -311,6 +370,29 @@ def run(tpp, sl: Shortlist, draws: int = 2000,
          "observed": f"overlap {cmp.overlap.get(5)}/5 at k=5, "
                      f"{cmp.overlap.get(10)}/10 at k=10",
          "holds": (cmp.overlap.get(5, 5) <= 2 and cmp.overlap.get(10, 10) <= 5),
+         "kind": "finding"},
+        {"id": "P5", "claim": "rank08 fails on replication (unresolved)",
+         "observed": (f"rank08 delta "
+                      f"{_show(rv['per_candidate'].get('rank08'))}"),
+         "holds": (rv["per_candidate"].get("rank08", {}).get("verdict")
+                   != "resolved"),
+         "kind": "finding"},
+        {"id": "P6", "claim": "rank16 has a resolved active-state preference",
+         "observed": (f"rank16 delta "
+                      f"{_show(rv['per_candidate'].get('rank16'))}"),
+         "holds": (rv["per_candidate"].get("rank16", {}).get("verdict")
+                   == "resolved"
+                   and (rv["per_candidate"].get("rank16", {}).get("delta") or 0) < 0),
+         "kind": "finding"},
+        {"id": "P8", "claim": "genotype effects are CONFOUNDED or within prediction noise",
+         "observed": (
+             f"{sum(1 for e in gv['effects'] if e['verdict'] in ('CONFOUNDED', 'within prediction noise'))}"
+             f" of {len(gv['effects'])} effects within the same-sequence null "
+             f"(max |delta| with no cause: "
+             f"{(gv.get('null') or {}).get('max_abs_delta')})"),
+         "holds": all(e["verdict"] in ("CONFOUNDED", "within prediction noise",
+                                       "within conformer noise")
+                      for e in gv["effects"]) if gv["effects"] else False,
          "kind": "finding"},
         {"id": "P7", "claim": "near zero candidates clear a 2-sigma selectivity margin",
          "observed": f"{cmp.threshold['n_passing_two_sigma']} of "

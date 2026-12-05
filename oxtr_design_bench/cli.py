@@ -255,7 +255,15 @@ def cmd_audit(args: argparse.Namespace) -> int:
             rscores,
             requested=int((tpp.raw.get("audit") or {}).get(
                 "conformer_replicates", 5)),
-            conditions=("inactive", "active"))
+            # ("active", "inactive"), in that order: paired_delta computes
+            # first MINUS second, so this gives the active-minus-inactive
+            # convention in which a NEGATIVE delta means the ligand
+            # prefers the active state. Reversing the pair inverts every
+            # dual-state conclusion in the report while still producing
+            # plausible numbers, so the order is spelled out rather than
+            # left to memory. Checked against the source project's own
+            # summary: carbetocin is -0.76 and prefers ACTIVE.
+            conditions=("active", "inactive"))
         checks.append(rrep.as_dict())
 
         # null model -- wild-type model pairs build the null
@@ -431,8 +439,7 @@ def cmd_triage(args: argparse.Namespace) -> int:
     rec.write()
 
     print(text)
-    print(f"
-wrote {md}")
+    print("\nwrote " + str(md))
     print(f"ABSTENTION RATE: "
           f"{'n/a' if rep.abstention_rate is None else f'{100 * rep.abstention_rate:.1f}%'} "
           f"({len(rep.abstained)} of {rep.n_input})")
@@ -477,15 +484,13 @@ def cmd_compare(args: argparse.Namespace) -> int:
     manifest = rec.write()
 
     print(text)
-    print(f"
-wrote {verdict}
-      {js}
-      {manifest}")
+    print("\nwrote " + str(verdict))
+    print("      " + str(js))
+    print("      " + str(manifest))
     failed = [p for p in cmp.predictions
               if p["kind"] == "implementation correctness" and not p["holds"]]
     if failed:
-        print("
-IMPLEMENTATION CHECK FAILED: "
+        print("\nIMPLEMENTATION CHECK FAILED: "
               + ", ".join(p["id"] for p in failed))
         return 1
     return 0

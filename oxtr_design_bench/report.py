@@ -427,3 +427,202 @@ def write_json(path: str | Path, obj: dict[str, Any],
     p.write_text(json.dumps(doc, indent=2, default=str) + "\n",
                  encoding="utf-8", newline="\n")
     return p
+
+
+# ---------------------------------------------------------------------------
+def evidence_report(rank: dict[str, Any], domain: dict[str, Any] | None = None,
+                    run_id: str | None = None) -> str:
+    """Render the evidence-tiered ranking."""
+    out = [_h(f"Evidence-tiered triage: {rank.get('tpp', '')}", 1)]
+    out.append(f"- run id: `{run_id or 'not recorded'}`\n")
+    out.append(limits_section(triage={
+        "abstention_rate": rank.get("abstention_rate"),
+        "n_ranked": rank.get("n_ranked"),
+        "n_input": rank.get("n_input"),
+        "flag_objectives_not_used_for_ranking":
+            rank.get("tier_c_excluded_from_ranking", []),
+    }))
+
+    out.append(_h("Counts", 2))
+    out.append(_table(["outcome", "n"], [
+        ("input", rank.get("n_input")),
+        ("ranked", rank.get("n_ranked")),
+        ("abstained (no Tier A/B evidence)", rank.get("n_abstained")),
+        ("removed by a hard gate", rank.get("n_gated_out")),
+    ]))
+
+    if domain:
+        out.append(_h("Applicability domain", 2))
+        out.append(_table(
+            ["model", "n train", "domain floor", "query nn median", "in domain"],
+            [(s["target"], s["n_train"], _fmt(s["self_calibrated_floor"]),
+              _fmt(s["query_nn_median"]),
+              f"{s['n_in_domain']}/{s['n_queries']}")
+             for s in domain.get("per_target", [])]))
+        for m in domain.get("messages", []):
+            out.append(f"\n> {m}\n")
+
+    out.append(_h("Ranking objectives", 2))
+    out.append(_table(["used for ranking (Tier A/B)", "excluded (Tier C)"],
+                      [(", ".join(rank.get("ranking_objectives", [])) or "--",
+                        ", ".join(rank.get("tier_c_excluded_from_ranking", []))
+                        or "--")]))
+
+    ranked = [m for m in rank.get("molecules", []) if m.get("status") == "ranked"]
+    if ranked:
+        out.append(_h(f"Ranked ({len(ranked)})", 2))
+        ks = sorted({int(k) for m in ranked for k in (m.get("p_top_k") or {})})
+        out.append(_table(
+            ["desirability rank", "molecule", "desirability", "Pareto front",
+             *[f"P(top-{k})" for k in ks], "rank 5-95%", "objectives used"],
+            [(m["desirability_rank"], f"`{m['identifier']}`",
+              _fmt(m["desirability"], 4), m["pareto_front"],
+              *[_fmt((m.get("p_top_k") or {}).get(str(k)), 2) for k in ks],
+              (f"{m['rank_interval'][0]}-{m['rank_interval'][1]}"
+               if m.get("rank_interval") else "--"),
+              m["n_objectives_used"])
+             for m in sorted(ranked, key=lambda x: x["desirability_rank"] or 999)]))
+
+    abst = [m for m in rank.get("molecules", []) if m.get("status") == "abstained"]
+    if abst:
+        out.append(_h(f"Abstentions ({len(abst)})", 2))
+        out.append("These have no score at all. They are not ranked low.\n\n")
+        out.append(_table(
+            ["molecule", "why"],
+            [(f"`{m['identifier']}`", "; ".join(m.get("reasons", []))[:150])
+             for m in abst[:25]]))
+        if len(abst) > 25:
+            out.append(f"\n... and {len(abst) - 25} more.\n")
+
+    gated = [m for m in rank.get("molecules", []) if m.get("status") == "gated_out"]
+    if gated:
+        out.append(_h(f"Removed by a hard gate ({len(gated)})", 2))
+        out.append(_table(["molecule", "gate"],
+                          [(f"`{m['identifier']}`",
+                            "; ".join(m.get("reasons", []))[:120])
+                           for m in gated]))
+
+    for m in rank.get("messages", []):
+        out.append(f"\n> {m}\n")
+    return "\n".join(out)
+
+
+def verdict_report(cmp: dict[str, Any], new: dict[str, Any],
+                   old: dict[str, Any], domain: dict[str, Any] | None = None,
+                   data_notes: list[str] | None = None,
+                   run_id: str | None = None) -> str:
+    """Render verdict.md against the pre-registered metrics."""
+    out = [_h("Verdict: evidence-tiered ranking versus the legacy composite", 1)]
+    out.append(
+        f"- run id: `{run_id or 'not recorded'}`\n"
+        f"- metrics pre-registered in [VALIDATION_PLAN.md](VALIDATION_PLAN.md), "
+        f"committed before this ran\n"
+        f"- molecules: {new.get('n_input')}\n")
+
+    out.append(_h("Limits: read this before any number below", 2))
+    bullets = [
+        "**Nothing here is assayed.** There is no measured OXTR activity for any "
+        "of these molecules, so this cannot show the redesigned ranking finds "
+        "better compounds. It shows whether the ordering depended on evidence "
+        "that does not support an ordering.",
+    ]
+    for n in (data_notes or []):
+        bullets.append(f"**{n}**")
+    if new.get("abstention_rate"):
+        bullets.append(
+            f"**The redesigned procedure abstained on "
+            f"{_pct(new['abstention_rate'])} of the input.** The legacy composite "
+            f"abstained on nothing, by construction. That asymmetry is the "
+            f"result, not a flaw in the comparison.")
+    out.extend(f"- {b}" for b in bullets)
+    out.append("")
+
+    out.append(_h("1-4. Agreement, overlap, survivors, abstention", 2))
+    out.append(_table(["metric", "value"], [
+        ("Spearman rho (both-ranked molecules)",
+         f"{_fmt(cmp.get('spearman_rho'))} over n={cmp.get('spearman_n')}"),
+        ("top-5 overlap", f"{(cmp.get('top_k_overlap') or {}).get('5')}/5"),
+        ("top-10 overlap", f"{(cmp.get('top_k_overlap') or {}).get('10')}/10"),
+        ("top-25 overlap", f"{(cmp.get('top_k_overlap') or {}).get('25')}/25"),
+        ("legacy top-50 still rankable", cmp.get("survivors_rankable")),
+        ("legacy top-50 in the redesigned top-10", cmp.get("survivors_in_new_top10")),
+        ("abstention, legacy", _pct(cmp.get("abstention_rate_legacy"))),
+        ("abstention, redesigned", _pct(cmp.get("abstention_rate_redesigned"))),
+    ]))
+
+    out.append(_h("5. Ablation: which objectives decide the order", 2))
+    k_abl = cmp.get("ablation_k", 10)
+    out.append(f"Leave one objective out and count how many of the top {k_abl} "
+               f"are replaced. k is well below the set size on purpose: at k = n "
+               f"the top k is the whole set, membership cannot change, and the "
+               f"count is a structural zero whatever the ordering did.\n\n"
+               f"**Legacy:**\n\n")
+    out.append(_table(["objective dropped", f"top-{k_abl} replaced", "Spearman rho"],
+                      [(r["objective_dropped"], r["members_replaced"],
+                        _fmt(r.get("spearman_rho")))
+                       for r in cmp.get("ablation_legacy", [])]))
+    out.append("\n**Redesigned** - the same ablation. A Tier C objective must "
+               "replace zero members, because Tier C has no ranking "
+               "authority:\n\n")
+    out.append(_table(["objective dropped", "tier", "role", f"top-{k_abl} replaced"],
+                      [(r["objective_dropped"], r["tier"], r["role"],
+                        r["members_replaced"])
+                       for r in cmp.get("ablation_redesigned", [])]))
+
+    out.append(_h("6. Threshold arithmetic", 2))
+    th = cmp.get("threshold_arithmetic") or {}
+    out.append(_table(["quantity", "value"], [
+        ("candidates with a margin", th.get("n_with_a_margin")),
+        ("propagated sigma (log units)", th.get("sigma_log_units")),
+        ("nominal 10-fold cut, in sigma", th.get("nominal_threshold_in_sigma")),
+        ("one-sided confidence at the nominal cut",
+         _pct(th.get("one_sided_confidence_at_nominal"))),
+        ("passing the nominal cut", th.get("n_passing_nominal")),
+        ("2-sigma cut (log units)", th.get("two_sigma_threshold_log_units")),
+        ("**passing 2 sigma**", f"**{th.get('n_passing_two_sigma')}**"),
+    ]))
+    if th.get("note"):
+        out.append(f"\n> {th['note']}\n")
+
+    out.append(_h("Pre-registered predictions", 2))
+    out.append(_table(
+        ["id", "kind", "prediction", "observed", "holds"],
+        [(p["id"], p["kind"], p["claim"], p["observed"],
+          "YES" if p["holds"] else "**NO**")
+         for p in cmp.get("predictions", [])]))
+    failed = [p for p in cmp.get("predictions", []) if not p["holds"]]
+    if failed:
+        out.append(
+            "\n> Predictions that did not hold are reported as not holding. "
+            "The metrics were fixed in advance precisely so this column could "
+            "say NO.\n")
+        impl = [p for p in failed if p["kind"] == "implementation correctness"]
+        if impl:
+            out.append(
+                f"\n> **{', '.join(p['id'] for p in impl)} is an implementation "
+                f"check, not a finding. Its failure means the code is wrong and "
+                f"the rest of this report should not be trusted until it is "
+                f"fixed.**\n")
+
+    out.append(_h("The redesigned ranking", 2))
+    ranked = [m for m in new.get("molecules", []) if m.get("status") == "ranked"]
+    if ranked:
+        ks = sorted({int(k) for m in ranked for k in (m.get("p_top_k") or {})})
+        out.append(_table(
+            ["rank", "molecule", "desirability", "Pareto front",
+             *[f"P(top-{k})" for k in ks], "legacy rank"],
+            [(m["desirability_rank"], f"`{m['identifier']}`",
+              _fmt(m["desirability"], 4), m["pareto_front"],
+              *[_fmt((m.get("p_top_k") or {}).get(str(k)), 2) for k in ks],
+              (old.get("order", []).index(m["identifier"]) + 1
+               if m["identifier"] in old.get("order", []) else "--"))
+             for m in sorted(ranked,
+                             key=lambda x: x["desirability_rank"] or 999)[:25]]))
+    else:
+        out.append("**Nothing was ranked.**\n")
+
+    for m in new.get("messages", []):
+        out.append(f"\n> {m}\n")
+    for m in cmp.get("messages", []):
+        out.append(f"\n> {m}\n")
+    return "\n".join(out)

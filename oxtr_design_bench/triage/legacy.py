@@ -119,6 +119,16 @@ def ablate(merged: dict[str, dict[str, Any]], k: int = 50
     objective changes nothing at all.
     """
     base = rank(merged)
+    if k >= len(base.order):
+        # The "top k" would be the whole set, so membership cannot change and
+        # every count would be 0 regardless of how much the ORDER moved. Saying
+        # so beats reporting a table of structural zeros.
+        return [{"objective_dropped": name, "top_k": k, "members_replaced": None,
+                 "spearman_rho": None,
+                 "note": (f"k={k} covers all {len(base.order)} molecules, so "
+                          f"membership cannot change; this ablation is "
+                          f"uninformative at this k")}
+                for name in LEGACY_WEIGHTS]
     base_top = set(base.top(k))
     rows = []
     for name in LEGACY_WEIGHTS:

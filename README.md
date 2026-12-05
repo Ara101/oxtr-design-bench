@@ -149,6 +149,72 @@ at Tanimoto 0.54 to the 7QVM co-crystal ligand. Carbetocin (0.69) and vasopressi
 **on the peptide side there is essentially no structurally independent control**,
 and the PASS/FAIL gate rests on the nonpeptide set instead.
 
+## What the ranking redesign changes
+
+The procedure this replaces was a fixed-weight linear composite over six
+predicted properties. A leave-one-objective-out ablation found its ordering was
+decided by its worst-behaved terms and barely at all by its well-behaved ones,
+and underneath that, **no molecule in the library fell inside any scoring
+model's applicability domain**.
+
+Reweighting cannot repair that, because the weights were never the problem. The
+problem is that unreliable predictions held ranking authority. So evidence is
+tiered, and the TPP loader **refuses** to give a Tier C objective a weight:
+
+| Tier | Admits | Authority |
+|---|---|---|
+| **A** | deterministic, or empirical with a published error | **ranks** |
+| **B** | a model prediction *with* quantified uncertainty *and* the query inside the model's domain | **ranks, with an interval** |
+| **C** | out-of-domain, unvalidated, or non-reproducible | gate or flag only — never a weight |
+
+Tier is a property of the *prediction*, not the property: the same affinity
+model is Tier B for an in-domain molecule and Tier C for an out-of-domain one,
+so it is decided per molecule.
+
+Three outputs replace the single score: **desirability aggregation** by
+geometric mean (any d = 0 eliminates, which a weighted sum cannot do),
+**Pareto non-dominated sorting** (no weights at all — the ranking that survives
+the objection that the weights were arbitrary), and **Monte-Carlo rank
+stability**, because a point rank implies a precision the inputs lack.
+
+Run it:
+
+```bash
+oxtr-bench audit   --tpp tpps/tocolytic.yaml --scores data/shortlist                    --train data/shortlist/train_oxtr.csv                    --query data/shortlist/candidates.csv --out out/audit
+oxtr-bench triage  --tpp tpps/tocolytic.yaml --scores data/shortlist --out out/triage
+oxtr-bench compare --tpp tpps/tocolytic.yaml --scores data/shortlist --verdict verdict.md
+oxtr-bench manifest verify out/compare
+```
+
+Metrics were pre-registered in [VALIDATION_PLAN.md](VALIDATION_PLAN.md) before
+either procedure ran; results are in [verdict.md](verdict.md).
+
+## What the audit still cannot validate
+
+The six checks now run against real scores, and three of them FAIL. That is the
+intended behaviour: a check that fails has found something.
+
+- **The control check cannot reach a verdict at all.** It reports NOT RUN, for
+  two reasons that are both findings. Every control that was docked is an
+  oxytocin-family peptide, and oxytocin is the co-crystal ligand of the active
+  structure — so not one of them is structurally independent and nothing is left
+  for a PASS to rest on. They also span 830–1084 Da against candidates at
+  175–501 Da, and docking score is dominated by size, so they could not speak
+  for these candidates even if they were independent.
+- **No molecule qualifies for Tier B.** Zero of 50 are inside the affinity
+  model's applicability domain, so the ranking rests entirely on Tier A
+  drug-likeness properties. It cannot and does not claim anything about OXTR
+  potency.
+- **Nothing here is assayed.** There is no measured OXTR activity for any of
+  these 50 compounds, so none of this shows the redesigned ranking finds better
+  molecules — only that the old ordering depended on evidence that does not
+  support an ordering.
+- **The desirability thresholds are drug-likeness precedents, not target
+  values.** Each is cited in the profile. They encode "looks like an orally
+  available small molecule", not "will work as a tocolytic".
+- **Only 20 of the 50 were ever docked** with replicates, so every
+  replicate-based verdict speaks about those 20.
+
 ## Install
 
 ```bash
@@ -186,10 +252,14 @@ tooling, TPP schema and profiles, verified public control list, modality
 interface, rediscovery benchmark, uncertainty-aware triage, run-manifest
 verification, reports. 141 tests pass on public and synthetic data.
 
-Not done: no model is trained or shipped, so the benchmark currently measures the
-nearest-neighbour baseline against itself; docking has not been run, so the
-control, replicate, null-model and size-confound checks report **NOT RUN** until
-scores are supplied.
+The audit now runs on the real released shortlist: six checks with verdicts,
+three of them FAIL, and the control check reports NOT RUN because no
+structurally independent control was ever docked. The ranking redesign runs and
+the before/after comparison is in verdict.md against pre-registered metrics.
+
+Not done: no model is trained or shipped, so the rediscovery benchmark still
+measures the nearest-neighbour baseline against itself; no new docking was run
+this round.
 
 Design runs on private data are **not** performed here or at the event.
 

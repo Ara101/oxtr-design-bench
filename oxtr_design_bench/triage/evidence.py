@@ -421,6 +421,29 @@ def run(tpp,
     for i, m in enumerate(ordered, 1):
         m.desirability_rank = i
 
+    # Reorder the report itself, so `.ranked` is in RANKING order rather than
+    # input order. Without this every consumer that reads `.ranked` as an
+    # ordering silently gets the input order instead -- which inflates any
+    # agreement statistic against a procedure whose input order it shares, and
+    # makes an ablation look like it changed nothing.
+    rest = [m for m in rep.molecules if m.desirability is None]
+    rep.molecules = ordered + rest
+
+    # Ties are not an ordering. Many molecules sharing one desirability means the
+    # positions between them were decided by the identifier tie-break, not by
+    # evidence, and a reader must not take rank 7 to be better than rank 12.
+    from collections import Counter
+    counts = Counter(round(m.desirability, 6) for m in ordered)
+    tied = {d: n for d, n in counts.items() if n > 1}
+    if tied:
+        biggest = max(tied.items(), key=lambda kv: kv[1])
+        rep.messages.append(
+            f"TIES: {sum(tied.values())} of {len(ordered)} ranked molecules share "
+            f"a desirability with at least one other, the largest group being "
+            f"{biggest[1]} molecules at d={biggest[0]:.4f}. Positions within a "
+            f"tied group were decided by the identifier tie-break, not by "
+            f"evidence. Read a tied group as one bucket.")
+
     # -- Pareto -------------------------------------------------------------
     if (cfg.get("pareto") or {}).get("enabled", True):
         ids = [ev.identifier for ev in rankable]
