@@ -32,6 +32,16 @@ Destruction Lab Seattle, and Anthropic's AI for Science program, December 4–6,
 
 ---
 
+![Legacy composite versus evidence-tiered ranking on the same 50 candidates: the legacy order assigns 50 distinct ranks; the evidence-tiered order leaves 33 tied at rank 1, with none of the 50 inside any scoring model's applicability domain](docs/figures/ranking-comparison.svg)
+
+The same 50 candidates under both procedures. The legacy composite separates all
+50. The evidence-tiered procedure demotes every affinity prediction for want of
+applicability-domain support, which leaves 33 of them tied at the top with
+nothing to tell them apart. Reproduce with `oxtr-bench compare`; the numbers are
+in [verdict.md](verdict.md).
+
+---
+
 ## For judges: the five-minute path
 
 After the one-time environment setup, this demo runs offline from a clean
