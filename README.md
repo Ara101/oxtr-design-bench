@@ -45,12 +45,18 @@ conda env create -f environment/environment.yml && conda activate oxtr-design-be
 pip install -e .
 pytest -q                                              # 141 tests
 
-# the before/after comparison, reproduced end to end
+# the before/after comparison, regenerated end to end
 oxtr-bench compare --tpp tpps/tocolytic.yaml \
                    --scores data/shortlist \
+                   --out out/compare \
                    --verdict out/verdict.md
-diff verdict.md out/verdict.md                          # expect no differences
+oxtr-bench manifest verify out/compare                  # inputs, seeds, versions
+diff verdict.md out/verdict.md                          # compare against the committed run
 ```
+
+The run id in the regenerated verdict is derived from the inputs, so it should
+match the committed one; `manifest verify` is what reports it if an input,
+seed or pinned library version has moved.
 
 **Input:** [`data/shortlist/`](data/shortlist/) — 50 candidate molecules from the
 source design project, their deterministic properties, their model predictions,
