@@ -48,7 +48,11 @@ rediscovery_validation:
 
 objectives:
   # ---------------------------------------------------------------------------
-  # TIER A -- deterministic, or empirical with a published error. These rank.
+  # TIER A -- deterministic, or empirical with a published error.
+  # Only synthetic_accessibility RANKS. qed, aqueous_solubility and
+  # oral_absorption_shape are derived from oral small-molecule data; the project is
+  # not focused on oral drugs, so they are reported as flags and never ranked
+  # (docs/oral-drug-terms.md).
   #
   # The breakpoints below are PUBLISHED PRECEDENT VALUES, cited per objective.
   # They are oral small-molecule drug-likeness thresholds, NOT OXTR tocolytic
@@ -63,18 +67,17 @@ objectives:
   # Replace them with target-specific values when the lab has them.
   # ---------------------------------------------------------------------------
   - name: qed
-    weight: 0.30
+    weight: 0.0
     goal: maximize
     tier: A
-    role: rank
+    role: flag
     applies_to: [small_molecule]
-    hard: false
     source: "Bickerton et al., Nat Chem 4:90-98 (2012)"
     note: >-
-      QED is itself a desirability aggregation over eight properties fitted to
-      oral drugs, so it is used directly rather than re-deriving its curves. Its
-      presence is also why MW, cLogP and TPSA are not separate ranking terms:
-      that would double-count them.
+      NOT A RANKING TERM. Derived from oral small-molecule data and kept as a
+      flag: the project is not focused on oral drugs, and nobody has shown the
+      candidates are meant to be taken by mouth. Reported, never ranked. See
+      docs/oral-drug-terms.md.
     desirability:
       shape: larger_is_better
       lower: 0.10
@@ -84,7 +87,7 @@ objectives:
         0.70 is a commonly used "attractive" level and 0.10 the practical floor.
 
   - name: synthetic_accessibility
-    weight: 0.25
+    weight: 1.0
     goal: minimize
     tier: A
     role: rank
@@ -102,17 +105,17 @@ objectives:
         fully desirable and 7 as the practical ceiling.
 
   - name: aqueous_solubility
-    weight: 0.20
+    weight: 0.0
     goal: maximize
     tier: A
-    role: rank
+    role: flag
     applies_to: [small_molecule]
-    hard: false
     source: "Delaney, J Chem Inf Comput Sci 44:1000-1005 (2004)"
     note: >-
-      ESOL log S. Tier A rather than B because it is an empirical model with a
-      published error (RMSE ~0.87 log units on its test set), not an
-      unvalidated prediction -- but that error is wide and the interval carries it.
+      NOT A RANKING TERM. Derived from oral small-molecule data and kept as a
+      flag: the project is not focused on oral drugs, and nobody has shown the
+      candidates are meant to be taken by mouth. Reported, never ranked. See
+      docs/oral-drug-terms.md.
     desirability:
       shape: larger_is_better
       lower: -6.5
@@ -122,18 +125,17 @@ objectives:
         conventionally "insoluble" and > -4 comfortably soluble for an oral drug.
 
   - name: oral_absorption_shape
-    weight: 0.25
+    weight: 0.0
     goal: maximize
     tier: A
-    role: rank
+    role: flag
     applies_to: [small_molecule]
-    hard: false
     source: "Veber et al., J Med Chem 45:2615-2623 (2002)"
     note: >-
-      TPSA, as the single property Veber found to separate oral bioavailability.
-      Two-sided: too polar stops permeation, too apolar stops dissolution.
-      Veber's data are RAT oral bioavailability, which is the main reason to
-      treat this as shape-of-molecule evidence and not a prediction of human PK.
+      NOT A RANKING TERM. Derived from oral small-molecule data and kept as a
+      flag: the project is not focused on oral drugs, and nobody has shown the
+      candidates are meant to be taken by mouth. Reported, never ranked. See
+      docs/oral-drug-terms.md.
     desirability:
       shape: hump
       lower: 20.0
@@ -239,9 +241,8 @@ objectives:
       it is why this profile is design-only.
 
 ranking:
-  # Soft terms (hard: false) are preferences, not requirements. The requirements
-  # are already hard gates (hard_gates: qed_min, sascore_max, tpsa_max and so on),
-  # so a desirability of 0 on a preference lowers the score without ending it.
+  # Soft terms (hard: false) are preferences, not requirements. A desirability of
+  # 0 on a preference lowers the score without ending it.
   # The floor is a judgement, not a measurement: 0.05 means a molecule at the
   # floor on one term still scores as if that term were 5% desirable. It was
   # fixed before the candidates were re-ranked, and tests/test_soft_floor.py

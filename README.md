@@ -318,24 +318,28 @@ documents the retrospective analysis and the exploratory change to top-10 ablati
 ### Three ranking procedures side by side
 
 > **Branch note (`notes/ranking-redesign`).** The third column is code on this branch
-> only. On the 50 candidates it gives the same result as the evidence-tiered ranking.
-> No measured OXTR activity exists for them, so none of the three is shown to be better.
+> only. No measured OXTR activity exists for the 50 candidates, so none of the three is
+> shown to be better.
 
-![The same 50 candidates under the legacy fixed-weight composite (50 distinct ranks), the evidence-tiered ranking (33 tied at rank 1, none of the 50 inside any applicability domain) and the domain-aware ranking on this branch, which is identical to the evidence-tiered ranking for these 50](docs/figures/ranking-comparison-three-way.svg)
+![The same 50 candidates under the legacy fixed-weight composite (50 distinct ranks), the evidence-tiered ranking (33 tied at rank 1), and the domain-aware ranking on this branch (39 tied at rank 1, ranked on synthetic accessibility alone)](docs/figures/ranking-comparison-three-way.svg)
 
 | | **Legacy fixed-weight composite** | **Evidence-tiered ranking** (on main) | **Domain-aware ranking** (this branch) |
 |---|---|---|---|
-| Method | Fixed-weight sum | Evidence tiers, geometric-mean desirability, Pareto | Evidence-tiered, plus category rules and a soft floor |
-| Ranks on | Affinity, bias, selectivity, QED, RL score, SAscore | Four drug-likeness terms | The same four, only for the molecule class each was derived from |
+| Method | Fixed-weight sum | Evidence tiers, geometric-mean desirability, Pareto | Same, plus category rules and a soft floor |
+| Ranks on | Affinity, bias, selectivity, QED, RL score, SAscore | QED, SAscore, solubility, TPSA shape | SAscore only |
 | Affinity, bias, selectivity | 5.5 of 8.0 of the weight | Flags, zero weight | Same as main |
 | Applicability domain | Not checked | Checked per molecule | Same as main |
 | A score of 0 | Lowers the sum | Eliminates | Lifted to a 0.05 floor; stays ranked |
-| Result on the 50 | 50 distinct ranks | 33 tied at rank 1, 17 below; 0 of 50 inside the domain | Same as evidence-tiered (0 of 50 differ) |
-| Spearman vs legacy | n/a | -0.035 | -0.035 |
-| Can claim | Nothing about reliability | Less dependent on unsupported numbers | Same |
+| Result on the 50 | 50 distinct ranks | 33 tied at rank 1, 17 below | 39 tied at rank 1, 11 below |
+| Inside the affinity domain | n/a | 0 of 50 | 0 of 50 |
+| Spearman vs legacy | n/a | -0.035 | -0.267 |
+| Can claim | Nothing about reliability | Less dependent on unsupported numbers | Same, and no term built on oral-drug data ranks |
 
-The four drug-likeness terms come from oral small-molecule data, and the project is not
-focused on oral drugs. Their sources, the peptide result, and the floor check are in
+The domain-aware column ranks on one term because the project is not focused on oral
+drugs, so QED, solubility and TPSA shape (derived from oral small-molecule data) are
+reported as flags and not ranked. The cost is resolution: 39 of 50 tie. SAscore itself
+is not oral-specific, but it was fitted on drug-like small molecules and does not apply
+to peptides. Details, sources and the peptide result are in
 [docs/oral-drug-terms.md](docs/oral-drug-terms.md). Literature is in [notes.md](notes.md).
 
 ## Was the software even looking at the drug target?

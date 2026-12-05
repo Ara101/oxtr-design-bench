@@ -1,8 +1,7 @@
 """The category-aware rules on the real named controls, and the floor's reach.
 
-The profiles say the soft floor was checked between 0.01 and 0.20. This is that
-check, kept as a test so the claim cannot go stale. It is a statement about how
-far a judgement moves an ordering, not about which ordering is right.
+The category rule on the real named controls, and the floor's reach. These are
+statements about how the rules behave, not about which ordering is right.
 """
 from __future__ import annotations
 
@@ -48,25 +47,25 @@ def test_the_peptide_result_does_not_depend_on_the_floor(tpp, floor):
     assert all(by[n].status == "abstained" for n in PEPTIDES)
 
 
-def test_the_floor_moves_the_small_molecule_order_only_a_little(tpp):
-    """Top of the order is stable from 0.01 to 0.20; low ranks may swap."""
+def test_the_floor_does_not_fire_on_the_small_molecule_controls(tpp):
+    """With SAscore as the only ranking term no control reaches a zero, so the
+    floor is inert here; the order is identical at every floor tested."""
     orders = {}
     for floor in (0.01, 0.05, 0.10, 0.20):
         rep = control_check.rank_controls(tpp, soft_floor=floor)
-        orders[floor] = [m.identifier for m in rep.ranked]
-    base = orders[0.05]
-    for floor, order in orders.items():
-        assert set(order) == set(base)
-        assert order[:6] == base[:6], floor     # the top six never move
-        displaced = sum(a != b for a, b in zip(order, base))
-        assert displaced <= 3, (floor, displaced)   # at most a swap or two
+        assert all(not m.floored for m in rep.molecules)
+        orders[floor] = [(m.identifier, m.desirability) for m in rep.ranked]
+    assert len({tuple(o) for o in orders.values()}) == 1
 
 
-def test_without_the_new_rules_every_peptide_scores_zero(tmp_path):
-    """The behaviour on main, reproduced by stripping the new profile fields.
+def test_without_applies_to_peptides_get_a_number_that_means_nothing(tmp_path):
+    """What the category rule prevents, reproduced by stripping it.
 
-    Peptide properties are computed in both runs, so the only difference between
-    them is ``applies_to`` and ``hard``. This is the claim the README makes.
+    SAscore was fitted on drug-like small-molecule fragments. Left unrestricted
+    it scores every peptide control (about 5.7-6.0, i.e. "fairly easy to make"),
+    and each gets a plausible-looking desirability. With ``applies_to`` they
+    abstain instead. Peptide properties are computed in both runs, so the only
+    difference is the profile fields.
     """
     import yaml
     doc = yaml.safe_load((TPP_DIR / "labor_induction.yaml").read_text())
@@ -74,8 +73,9 @@ def test_without_the_new_rules_every_peptide_scores_zero(tmp_path):
         o.pop("applies_to", None)
         o.pop("hard", None)
     doc["ranking"].pop("soft_floor")
-    p = tmp_path / "old_rules.yaml"
+    p = tmp_path / "no_category_rule.yaml"
     p.write_text(yaml.safe_dump(doc), encoding="utf-8")
     by = _by(control_check.rank_controls(load_tpp(p)))
     for name in PEPTIDES:
-        assert by[name].status == "ranked" and by[name].desirability == 0.0, name
+        assert by[name].status == "ranked", name
+        assert by[name].desirability and by[name].desirability > 0, name

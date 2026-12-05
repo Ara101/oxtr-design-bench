@@ -359,14 +359,18 @@ def test_only_ranking_objectives_can_be_soft(tmp_path):
         load_tpp(write(tmp_path, doc))
 
 
-def test_the_shipped_oral_terms_are_small_molecule_only_and_soft():
-    oral = {"qed", "synthetic_accessibility", "aqueous_solubility",
-            "oral_absorption_shape"}
+def test_only_synthetic_accessibility_ranks_and_the_oral_terms_are_flags():
+    """The project is not focused on oral drugs, so the three terms derived from
+    oral small-molecule data are reported, never ranked."""
+    oral = {"qed", "aqueous_solubility", "oral_absorption_shape"}
     for p in sorted(TPP_DIR.glob("*.yaml")):
         t = load_tpp(p)
-        got = {o.name: o for o in t.rank_objectives}
-        assert set(got) == oral, p.name
-        for o in got.values():
-            assert o.applies_to == ("small_molecule",), (p.name, o.name)
-            assert o.hard is False, (p.name, o.name)
+        ranked = {o.name: o for o in t.rank_objectives}
+        assert set(ranked) == {"synthetic_accessibility"}, p.name
+        sa = ranked["synthetic_accessibility"]
+        assert sa.weight == 1.0 and sa.hard is False, p.name
+        assert sa.applies_to == ("small_molecule",), p.name
         assert t.soft_floor is not None, p.name
+        flags = {o.name: o for o in t.flag_objectives}
+        for name in oral:
+            assert flags[name].weight == 0.0, (p.name, name)
