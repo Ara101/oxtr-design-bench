@@ -14,66 +14,53 @@ Destruction Lab Seattle, and Anthropic's AI for Science program, December 4–6,
 | Project writeup (2–3 pp.) | `<LINK PENDING>` |
 | Recorded demonstration (2–3 min) | `<LINK PENDING>` |
 | Pitch deck | `<LINK PENDING>` |
-| Evidence of the result | [verdict.md](verdict.md), against [VALIDATION_PLAN.md](VALIDATION_PLAN.md) |
+| Evidence of the result | [verdict.md](verdict.md) and the [original plan](VALIDATION_PLAN.md) |
 
-> **Working sentence.** For computational drug-design groups working on OXTR
-> ligands for labor and delivery, we will replace a fixed-weight ranking of
-> generated candidates with an evidence-tiered one, measured by rank agreement,
-> leave-one-objective-out ablation, and the share of molecules that qualify for
-> ranking evidence at all — all pre-registered before either procedure ran.
+> **Working sentence.** For computational teams evaluating OXTR candidates for
+> labor and delivery research, we audit which scores can support a shortlist
+> decision. We compare the fixed-weight baseline with a ranking that records
+> eligibility, demotions, and ties on the same 50 candidates.
 
-> **Release status — read before making this repository public.** No licence is
-> declared and no copyright is claimed; see [NOTICE_TODO.md](NOTICE_TODO.md).
-> The holder is most likely UW and neither the PI nor UW CoMotion has signed
-> off. The challenge requires a **public** repository link, and organizer IP
-> terms have not been received. That conflict is unresolved: publishing this
-> repository is a decision for the PI and CoMotion, not a submission formality.
-> The 50 released shortlist structures in [`data/shortlist/`](data/shortlist/)
-> are covered by an explicit, signed allow-list
-> ([`RELEASED.txt`](data/shortlist/RELEASED.txt)); nothing else in the project
-> is. Publication to a public git history is irreversible.
+> **Release status.** An open-source licence and distribution terms are pending.
+> The [shortlist release record](data/shortlist/RELEASED.txt) documents the
+> recorded scope and outstanding approvals. The participant guide asks for an
+> accessible workflow. See [NOTICE_TODO.md](NOTICE_TODO.md) for release status.
 
 ---
 
 ## For judges: the five-minute path
 
-Everything below runs offline on data committed to this repository. No API key,
-no network, no GPU, no docking install.
+After the one-time environment setup, this demo runs offline from a clean
+checkout using the committed score tables. It needs no API key, GPU, or docking
+binary.
 
 ```bash
-conda env create -f environment/environment.yml && conda activate oxtr-design-bench
+conda env create -f environment/environment.yml
+conda activate oxtr-design-bench
 pip install -e .
-pytest -q                                              # 141 tests
-
-# the before/after comparison, regenerated end to end
-oxtr-bench compare --tpp tpps/tocolytic.yaml \
-                   --scores data/shortlist \
-                   --out out/compare \
-                   --verdict out/verdict.md
-oxtr-bench manifest verify out/compare                  # inputs, seeds, versions
-diff verdict.md out/verdict.md                          # compare against the committed run
+python -m pytest -m "not network"
+oxtr-bench compare --out out/compare
+oxtr-bench manifest verify out/compare --strict
 ```
 
-The run id in the regenerated verdict is derived from the inputs, so it should
-match the committed one; `manifest verify` is what reports it if an input,
-seed or pinned library version has moved.
+Open `out/compare/verdict.md` for the regenerated report. Verify from the repo
+root so manifest paths resolve. The run ID includes the code revision and
+libraries. A clean commit and matching inputs support reproducing a specific run.
 
-**Input:** [`data/shortlist/`](data/shortlist/) — 50 candidate molecules from the
-source design project, their deterministic properties, their model predictions,
-and 120 raw per-conformer docking replicates. Released under a signed allow-list.
+**Input.** [Released score tables](data/shortlist/) for 50 candidates, including
+120 inherited docking scores covering 20 candidates.
 
-**Output:** [verdict.md](verdict.md) — the legacy fixed-weight ranking against
-the evidence-tiered one, scored on eight metrics that were written down in
-[VALIDATION_PLAN.md](VALIDATION_PLAN.md) and committed *before* either procedure
-ran. All eight pre-registered predictions hold.
+**Baseline and test.** Reconstruct the legacy composite on the same inputs and
+compare it against the evidence-tiered procedure. The demo passes when unsupported
+affinity scores receive zero ranking weight, ties receive shared ranks, and the
+verifier catches a changed input or report. This is a retrospective workflow
+test. The [verdict](verdict.md) documents deviations from the original plan.
 
-**The headline number is a negative one.** Zero of 50 molecules are inside the
-affinity model's applicability domain, so none of them qualifies for Tier B
-evidence and the ranking rests entirely on deterministic drug-likeness. The two
-rankings agree at Spearman 0.372 and share 2 of their top 5. The nominal
-"10-fold selectivity" cut that 50 of 50 molecules pass is a 0.97-sigma claim;
-2 of 50 clear 2 sigma. That is the finding, and the pipeline is built to make
-findings like it unmissable rather than to produce a better-looking list.
+**Result and failure case.** Zero of 50 candidates are within the affinity
+model's measured applicability domain. The workflow demotes all 50 affinity
+predictions and reports a 33-way tie at the highest drug-likeness desirability.
+The user sees why these inputs fail to support an OXTR potency ranking. The
+historical counter-screening run and individual selectivity claims remain unverified.
 
 ### Where to find each thing judges are scoring
 
@@ -84,7 +71,7 @@ findings like it unmissable rather than to produce a better-looking list.
 | Validation and learning | [verdict.md](verdict.md), [VALIDATION_PLAN.md](VALIDATION_PLAN.md), [What the audit still cannot validate](#what-the-audit-still-cannot-validate) |
 | Failure analysis | [The faults this is built around](#the-faults-this-is-built-around) — eleven, each with the check that catches it |
 | Translation | [Translation and next step](#translation-and-next-step) |
-| Limits and responsibility | [What the benchmark cannot validate](#what-the-benchmark-cannot-validate), [What this repo does not contain](#what-this-repo-does-not-contain) |
+| Limits and responsibility | [What the benchmark cannot validate](#what-the-benchmark-cannot-validate), [Scope of the repository](#scope-of-the-repository) |
 
 ---
 
@@ -162,7 +149,7 @@ That is deliberate — the whole argument here is about which evidence may hold
 ranking authority, and an unvalidated model output may not.
 
 Claude Code (`claude-opus-5-5`) was used to build the pipeline: implementing the
-audit checks and the evidence-tiering logic, writing the 141 tests, and drafting
+audit checks and the evidence-tiering logic, writing tests, and drafting
 the documentation. Its most load-bearing contribution was adversarial rather
 than generative — working through what the audit checks *could not* conclude,
 which is how the control check came to report NOT RUN instead of PASS, and how
@@ -171,7 +158,8 @@ correction was required throughout on the domain claims: provenance of the
 structures, which clinical figures could be cited, and what the released data
 was permitted to contain.
 
-Prompts and workflow steps worth reproducing are recorded alongside the writeup.
+For the final review pass, Codex checked the original audit against this checkout,
+corrected the report and provenance checks, and reran the offline evaluation.
 
 ## What the benchmark cannot validate
 
@@ -216,7 +204,7 @@ are `<APPROVAL PENDING>` until released.
 | 4 | **Circular validation.** The inactive structure's co-crystal ligand was itself a candidate control | **`structure_conflict`** on every control; self-docking reported separately as pose RMSD; the circular series held out as its own fold |
 | 5 | Zero generated molecules were inside any scoring model's applicability domain — every number was an extrapolation | **`audit/applicability.py`** — self-calibrated domain floor, and out-of-domain means **abstain**, not a wider interval |
 | 6 | A counter-screen run twice gave unrelated results, and the acted-on shortlist came from a run whose models were not in the repo | **`provenance/`** — content-derived run id, every input hashed, `verify` fails on disagreement |
-| 7 | A pathway-bias model mis-ordered the two ligands whose behaviour is actually documented | Bias is a **flag, never a ranker**. The TPP schema refuses to give a flag a weight |
+| 7 | The source BiasNet validation could not resolve carbetocin from oxytocin | Bias is a **flag, never a ranker**. The TPP schema refuses to give a flag a weight |
 | 8 | Single-conformer docking spread was the same size as the effects being reported; one candidate flipped sign | **`audit/replicates.py`** — mean ± sd over independent seeds, and `unresolved` when an effect does not clear its own scatter |
 | 9 | Genotype "effects" were prediction noise from single-structure models | **`audit/null_models.py`** — same-sequence null. With one structure per sequence, every effect is `CONFOUNDED`, whatever its p-value |
 | 10 | The generator favored molecules with hydrolytic and synthesis alerts | RDKit FilterCatalog (PAINS, Brenk) and SAScore as hard gates |
@@ -269,7 +257,7 @@ model is Tier B for an in-domain molecule and Tier C for an out-of-domain one,
 so it is decided per molecule.
 
 Three outputs replace the single score: **desirability aggregation** by
-geometric mean (any d = 0 eliminates, which a weighted sum cannot do),
+geometric mean (any included d = 0 sets the aggregate score to zero),
 **Pareto non-dominated sorting** (no weights at all — the ranking that survives
 the objection that the weights were arbitrary), and **Monte-Carlo rank
 stability**, because a point rank implies a precision the inputs lack.
@@ -279,17 +267,19 @@ Run it:
 ```bash
 oxtr-bench audit   --tpp tpps/tocolytic.yaml --scores data/shortlist                    --train data/shortlist/train_oxtr.csv                    --query data/shortlist/candidates.csv --out out/audit
 oxtr-bench triage  --tpp tpps/tocolytic.yaml --scores data/shortlist --out out/triage
-oxtr-bench compare --tpp tpps/tocolytic.yaml --scores data/shortlist --verdict verdict.md
+oxtr-bench compare --tpp tpps/tocolytic.yaml --scores data/shortlist --out out/compare
 oxtr-bench manifest verify out/compare
 ```
 
-Metrics were pre-registered in [VALIDATION_PLAN.md](VALIDATION_PLAN.md) before
-either procedure ran; results are in [verdict.md](verdict.md).
+The [original plan](VALIDATION_PLAN.md) is preserved. [The verdict](verdict.md)
+documents the retrospective analysis and the exploratory change to top-10 ablation.
 
 ## What the audit still cannot validate
 
-The six checks now run against real scores, and three of them FAIL. That is the
-intended behaviour: a check that fails has found something.
+The offline audit reports `FAIL` for applicability and the size confound,
+`PARTIAL` for replicates, and `WARN` for the genotype null. Alignment and
+controls report `NOT_RUN`. Alignment requires `--active-pdb` and
+`--inactive-pdb`. Integrity verification is a separate check on the artifacts.
 
 - **The control check cannot reach a verdict at all.** It reports NOT RUN, for
   two reasons that are both findings. Every control that was docked is an
@@ -309,7 +299,7 @@ intended behaviour: a check that fails has found something.
 - **The desirability thresholds are drug-likeness precedents, not target
   values.** Each is cited in the profile. They encode "looks like an orally
   available small molecule", not "will work as a tocolytic".
-- **Only 20 of the 50 were ever docked** with replicates, so every
+- **Only 20 of the 50 have released docking replicates**, so every
   replicate-based verdict speaks about those 20.
 
 ## Translation and next step
@@ -326,8 +316,8 @@ pipeline what it cannot tell them.
 predicted properties, which is what every design stack already produces, and a
 YAML profile describing the target. It does not require adopting the generator,
 the docking backend or the models — it sits downstream of whatever is already in
-use. `oxtr-bench compare` against a pre-registered plan is a drop-in step before
-a shortlist leaves the computational group.
+use. `oxtr-bench compare` can be run before a shortlist leaves the computational
+group.
 
 **Market assumptions and competition.** The near neighbours are compound triage
 and ADMET filtering platforms, which rank, and reproducibility tooling, which
@@ -354,7 +344,7 @@ chemistry and is the first thing to do after the event.
 conda env create -f environment/environment.yml
 conda activate oxtr-design-bench
 pip install -e .
-pytest
+python -m pytest -m "not network"
 ```
 
 RDKit and scikit-learn are pinned exactly: RDKit changes fingerprints between
@@ -362,15 +352,14 @@ releases and scikit-learn changes predictions, so a floating version silently
 changes whether the pipeline abstains. The manifest records both and `verify`
 reports when either has moved.
 
-## What this repo does not contain
+## Scope of the repository
 
-- candidate structures, shortlists or rankings from any private design run
-- model weights of any kind, and nothing here trains a model
-- receptor coordinates, ChEMBL dumps, or structure-prediction outputs
+The 50-candidate score bundle is committed. The historical ranked export, model
+weights, receptor coordinates, and the larger generated pool are outside it.
+The demo uses the released score tables as inputs.
 
-Public data — ChEMBL bioactivity, PubChem control structures, RCSB receptors — is
-fetched **at runtime** and hashed into the run manifest, so the repo owns its own
-provenance chain rather than redistributing a third-party dump.
+Other workflows can fetch public ChEMBL activity data and RCSB receptor
+coordinates. Public control structures are packaged with the repo.
 
 Anything the pipeline *generates* is recorded as a salted hash plus aggregate
 properties unless `--keep-structures` is passed, and that flag is refused in
@@ -380,15 +369,9 @@ only and kept outside the repo.
 
 ## Status
 
-Pre-event foundation: clean-room audit core, repo scaffolding, leak-check
-tooling, TPP schema and profiles, verified public control list, modality
-interface, rediscovery benchmark, uncertainty-aware triage, run-manifest
-verification, reports. 141 tests pass on public and synthetic data.
-
-The audit now runs on the real released shortlist: six checks with verdicts,
-three of them FAIL, and the control check reports NOT RUN because no
-structurally independent control was ever docked. The ranking redesign runs and
-the before/after comparison is in verdict.md against pre-registered metrics.
+The offline MVP is the released-score audit and ranking comparison. Source
+study regeneration, Figures 8–10, the manuscript and pitch assets, and an
+independent validation set are outside this workflow.
 
 Not done: no model is trained or shipped, so the rediscovery benchmark still
 measures the nearest-neighbour baseline against itself; no new docking was run
