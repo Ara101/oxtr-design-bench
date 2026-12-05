@@ -8,7 +8,10 @@ that measures how far to trust itself at every stage.
 Destruction Lab Seattle, and Anthropic's AI for Science program, December 4–6,
 2026. Built with Claude Code.
 
-**Team.** Keith Lionel Tukei, Justina Žurauskienė, Yashita Tanwar and Ike Keku —
+**Team.** Keith Lionel Tukei,
+[Justina Žurauskienė](https://www.linkedin.com/in/justina-%C5%BEurauskien%C4%97-654b64106/),
+Yashita Tanwar and
+[Ike Keku](https://www.linkedin.com/in/ike-keku-27a2b6195/) —
 [Imoukhuede Lab](https://sites.bioe.uw.edu/imoukhuede/), University of Washington
 Bioengineering.
 
@@ -521,3 +524,7 @@ and CoMotion's approval of the provisional [LICENSE](LICENSE); GNINA and BiasNet
 organizer IP terms; which private-study numbers may be released; whether to
 re-pull ChEMBL at assay level with mechanism retained, which is the one change
 that could make an agonist profile benchmarkable.
+
+---
+
+**Repository:** <https://github.com/Ara101/oxtr-design-bench>
