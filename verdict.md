@@ -1,6 +1,6 @@
 # Verdict: evidence-tiered ranking versus the legacy composite
 
-- run id: `1bbd7a7796b9a189`
+- run id: `38b1a99562e69b50`
 - metrics pre-registered in [VALIDATION_PLAN.md](VALIDATION_PLAN.md), committed before this ran
 - molecules: 50
 
