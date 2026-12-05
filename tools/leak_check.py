@@ -77,6 +77,27 @@ PRIVATE_INFRA: tuple[str, ...] = (
     "fold_oxytocin",
 )
 
+# Strings that are PUBLIC on purpose and happen to contain a forbidden substring.
+# The PRIVATE_INFRA match is deliberately loose -- it catches a username however it
+# is embedded -- and that looseness has exactly one cost: a public string can
+# collide with a private one. Each entry below is an exact string, published
+# deliberately, recorded beside the collision it resolves. A blanket word-boundary
+# rule is NOT the fix: '/gscratch/ltukei' and 'ltukei@' must both still trip.
+#
+#   linkedin.com/in/kltukei  contains  'ltukei'  (the cluster username)
+PUBLIC_EXCEPTIONS: tuple[str, ...] = (
+    "https://www.linkedin.com/in/kltukei/",
+)
+
+
+def _strip_public_exceptions(text: str) -> str:
+    """Blank out known-public strings before the forbidden-substring scan."""
+    for ok in PUBLIC_EXCEPTIONS:
+        if ok in text:
+            text = text.replace(ok, " " * len(ok))
+    return text
+
+
 # Extensions that carry coordinates, trained weights or office documents. None
 # belong in this repo, inside a released path or out of it.
 FORBIDDEN_EXTENSIONS: tuple[str, ...] = (
@@ -267,7 +288,7 @@ def scan_text(label: str, text: str, smiles: set[str], keys: set[str],
     which also catches one concatenated into a longer unbroken string.
     """
     hits: list[Hit] = []
-    lowered = text.lower()
+    lowered = _strip_public_exceptions(text).lower()
 
     if not self_exempt:
         for frag in PRIVATE_INFRA:
