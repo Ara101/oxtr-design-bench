@@ -325,15 +325,15 @@ documents the retrospective analysis and the exploratory change to top-10 ablati
 
 | | **Legacy fixed-weight composite** | **Evidence-tiered ranking** (on main) | **Domain-aware ranking** (this branch) |
 |---|---|---|---|
-| Method | Fixed-weight sum | Evidence tiers, geometric-mean desirability, Pareto | Same, plus category rules and a soft floor |
+| Method | Fixed-weight sum | Evidence tiers, geometric-mean desirability, Pareto | Evidence tiers, geometric-mean desirability, Pareto, plus category rules and a soft floor |
 | Ranks on | Affinity, bias, selectivity, QED, RL score, SAscore | QED, SAscore, solubility, TPSA shape | SAscore only |
-| Affinity, bias, selectivity | 5.5 of 8.0 of the weight | Flags, zero weight | Same as main |
-| Applicability domain | Not checked | Checked per molecule | Same as main |
+| Affinity, bias, selectivity | 5.5 of 8.0 of the weight | Flags, zero weight | Flags, zero weight |
+| Applicability domain | Not checked | Checked per molecule | Checked per molecule |
 | A score of 0 | Lowers the sum | Eliminates | Lifted to a 0.05 floor; stays ranked |
 | Result on the 50 | 50 distinct ranks | 33 tied at rank 1, 17 below | 39 tied at rank 1, 11 below |
 | Inside the affinity domain | n/a | 0 of 50 | 0 of 50 |
 | Spearman vs legacy | n/a | -0.035 | -0.267 |
-| Can claim | Nothing about reliability | Less dependent on unsupported numbers | Same, and no term built on oral-drug data ranks |
+| Can claim | Nothing about reliability | Less dependent on unsupported numbers | Less dependent on oral-drug data, and no more evidence of being correct: SAscore is a proxy for ease of synthesis, not OXTR activity |
 
 To regenerate the figure from your own runs, see the header of
 [tools/make_three_way_figure.py](tools/make_three_way_figure.py); every number in it is read
