@@ -82,12 +82,14 @@ severalfold between patients, and overshooting is associated with uterine
 hyperstimulation, fetal heart-rate changes, postpartum hemorrhage and cesarean
 delivery. There were **3,628,934 births in the United States in 2024** (CDC/NCHS).
 
-On the other side of the same receptor, preterm labor has no reliably effective
-tocolytic: atosiban is licensed in the EU and not FDA-approved, and barusiban was
-*more* OXTR-selective and still failed to delay delivery. For postpartum
-hemorrhage, heat-stable carbetocin was non-inferior to oxytocin in the WHO
-CHAMPION trial and needs no refrigeration — the one place where a designed
-property has already changed practice.
+In preterm labor, tocolytics can delay delivery in the short term. More
+effective options remain a research goal.
+[Cochrane review](https://www.cochrane.org/evidence/CD014978_are-medicines-delay-start-labour-tocolytics-effective-delaying-preterm-birth).
+After vaginal birth, heat-stable carbetocin met the CHAMPION trial's
+noninferiority criterion for the composite of blood loss of at least 500 mL or
+additional uterotonic use. The separate outcome of blood loss of at least
+1,000 mL did not meet that criterion.
+[CHAMPION trial](https://pubmed.ncbi.nlm.nih.gov/29949473/).
 
 Two figures often quoted alongside this — the share of births receiving oxytocin,
 and the fold-range of effective doses — are **not stated here**, because they have
@@ -166,9 +168,12 @@ corrected the report and provenance checks, and reran the offline evaluation.
 **The benchmark measures rediscovery of OXTR *binders*. It cannot measure
 rediscovery of *agonists*.**
 
-Public pChEMBL values aggregate pKi, pKd, pIC50 and pEC50 — a binding constant
-and a functional potency averaged into one figure, with mechanism discarded. The
-potent end of the public small-molecule set is antagonist (the
+ChEMBL expresses individual measurements such as Ki, Kd, IC50, and EC50 on a
+common pChEMBL scale. The dataset builder can average those different endpoint
+types for a compound, so the resulting label can mix binding and functional
+measurements. [ChEMBL documentation](https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/chembl-data-questions#what-is-pchembl).
+
+The potent end of the public small-molecule set is antagonist (the
 retosiban/epelsiban diketopiperazine series), and known nonpeptide OXTR agonists
 number in the single digits.
 
@@ -361,11 +366,9 @@ The demo uses the released score tables as inputs.
 Other workflows can fetch public ChEMBL activity data and RCSB receptor
 coordinates. Public control structures are packaged with the repo.
 
-Anything the pipeline *generates* is recorded as a salted hash plus aggregate
-properties unless `--keep-structures` is passed, and that flag is refused in
-benchmark mode. `tools/leak_check.py` enforces the rest against the working tree
-**and the full git history**, using a deny-list built from generated molecules
-only and kept outside the repo.
+`tools/leak_check.py` scans the working tree and Git patches for known private
+identifiers and deny-listed structures. It takes a private deny-list kept
+outside the repo and applies the current path allow-list to the scan.
 
 ## Status
 

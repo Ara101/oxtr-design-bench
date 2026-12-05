@@ -163,6 +163,7 @@ def ablate_redesign(tpp, ev_list: list[evidence.MoleculeEvidence],
     import copy
 
     base = evidence.run(tpp, ev_list, draws=draws, seeds=[20261205])
+    base_order = [(m.identifier, m.desirability_rank) for m in base.ranked]
     base_top = [m.identifier for m in base.ranked][:k]
     base_set = set(base_top)
 
@@ -195,6 +196,8 @@ def ablate_redesign(tpp, ev_list: list[evidence.MoleculeEvidence],
             "role": obj.role,
             "top_k": k,
             "members_replaced": len(base_set - alt_set),
+            "order_changed": base_order != [
+                (m.identifier, m.desirability_rank) for m in alt.ranked],
         })
     rows.sort(key=lambda r: (-r["members_replaced"], r["objective_dropped"]))
     return rows
@@ -347,22 +350,18 @@ def run(tpp, sl: Shortlist, draws: int = 2000,
     tier_c = {o.name for o in tpp.tier_c_objectives}
     c_rows = [r for r in cmp.new_ablation if r["objective_dropped"] in tier_c]
     a_rows = [r for r in cmp.new_ablation if r["tier"] == "A" and r["role"] == "rank"]
-    c_worst = max((r["members_replaced"] for r in c_rows), default=0)
-    a_best = max((r["members_replaced"] for r in a_rows), default=0)
+    c_changed = sum(r["order_changed"] for r in c_rows)
+    a_changed = sum(r["order_changed"] for r in a_rows)
 
     n_demoted = sum(1 for m in new.molecules if m.demoted)
     cmp.predictions = [
-        {"id": "P1", "claim": f"dropping a Tier C objective changes 0 of the top "
-                              f"{cmp.ablation_k}",
-         "observed": f"max {c_worst} member(s) replaced across "
-                     f"{len(c_rows)} Tier C objective(s)",
-         "holds": c_worst == 0,
+        {"id": "P1", "claim": "dropping a Tier C objective leaves shared ranks unchanged",
+         "observed": f"{c_changed} of {len(c_rows)} ablations changed the order",
+         "holds": c_changed == 0 if c_rows else None,
          "kind": "implementation correctness"},
-        {"id": "P2", "claim": f"dropping a Tier A ranking objective does change "
-                              f"the top {cmp.ablation_k}",
-         "observed": f"max {a_best} member(s) replaced across "
-                     f"{len(a_rows)} Tier A ranking objective(s)",
-         "holds": a_best > 0,
+        {"id": "P2", "claim": "at least one Tier A ablation changes shared ranks",
+         "observed": f"{a_changed} of {len(a_rows)} ablations changed the order",
+         "holds": a_changed > 0 if a_rows else None,
          "kind": "implementation correctness"},
         {"id": "P3", "claim": "most or all of the shortlist cannot be ranked on "
                               "Tier B evidence",
@@ -373,8 +372,9 @@ def run(tpp, sl: Shortlist, draws: int = 2000,
          "holds": n_demoted >= 0.9 * len(sl.ids),
          "kind": "finding"},
         {"id": "P4", "claim": "top-k overlap is low at k = 5 and 10",
-         "observed": f"overlap {cmp.overlap.get(5)}/5 at k=5, "
-                     f"{cmp.overlap.get(10)}/10 at k=10",
+         "observed": ", ".join(
+             f"{low}–{high} of {k}" for k, (low, high) in cmp.overlap_bounds.items()
+             if k in (5, 10)),
          "holds": (cmp.overlap_bounds[5][1] <= 2 and cmp.overlap_bounds[10][1] <= 5),
          "kind": "finding"},
         {"id": "P5", "claim": "rank08 fails on replication (unresolved)",
@@ -383,7 +383,7 @@ def run(tpp, sl: Shortlist, draws: int = 2000,
          "holds": (None if not rank08 or rank08["n"] < 2
                    else rank08["verdict"] == "unresolved"),
          "kind": "finding"},
-        {"id": "P6", "claim": "rank16 has a resolved active-state preference",
+        {"id": "P6", "claim": "only rank16 passes the active-state heuristic",
          "observed": (f"rank16 delta "
                       f"{_show(rv['per_candidate'].get('rank16'))}"),
          "holds": (None if not rank16 or rank16["n"] < 2

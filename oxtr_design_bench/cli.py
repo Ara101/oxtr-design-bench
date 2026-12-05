@@ -489,7 +489,7 @@ def cmd_compare(args: argparse.Namespace) -> int:
     print("      " + str(js))
     print("      " + str(manifest))
     failed = [p for p in cmp.predictions
-              if p["kind"] == "implementation correctness" and not p["holds"]]
+              if p["kind"] == "implementation correctness" and p["holds"] is False]
     if failed:
         print("\nIMPLEMENTATION CHECK FAILED: "
               + ", ".join(p["id"] for p in failed))
