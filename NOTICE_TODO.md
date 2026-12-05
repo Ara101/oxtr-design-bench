@@ -4,17 +4,28 @@
 distribution terms are pending. [The shortlist release record](data/shortlist/RELEASED.txt)
 documents the scope of the recorded decision and the outstanding approvals.
 
-## 1. Licence and copyright holder — unresolved
+## 1. Licence and copyright holder — provisional
 
-The holder is most likely the University of Washington, and the terms need to be
-agreed with:
+The holder is most likely the University of Washington.
 
-- **Princess Imoukhuede** (PI, Imoukhuede Lab, UW Bioengineering)
-- **UW CoMotion** (UW's commercialization office), on whether this is released
-  under an open licence and which one
+- **Princess Imoukhuede** (PI, Imoukhuede Lab, UW Bioengineering) — **signed off
+  on release, 2026-12-05.** Manuscript co-authors have agreed.
+- **UW CoMotion** (UW's commercialization office), on the licence and the holder
+  — **not yet approached.**
 
-Until both have signed off there is no `LICENSE` file, because adding one would
-assert terms nobody has approved.
+A provisional `LICENSE` is in place: **PolyForm Noncommercial 1.0.0**, naming the
+University of Washington as holder. It was added because publishing with no
+licence means all rights reserved, which would bar even the research reuse this
+work is meant to invite.
+
+Provisional in two ways, both stated at the top of the file: the holder is named
+but unconfirmed, and CoMotion has not approved these terms and may replace them.
+The choice reserves commercial rights deliberately — the method here is an
+intermediate stage of ongoing research, not a final one.
+
+PolyForm Noncommercial is **not** an OSI-approved open-source licence. It permits
+use by individuals for research, study and teaching, and by educational and
+public research organizations; it withholds commercial use.
 
 ## 2. Third-party licence terms — one verified, two not
 
@@ -63,12 +74,19 @@ set is extended.
 ## 5. Organizer terms
 
 This repo was built for the Nucleate PNW × CDL-Seattle Women's Health Research
-Acceleration Challenge (December 4–6, 2026). **The organizers' IP terms have not
-been received.** Until they are:
+Acceleration Challenge (December 4–6, 2026), whose submission requires a
+**public** repository link. **The organizers' IP terms have still not been
+received.** The decision to publish rests on the PI sign-off in §1 and the
+co-authors' agreement, and is recorded in `data/shortlist/RELEASED.txt`.
 
-- the repository stays **private**;
-- it is not shared with organizers, mentors or other teams;
-- nothing is published to PyPI, a container registry, or a public release.
+Read before pushing public:
+
+- publication is irreversible — released structures cannot be withdrawn from a
+  public git history once pushed, and forks keep their own copies;
+- a public disclosure starts a 12-month US patent clock and forecloses most
+  foreign patent rights on what it discloses. CoMotion has not been asked (§1);
+- nothing goes to PyPI or a container registry regardless;
+- the manuscript carrying these candidates is in preparation — see §4.
 
 ## 6. Scope of the committed data
 
