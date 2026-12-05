@@ -76,6 +76,14 @@ predictions and reports a 33-way tie at the highest drug-likeness desirability.
 The user sees why these inputs fail to support an OXTR potency ranking. The
 historical counter-screening run and individual selectivity claims remain unverified.
 
+**One more check, if there is network.** The easiest result here to see at a
+glance: a check that asks whether the software was even aimed at the drug
+target. On two public structures it FAILs — the aim is off by 164 Å, and the
+check names the *other* protein it was measuring instead — then PASSes at 4.4 Å
+once the structures are lined up. It sits outside the offline path only because
+it downloads the structures. See
+[Was the software even looking at the drug target?](#was-the-software-even-looking-at-the-drug-target).
+
 ### Where to find each thing judges are scoring
 
 | Criterion | Where |
@@ -83,7 +91,7 @@ historical counter-screening run and individual selectivity claims remain unveri
 | Women's health need | [The clinical problem](#the-clinical-problem), [The bottleneck this repo addresses](#the-bottleneck-this-repo-addresses) |
 | MVP and approach | [What this does](#what-this-does), [examples/oxtr/README.md](examples/oxtr/README.md), [Claude's role](#claudes-role) |
 | Validation and learning | [verdict.md](verdict.md), [VALIDATION_PLAN.md](VALIDATION_PLAN.md), [What the audit still cannot validate](#what-the-audit-still-cannot-validate) |
-| Failure analysis | [The faults this is built around](#the-faults-this-is-built-around) — eleven, each with the check that catches it |
+| Failure analysis | [The faults this is built around](#the-faults-this-is-built-around) — eleven, each with the check that catches it; [the alignment gate](#was-the-software-even-looking-at-the-drug-target) shown failing and passing |
 | Translation | [Translation and next step](#translation-and-next-step) |
 | Limits and responsibility | [What the benchmark cannot validate](#what-the-benchmark-cannot-validate), [Scope of the repository](#scope-of-the-repository) |
 
@@ -218,7 +226,7 @@ this bench was built to audit; those released for publication are in
 
 | # | Fault | What answers it |
 |---|---|---|
-| 1 | Active-state receptor sat far from the search box; every "active" score was against the G protein. 7QVM contains Gα/β/γ and scFv16; 6TPK is receptor-only, which is how a shared box lands on the G protein | **`audit/alignment.py`** — box-on-pocket distance in both states, a hard gate, and it names which chain was actually nearest |
+| 1 | **The search box was not on the drug target.** The activated structure sat far from the box, so every "activated" score measured the G protein instead. 7QVM ships with Gα/β/γ and scFv16 attached; 6TPK is receptor-only, which is how one shared box lands on the wrong protein — see [the worked example](#was-the-software-even-looking-at-the-drug-target) | **`audit/alignment.py`** — box-to-target distance in both shapes, a hard gate, and it names which protein was actually nearest |
 | 2 | **Docking score is dominated by molecular size.** Two stages appeared to corroborate each other; partial out weight and the agreement vanished | **`audit/size_confound.py`** — raw, size-partialled and within-bin statistics returned together. No consensus claim without them |
 | 3 | Controls and candidates were different modalities and sizes: ~1,000 Da peptide controls, ~300–500 Da small-molecule candidates. Given #2, a passing peptide control says little about a small-molecule setup | **Modality- and size-matched controls**, with both MW ranges printed side by side and a refusal if they do not overlap |
 | 4 | **Circular validation.** The inactive structure's co-crystal ligand was itself a candidate control | **`structure_conflict`** on every control; self-docking reported separately as pose RMSD; the circular series held out as its own fold |
@@ -294,12 +302,111 @@ oxtr-bench manifest verify out/compare
 The [original plan](VALIDATION_PLAN.md) is preserved. [The verdict](verdict.md)
 documents the retrospective analysis and the exploratory change to top-10 ablation.
 
+## Was the software even looking at the drug target?
+
+**The short version.** To test whether a molecule binds, you tell the software
+where on the protein to look — a small box around the binding site. If that box
+is pointed at the wrong place, the software still runs, still produces
+confident-looking scores, and every one of them is about the wrong object. It
+never complains. This is the check that asks, before anything else: *was the box
+actually on the target?*
+
+The drug target here is one protein that takes two shapes — a resting shape and
+an activated one — and the campaign scored molecules against both. The box was
+positioned using the resting shape. The question is whether that same box also
+lands on the activated shape, or somewhere else entirely.
+
+It lands somewhere else. The activated structure comes bundled with the other
+proteins it grips when it switches on, and the box turned out to be sitting on
+one of *those* — a different protein altogether. Every "activated-shape" score
+was measuring the wrong molecule. Nothing in the output says so; the only way to
+find out is to measure the distance, which is what this check does, and to
+refuse to continue when it is too far.
+
+The fix is to line the two shapes up first. After that, the box lands on the
+target in both, and the check passes. Below is that failure and that fix, run on
+public data anyone can download.
+
+### Running it
+
+This is the one part of the audit that needs network access: it fetches the two
+receptor structures at runtime, because no coordinates are committed to this
+repository (`data/receptors/` is git-ignored).
+
+```bash
+python -m oxtr_design_bench.docking.fetch_receptor --pdb-id 6TPK -o data/receptors/6TPK.pdb
+python -m oxtr_design_bench.docking.fetch_receptor --pdb-id 7QVM -o data/receptors/7QVM.pdb
+
+oxtr-bench audit --tpp tpps/labor_induction.yaml --modality small_molecule \
+  --scores data/shortlist --train data/shortlist/train_oxtr.csv \
+  --query data/shortlist/candidates.csv \
+  --inactive-pdb data/receptors/6TPK.pdb --active-pdb data/receptors/7QVM.pdb \
+  --out out/audit-raw
+```
+
+`--active-pdb` and `--inactive-pdb` take **file paths, not PDB IDs.** The box
+derives itself from 6TPK's co-crystal ligand, so `--box` is not needed here.
+
+**That run FAILs, and it should.** The two structures are published in
+different coordinate systems, and nothing lines them up for you:
+
+| shape | distance from box to the target (Å) | target atoms inside the box |
+|---|---|---|
+| activated (7QVM) | 163.99 | 0 |
+| resting (6TPK) | 4.74 | 450 |
+
+The gate is 5 Å. On the resting shape the box is 4.74 Å away with 450 atoms
+inside it — on target. On the activated shape it is **164 Å away with nothing
+inside it at all.** For scale, that is roughly thirty times the width of the
+binding site: not a near miss, a different neighbourhood.
+
+> the nearest thing to the box in the active file is chain A at 133.6 Å — that
+> is what those scores were against.
+
+Chain A is the G protein — the separate protein the receptor grabs when it
+activates. So the check does not just say "wrong place", it names what was
+scored instead. That is fault #1's mechanism exactly, caught by geometry alone,
+with no model involved.
+
+One caveat for anyone quoting this: the 164 Å comes from the raw published
+files and is **not** the offset measured in the original campaign. What
+transfers is the mechanism, not the number.
+
+### The fix, and the same check passing
+
+The check reports the problem but will not quietly fix it — a diagnosis that
+silently repairs itself is one nobody ever sees. Lining the structures up is a
+separate, deliberate step (`alignment.repair_alignment`): it rotates the two
+shapes onto each other, trims both to the stretch of protein they share, and
+removes the reference molecule from each binding site so neither side gets an
+advantage. Because it removes those, the box can no longer be worked out
+automatically and has to be supplied on the second run.
+
+The two shapes line up to 2.55 Å across 241 matched reference points — close
+enough to be the same protein, different enough to be two genuine shapes of it.
+The same check then passes:
+
+| shape | distance from box to the target (Å) | target atoms inside the box |
+|---|---|---|
+| activated (7QVM, aligned) | 4.40 | 431 |
+| resting (6TPK, trimmed) | 4.74 | 450 |
+
+Both now under the 5 Å gate, both with hundreds of atoms inside the box. One
+check, two public structures, a FAIL and a PASS: the corrected setup is sound,
+and the gate that would have caught the original error demonstrably works.
+
+> **`repair_alignment` is not exposed on the CLI yet**, so the second run needs
+> a few lines of Python against the module. Worth an `oxtr-bench repair`
+> subcommand.
+
 ## What the audit still cannot validate
 
 The offline audit reports `FAIL` for applicability and the size confound,
-`PARTIAL` for replicates, and `WARN` for the genotype null. Alignment and
-controls report `NOT_RUN`. Alignment requires `--active-pdb` and
-`--inactive-pdb`. Integrity verification is a separate check on the artifacts.
+`PARTIAL` for replicates, and `WARN` for the genotype null. Controls report
+`NOT_RUN`. The alignment gate runs once receptor structures are supplied — see
+[Was the software even looking at the drug target?](#was-the-software-even-looking-at-the-drug-target) — which takes
+five of the six checks to a verdict. Integrity verification is a separate check
+on the artifacts.
 
 - **The control check cannot reach a verdict at all.** It reports NOT RUN, for
   two reasons that are both findings. Every control that was docked is an
@@ -391,9 +498,15 @@ The offline MVP is the released-score audit and ranking comparison. Source
 study regeneration, Figures 8–10, the manuscript and pitch assets, and an
 independent validation set are outside this workflow.
 
+The alignment check has since been run against both public receptor entries,
+taking five of the six audit checks to a verdict: it FAILs on the raw deposited
+pair and PASSes on the superposed one. That is geometry, not chemistry — the
+distances are computed from coordinates with no model in the path.
+
 Not done: no model is trained or shipped, so the rediscovery benchmark still
 measures the nearest-neighbour baseline against itself; no new docking was run
-this round.
+this round, and the alignment check confirms the box is on the pocket without
+rescoring anything through it.
 
 Design runs on private data are **not** performed here or at the event.
 
