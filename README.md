@@ -335,6 +335,10 @@ documents the retrospective analysis and the exploratory change to top-10 ablati
 | Spearman vs legacy | n/a | -0.035 | -0.267 |
 | Can claim | Nothing about reliability | Less dependent on unsupported numbers | Same, and no term built on oral-drug data ranks |
 
+To regenerate the figure from your own runs, see the header of
+[tools/make_three_way_figure.py](tools/make_three_way_figure.py); every number in it is read
+from the two `comparison.json` files.
+
 The domain-aware column ranks on one term because the project is not focused on oral
 drugs, so QED, solubility and TPSA shape (derived from oral small-molecule data) are
 reported as flags and not ranked. The cost is resolution: 39 of 50 tie. SAscore itself
