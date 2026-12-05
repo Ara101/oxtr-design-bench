@@ -49,3 +49,9 @@ data/shortlist/genotype.csv
 data/shortlist/README.md
 README.md
 VALIDATION_PLAN.md
+verdict.md
+
+# Source that cites released identifiers by name. compare.py names rank08 and
+# rank16 because predictions P5 and P6 were pre-registered about those two
+# specific candidates; the names are part of the pre-registration, not a leak.
+oxtr_design_bench/compare.py

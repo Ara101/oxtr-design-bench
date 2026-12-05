@@ -195,6 +195,37 @@ def load_allowlist(root: Path) -> tuple[set[str], list[str], list[str]]:
     return released, signoff, problems
 
 
+def git_ignored(root: Path, paths: list[str]) -> set[str]:
+    """Which of these repo-relative paths git ignores.
+
+    An ignored file cannot reach a commit, so it cannot be published and is not
+    what this check is protecting. One batched call rather than one per file.
+    """
+    if not paths:
+        return set()
+    # NUL-separated, in BYTES, both directions. In text mode on Windows the
+    # newlines written to git's stdin become CRLF, so git receives every path
+    # with a trailing carriage return, decides the name contains an unusual
+    # character, and quotes it in the reply -- `"out/x.json\r"` instead of
+    # `out/x.json`. Nothing then matches, every ignored file is scanned anyway,
+    # and the only symptom is a pile of hits that look real. -z avoids the
+    # translation and the quoting together.
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(root), "check-ignore", "-z", "--stdin"],
+            input=b"\0".join(p.encode("utf-8") for p in paths),
+            capture_output=True, timeout=120)
+    except Exception:
+        return set()
+    # check-ignore exits 0 when something matched, 1 when nothing did; both are
+    # normal. Any other code means it could not answer, so assume nothing is
+    # ignored and scan everything -- failing conservative.
+    if proc.returncode not in (0, 1):
+        return set()
+    return {chunk.decode("utf-8", errors="replace").replace("\\", "/")
+            for chunk in proc.stdout.split(b"\0") if chunk}
+
+
 def iter_tree_files(root: Path):
     for p in sorted(root.rglob("*")):
         if not p.is_file():
@@ -269,11 +300,16 @@ def scan_text(label: str, text: str, smiles: set[str], keys: set[str],
 
 
 def scan_tree(root: Path, smiles: set[str], keys: set[str],
-              released: set[str], deep: bool = False) -> tuple[list[Hit], int]:
+              released: set[str], deep: bool = False
+              ) -> tuple[list[Hit], int, int]:
     hits: list[Hit] = []
     n = 0
+    candidates = [p.relative_to(root).as_posix() for p in iter_tree_files(root)]
+    ignored = git_ignored(root, candidates)
     for path in iter_tree_files(root):
         rel = path.relative_to(root).as_posix()
+        if rel in ignored:
+            continue
         if path.suffix.lower() in FORBIDDEN_EXTENSIONS:
             hits.append(Hit(rel, f"forbidden file extension {path.suffix}",
                             "released paths are not exempt from this"
@@ -285,7 +321,7 @@ def scan_tree(root: Path, smiles: set[str], keys: set[str],
         hits.extend(scan_text(rel, text, smiles, keys,
                               self_exempt=rel in SELF_EXEMPT,
                               released=rel in released, deep=deep))
-    return hits, n
+    return hits, n, len(ignored)
 
 
 def scan_history(root: Path, smiles: set[str], keys: set[str],
@@ -387,8 +423,14 @@ def main() -> int:
             print(f"    {p}")
     print()
 
-    tree_hits, n_files = scan_tree(root, smiles, keys, released, deep=args.deep)
-    print(f"  working tree    : {n_files} text files scanned, {len(tree_hits)} hit(s)")
+    tree_hits, n_files, n_ignored = scan_tree(root, smiles, keys, released,
+                                              deep=args.deep)
+    print(f"  working tree    : {n_files} text files scanned, "
+          f"{len(tree_hits)} hit(s)")
+    if n_ignored:
+        print(f"  skipped         : {n_ignored} git-ignored path(s); they "
+              f"cannot reach a commit. The history scan below is what "
+              f"guards what is actually published.")
 
     hist_hits: list[Hit] = []
     if args.no_history:
