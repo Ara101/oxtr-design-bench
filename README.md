@@ -527,4 +527,16 @@ that could make an agonist profile benchmarkable.
 
 ---
 
+## Collaborators
+
+| | GitHub |
+|---|---|
+| Keith Lionel Tukei | [@Ara101](https://github.com/Ara101) |
+| Justina Žurauskienė | |
+| Yashita Tanwar | |
+| Ike Keku | |
+
+[Imoukhuede Lab](https://sites.bioe.uw.edu/imoukhuede/), University of Washington
+Bioengineering.
+
 **Repository:** <https://github.com/Ara101/oxtr-design-bench>
