@@ -61,11 +61,7 @@ Our lab's review of the receptor's lifecycle covers that evidence and what is
 still unsettled
 ([Žurauskienė et al., *Front. Endocrinol.* 2026](https://doi.org/10.3389/fendo.2026.1996063)).
 
-So we pointed AI at the gap. It generated 25,000 molecules. 7,498 survived a
-filter for looking like a usable drug, 229 survived a cut on predicted binding,
-and the best 50 of those became a shortlist. Then came the problem this
-repository exists for. We had no way to know whether that ranking meant
-anything.
+Our lab developed a computational drug-discovery pipeline to identify promising new oxytocin receptor agonists, generating 25,000 candidate molecules and progressively narrowing them to a shortlist of 50 based on predicted drug-like properties and receptor-binding affinity. However, the central challenge was not generating candidates but determining which predictions could be trusted—this project addresses that gap by evaluating the reliability of the computational models and the evidence supporting each candidate, helping prioritize molecules for experimental testing.
 
 ## What we built
 
