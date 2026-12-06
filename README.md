@@ -1,6 +1,14 @@
 # oxtr-design-bench
 
-**Which AI-designed drug candidates are worth making?** 
+**Which AI-designed drug candidates are worth making?** This is the check that
+answers it, and on our own shortlist of 50 the answer was none of them yet.
+
+Not one of the 50 looked like chemistry the scoring models had ever been trained
+on, so every potency score was a guess. Strip those out and 33 of the 50 tie for
+first with nothing to tell them apart. A second workflow, ranking only on
+properties we can compute, is stable and reproducible and puts **oxytocin**, a
+drug that demonstrably works, 23rd of 28. Both roads end in the same place:
+nothing here measures whether a molecule actually switches the receptor on.
 
 **Women's Health Research Acceleration Challenge.** Nucleate PNW, Creative
 Destruction Lab Seattle, and Anthropic's AI for Science program, December 4–6,
@@ -24,26 +32,41 @@ Bioengineering.
 
 ## Background
 
-Oxytocin, sold as Pitocin, is the drug used to start and strengthen labor. There
-were **3,628,934 births in the United States in 2024** (CDC/NCHS). The dose each
-patient needs varies several times over, and nobody can predict it in advance. So clinicians start low and work upward. Going too far is where the
-harm sits: contractions that come too hard and too close together, a distressed
-baby, heavy bleeding after delivery, unplanned cesareans.
+Every year about 130 million women give birth. Around **14 million** of them
+bleed dangerously afterwards, and roughly **45,000 die**
+([WHO, 2025](https://www.who.int/news/item/05-10-2025-global-health-agencies-issue-new-recommendations-to-help-end-deaths-from-postpartum-haemorrhage)).
+In close to seven out of ten of those cases the cause is the same thing: the
+uterus does not contract the way it should after delivery.
 
-Part of the reason the dose keeps climbing is the receptor itself. Keep it
-exposed to the drug and it stops answering. In human uterine cells, responses
-fell by half in about four hours. The dose rises to shout at a receptor that is
-no longer listening.
+The oxytocin receptor sits at the centre of that. It drives the contractions
+that move labor along, and then the ones that clamp down on bleeding once the
+baby is out. Oxytocin, sold as Pitocin, is one of the most widely used drugs in
+obstetrics. It is given to start or strengthen labor, and it is a first-line
+treatment for bleeding after birth. In the United States alone there were
+**3,628,934 births in 2024** (CDC/NCHS).
 
-The alternatives are thin. Oxytocin is a peptide, a small protein, so it has to
-be infused rather than swallowed, and every other approved option is a near-copy
-of the same molecule. A conventional small-molecule drug could be taken by mouth
-and kept at room temperature, and it could be tuned to trigger contraction
-without wearing the receptor out. That last part is the hypothesis this work
-rests on.
+It has one serious limitation. Women respond to it very differently. The dose
+needed for effective contractions varies several times over between patients,
+and nobody can predict in advance what a given woman will need, so clinicians
+start low and work upward. Too much causes contractions that come too hard and
+too close together, and a baby in distress. Prolonged exposure causes a second
+problem: the uterus stops answering. In human uterine cells, responsiveness
+fell by half in about four hours. The dose climbs to shout at a receptor that
+has stopped listening.
 
-The problem is that almost every small molecule aimed at this receptor so far
-was built to *stop* premature labor, not to start labor at term. Of the 16
+What is needed is a next generation of oxytocin-like drugs. Ones that produce
+reliable contractions at a predictable dose and do not lose their effect partway
+through. That means keeping the receptor's contraction signal while reducing the
+process that makes it go deaf.
+
+The options available now are thin. Oxytocin is a peptide, a small protein, so
+it has to be infused rather than swallowed, and every other approved option is a
+near-copy of the same molecule. A conventional small-molecule drug could be
+taken by mouth and kept at room temperature, and it could be tuned to trigger
+contraction without wearing the receptor out.
+
+The harder problem is that almost every small molecule aimed at this receptor so
+far was built to *stop* premature labor, not to start labor at term. Of the 16
 publicly known reference compounds in this repository, 13 are blockers. Only
 three switch the receptor on, none of those three is an approved drug, and for
 one of them the published evidence contradicts itself about what it even does.
@@ -51,7 +74,11 @@ Our lab's review of the receptor's lifecycle covers that evidence and what is
 still unsettled
 ([Žurauskienė et al., *Front. Endocrinol.* 2026](https://doi.org/10.3389/fendo.2026.1996063)).
 
-Our lab developed a computational drug-discovery pipeline to identify promising new oxytocin receptor agonists, generating 25,000 candidate molecules and progressively narrowing them to a shortlist of 50 based on predicted drug-like properties and receptor-binding affinity. However, the central challenge was not generating candidates but determining which predictions could be trusted—this project addresses that gap by evaluating the reliability of the computational models and the evidence supporting each candidate, helping prioritize molecules for experimental testing.
+So our lab built a computational drug-discovery pipeline to find new oxytocin
+receptor agonists. It generated 25,000 candidate molecules and narrowed them to
+a shortlist of 50 on predicted drug-like properties and receptor binding. The
+central challenge was never generating candidates. It was working out which
+predictions could be trusted, and that gap is what this project exists to close.
 
 ## What we built
 
@@ -161,11 +188,62 @@ also chemistry no model has been trained on.
 
 ## Results
 
-We evaluated the new workflow using new and known molecular compounds, comparing four ranking methods and performing sensitivity analyses to assess how candidate selection depends on scoring criteria and their relative importance.
-The revised approach substantially changed candidate prioritization. The new top-ranked molecule was previously ranked 41st, while the original leading candidate dropped to ninth. As shown in the figure, the revised ranking favored molecules with more consistently favorable predicted properties across toxicity, solubility, and ease of synthesis.
+We ran two analyses. They answer different questions and they disagree in a way
+that is worth understanding, so both are here.
 
+### Can this shortlist be ranked at all?
 
-**Nothing here has been tested in a lab.** This is not evidence that the new
+Not one of the 50 molecules looks like the chemistry the scoring models learned
+from. Every potency score is a guess made outside the range where those models
+have ever been tested, so every one of them is barred from deciding the ranking.
+That leaves **33 molecules tied for first** with nothing to tell them apart, and
+a new order with almost no relationship to the old one.
+
+All 50 clear the usual bar of being ten times more selective for the target than
+for the competing receptor. Carry the models' own error through the arithmetic
+and that bar turns out to be a claim barely bigger than the noise behind it. Ask
+for a margin twice the size of the noise and **two** survive.
+
+We then pre-registered a control against our own headline and **got three of the
+four predictions wrong**. The share of molecules tied at the top runs
+**34% → 41% → 71% → 66%** along the pipeline, so a third of the molecules that
+passed no filter at all already max out every property we score on. The ranking
+step this project set out to criticise added none of the pile-up.
+
+The aim check is the one to look at if you only look at one. It found the search
+box **163.99 Å** from the activated receptor with nothing inside it, and it named
+the protein the software had been measuring all along. Line the two structures
+up and the same check passes at **4.40 Å**, against a 5 Å limit. No model
+involved, just coordinates.
+
+### If we rank only on properties we can actually compute, what changes?
+
+A second workflow puts the 50 candidates and the 16 reference compounds into one
+cohort of 66 and scores each on 41 predicted pharmacological, safety and
+drug-like properties from ADMET-AI, weighting toxicity, solubility and ease of
+synthesis equally. Four ranking methods are combined and the result is stress
+tested across hundreds of weighting scenarios.
+
+A toxicity screen on hERG, AMES and DILI holds **38 of the 66** before ranking
+begins, leaving 28. Among those, prioritisation changes substantially: the
+molecule the consensus puts first was 41st under the original ranking, and the
+original leader falls to **9th**. The ordering is stable under stress, with
+median rank correlation above 0.94 across every scenario family.
+
+Then it hits its own limit, and this is the useful part. **Oxytocin, a drug that
+demonstrably works, ranks 23rd of the 28.** Synthetic accessibility carries a
+third of the weight, and oxytocin is a cyclic peptide that scores 5.97 there.
+Drop that term and it climbs to 15th. The criteria are measuring the wrong
+thing: they reward molecules that are easy to make and well behaved, and they
+have no validated measure of whether the molecule switches the receptor on.
+
+That is the same conclusion the first analysis reaches from the opposite
+direction. One says the evidence cannot support a ranking. The other builds a
+ranking that is stable and reproducible, then shows it puts the one compound we
+know works near the bottom. Neither can tell you what to synthesise, and the
+reason is the same in both: nothing here measures biological activity.
+
+**Nothing here has been tested in a lab.** This is not evidence that either new
 ranking finds better molecules. It is evidence that the old ordering rested on
 numbers that could not support an ordering at all.
 
