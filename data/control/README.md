@@ -102,3 +102,5 @@ assayed, and no molecule in this directory is proposed for synthesis. They are a
 measurement of what the generated library looks like before selection, and their
 only purpose is to put a number on how much of the shortlist's drug-likeness came
 from the selection rather than from the molecules.
+
+`ranks_66_15ways.csv` holds the rank of every molecule under the 14 ways and the four-method consensus when each draw is ranked together with the 16 reference controls (66 molecules per draw; ids and ranks only). It backs `docs/figures/ranking-15ways-controls-*.svg`; see [docs/ranking-comparisons.md](../../docs/ranking-comparisons.md).
