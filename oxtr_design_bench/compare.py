@@ -106,18 +106,13 @@ def build_evidence(tpp, sl: Shortlist,
         if not c["pains_pass"]:
             gate_failures.append("PAINS alert")
 
-        # The released candidates are small molecules, so the oral small-molecule
-        # thresholds apply to them. Declaring it is what lets a peptide be marked
-        # not applicable instead of scored on thresholds it was never measured on.
         ev = evidence.MoleculeEvidence(
             identifier=cid, values=values, intervals=intervals,
-            category="small_molecule",
             gate_failures=tuple(gate_failures),
             flags={"bias_score": pred.get("bias_score"),
                    "pred_selectivity_v1ar": pred.get("pred_selectivity_v1ar"),
                    "pred_affinity_tier_c_value": aff})
-        ev.tiers = evidence.assign_tiers(tpp, cid, values, in_domain, intervals,
-                                          category="small_molecule")
+        ev.tiers = evidence.assign_tiers(tpp, cid, values, in_domain, intervals)
         ev.desirabilities = evidence.desirability_scores(tpp, values, ev.tiers)
         out.append(ev)
     return out

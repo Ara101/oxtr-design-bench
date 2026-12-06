@@ -336,37 +336,6 @@ oxtr-bench manifest verify out/compare
 The [original plan](VALIDATION_PLAN.md) is preserved. [The verdict](verdict.md)
 documents the retrospective analysis and the exploratory change to top-10 ablation.
 
-### Three ranking procedures side by side
-
-> **Branch note (`notes/ranking-redesign`).** The third column is code on this branch
-> only. No measured OXTR activity exists for the 50 candidates, so none of the three is
-> shown to be better.
-
-![The same 50 candidates under the legacy fixed-weight composite (50 distinct ranks), the evidence-tiered ranking (33 tied at rank 1), and the domain-aware ranking on this branch (39 tied at rank 1, ranked on synthetic accessibility alone)](docs/figures/ranking-comparison-three-way.svg)
-
-| | **Legacy fixed-weight composite** | **Evidence-tiered ranking** (on main) | **Domain-aware ranking** (this branch) |
-|---|---|---|---|
-| Method | Fixed-weight sum | Evidence tiers, geometric-mean desirability, Pareto | Evidence tiers, geometric-mean desirability, Pareto, plus category rules and a soft floor |
-| Ranks on | Affinity, bias, selectivity, QED, RL score, SAscore | QED, SAscore, solubility, TPSA shape | SAscore only |
-| Affinity, bias, selectivity | 5.5 of 8.0 of the weight | Flags, zero weight | Flags, zero weight |
-| Applicability domain | Not checked | Checked per molecule | Checked per molecule |
-| A score of 0 | Lowers the sum | Eliminates | Lifted to a 0.05 floor; stays ranked |
-| Result on the 50 | 50 distinct ranks | 33 tied at rank 1, 17 below | 39 tied at rank 1, 11 below |
-| Inside the affinity domain | n/a | 0 of 50 | 0 of 50 |
-| Spearman vs legacy | n/a | -0.035 | -0.267 |
-| Can claim | Nothing about reliability | Less dependent on unsupported numbers | Less dependent on oral-drug data, and no more evidence of being correct: SAscore is a proxy for ease of synthesis, not OXTR activity |
-
-To regenerate the figure from your own runs, see the header of
-[tools/make_three_way_figure.py](tools/make_three_way_figure.py); every number in it is read
-from the two `comparison.json` files.
-
-The domain-aware column ranks on one term because the project is not focused on oral
-drugs, so QED, solubility and TPSA shape (derived from oral small-molecule data) are
-reported as flags and not ranked. The cost is resolution: 39 of 50 tie. SAscore itself
-is not oral-specific, but it was fitted on drug-like small molecules and does not apply
-to peptides. Details, sources and the peptide result are in
-[docs/oral-drug-terms.md](docs/oral-drug-terms.md). Literature is in [notes.md](notes.md).
-
 ### Ranked 14 ways: the released 50 and three control sets of 50
 
 Where a set of 50 was drawn from decides what its rankings can show, so each figure
@@ -464,6 +433,9 @@ What the rankings show, all measured on these four sets of 50:
   |rho| of about 0.28 to differ from zero at the 5% level: only the pool draw shows a positive
   link (+0.27 to +0.39 for the nine; C12 is the one just under the line), and a correlation
   with the legacy order checks neither ranking.
+
+The sources of the oral-derived terms C02 and C11 use, and what dropping them does, are in
+[docs/oral-drug-terms.md](docs/oral-drug-terms.md); the literature is in [notes.md](notes.md).
 
 None of this shows a ranking is better. No measured OXTR activity exists for any of these
 molecules, and the OXTR affinity model stays a flag in every row (0 of the 50 released

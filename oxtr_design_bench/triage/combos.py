@@ -67,7 +67,7 @@ SAFETY_TERMS = ("hERG", "DILI", "AMES", "CYP3A4_Veith", "CYP2D6_Veith",
                 "CYP2C9_Veith")
 ORAL_TERMS = ("qed", "aqueous_solubility", "oral_absorption_shape")
 CTRL_TERM = "Clearance_Hepatocyte_AZ"
-FLOOR = 0.05                      # declared; same judgement as the profile's soft floor
+FLOOR = 0.05                      # declared judgement, not a measurement; C02 uses none
 SMAA_DRAWS = 5000
 SMAA_SEED = 20261205
 TIE_DECIMALS = 9
@@ -250,9 +250,20 @@ def group_weights(groups: Sequence[Sequence[str]]) -> dict[str, float]:
 
 def geometric(d: dict[str, float], w: dict[str, float],
               floor: float | None = FLOOR) -> float:
-    """Weighted geometric mean. ``floor=None`` is main's behaviour: a zero ends it."""
-    floors = None if floor is None else {n: floor for n in w}
-    return evidence.weighted_geometric_mean({n: d[n] for n in w}, w, floors)
+    """Weighted geometric mean of desirabilities in [0, 1].
+
+    ``floor=None`` is main's behaviour: a zero desirability ends the molecule (score
+    0). With a floor, each term is lifted to at least ``floor`` first, so one poor
+    term lowers a score without ending it.
+    """
+    names = [n for n in w if w[n] > 0]
+    if not names:
+        return 0.0
+    vals = np.asarray([max(d[n], floor or 0.0) for n in names], dtype=float)
+    wt = np.asarray([w[n] for n in names], dtype=float)
+    if (vals <= 0).any():
+        return 0.0
+    return float(np.exp((wt * np.log(vals)).sum() / wt.sum()))
 
 
 def maximin(d: dict[str, float], w: dict[str, float]) -> float:
@@ -412,13 +423,8 @@ def run_combo(c: Combo, table: Table, d: dict[str, dict[str, float]],
             extra = {"unavailable": table.legacy_source}
     else:
         if c.parts == ("SA", "ORAL"):
-            ws = {o.name: o.weight for o in tpp.objectives if o.weight > 0}
-            keymap = {"synthetic_accessibility": "sa"}
-            terms = {keymap.get(n, n): w for n, w in ws.items()}
-            # The profile's four weights are the main-branch weights (0.30/0.25/0.20/0.25)
-            # only if the profile still ranks on them; read them from the evidence
-            # profile file shipped on main, declared here to stay independent of
-            # later profile edits.
+            # main's four ranking weights, declared here so this baseline does not move
+            # if the profile is edited later
             terms = {"qed": 0.30, "sa": 0.25, "aqueous_solubility": 0.20,
                      "oral_absorption_shape": 0.25}
         else:

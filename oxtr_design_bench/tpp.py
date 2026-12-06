@@ -129,15 +129,6 @@ class Objective:
     note: str = ""
     desirability: Desirability | None = None
     source: str = ""
-    # Modalities this objective's thresholds were derived for. Empty means it
-    # applies to every modality. A molecule outside the list is NOT APPLICABLE on
-    # this objective: it is neither scored 0 nor scored on a borrowed threshold.
-    applies_to: tuple[str, ...] = ()
-    # A hard objective is a requirement with evidence behind it, and a
-    # desirability of 0 eliminates the molecule. A soft objective is a
-    # preference: its desirability is lifted to the profile's ``soft_floor``
-    # before aggregation, so one poor term lowers the score without ending it.
-    hard: bool = True
 
 
 @dataclass(frozen=True)
@@ -160,23 +151,6 @@ class TPP:
     @property
     def rank_objectives(self) -> tuple[Objective, ...]:
         return tuple(o for o in self.objectives if o.role == "rank")
-
-    @property
-    def soft_floor(self) -> float | None:
-        """Floor applied to soft objectives' desirability, or None if unused."""
-        v = (self.raw.get("ranking") or {}).get("soft_floor")
-        return None if v is None else float(v)
-
-    def applicable(self, objective: str, modality: str | None) -> bool:
-        """Does ``objective``'s threshold set apply to a molecule of ``modality``?
-
-        An unknown modality (None) is treated as applicable, which preserves the
-        behaviour of callers that never declared one.
-        """
-        obj = next((o for o in self.objectives if o.name == objective), None)
-        if obj is None or not obj.applies_to or modality is None:
-            return True
-        return modality in obj.applies_to
 
     def objectives_in_tier(self, tier: str) -> tuple[Objective, ...]:
         return tuple(o for o in self.objectives if o.tier == tier.upper())
@@ -385,46 +359,10 @@ def load_tpp(path: str | Path) -> TPP:
                 f"block. Desirability aggregation needs one per ranking term; a "
                 f"bare weight is the procedure this redesign replaces.")
 
-        applies_raw = o.get("applies_to", []) or []
-        if not isinstance(applies_raw, list):
-            raise TPPError(f"{path}: {o['name']!r} applies_to must be a list of "
-                           f"modalities")
-        applies_to = tuple(str(m) for m in applies_raw)
-        for m in applies_to:
-            if m not in VALID_MODALITIES:
-                raise TPPError(f"{path}: {o['name']!r} applies_to has unknown "
-                               f"modality {m!r}; expected one of {VALID_MODALITIES}")
-            if m not in modalities:
-                raise TPPError(f"{path}: {o['name']!r} applies_to {m!r}, which is "
-                               f"not one of this profile's modalities {modalities}")
-        hard = o.get("hard", True)
-        if not isinstance(hard, bool):
-            raise TPPError(f"{path}: {o['name']!r} hard must be true or false")
-        if not hard and role != "rank":
-            raise TPPError(f"{path}: {o['name']!r} is soft (hard: false) but has "
-                           f"role {role!r}; only ranking objectives can be soft")
-
         objectives.append(Objective(
             name=str(o["name"]), weight=weight, goal=goal, tier=tier, role=role,
             validated=bool(o.get("validated", True)), note=str(o.get("note", "")),
-            desirability=des, source=str(o.get("source", "")),
-            applies_to=applies_to, hard=hard))
-
-    if any(not ob.hard for ob in objectives):
-        floor = (doc.get("ranking") or {}).get("soft_floor")
-        if floor is None:
-            raise TPPError(
-                f"{path}: a ranking objective is soft (hard: false) but "
-                f"ranking.soft_floor is not declared. The floor is a judgement and "
-                f"belongs in the profile, with the reason for it, not as a default "
-                f"in code.")
-        try:
-            floor_f = float(floor)
-        except (TypeError, ValueError) as exc:
-            raise TPPError(f"{path}: ranking.soft_floor must be a number") from exc
-        if not 0.0 < floor_f < 1.0:
-            raise TPPError(f"{path}: ranking.soft_floor must be strictly between "
-                           f"0 and 1, got {floor_f}")
+            desirability=des, source=str(o.get("source", ""))))
 
     rank_total = sum(o.weight for o in objectives if o.role == "rank")
     if objectives and rank_total > 0 and abs(rank_total - 1.0) > 1e-6:
