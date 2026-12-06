@@ -25,7 +25,7 @@ model's measured applicability domain, everything else gates or flags.
 
 | Metric | Result |
 |---|---|
-| Candidates inside the affinity applicability domain | **0 of 50**, against the supplied 381-entry reference |
+| Molecules resembling the chemistry the affinity model was trained on (its applicability domain) | **0 of 50**, against the supplied 381-entry reference |
 | Highest drug-likeness desirability | **33 tied at 1.0** |
 | Agreement with the reconstructed legacy composite | tie-aware Spearman **rho = −0.035** |
 | Possible top-5 overlap with that composite | 0 to 2 of 5 |
@@ -34,7 +34,10 @@ model's measured applicability domain, everything else gates or flags.
 | Replicate docking coverage | 20 of 50 |
 | Scores meeting the selectivity-margin cutoffs | **50** at 1.00 log units, **2** at 2.06 log units |
 
-All 50 affinity predictions are demoted to Tier C and carry zero ranking weight.
+Not one of the 50 looks like the chemistry the scoring models learned from, so
+every potency score is a guess made outside the range where those models have
+ever been tested. All 50 affinity predictions are demoted to Tier C and carry
+zero ranking weight.
 The conventional "10-fold selective" bar is cleared by every candidate; propagate
 the models' own error and that bar is a 0.97σ claim, and at 2σ two candidates
 clear it. The report omits top-k probabilities because no ranked objective

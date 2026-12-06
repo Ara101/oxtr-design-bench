@@ -142,9 +142,10 @@ draws, the caveats and the rank table are in
 
 ## Results
 
-**Zero of 50** candidates fall inside any scoring model's applicability domain,
-so every affinity prediction is demoted to Tier C and **33 tie at rank 1** with
-nothing to separate them; the redesigned order correlates with the original at
+**Not one of the 50** molecules looks like the chemistry the scoring models
+learned from, so every potency score is a guess made outside the range where
+those models have ever been tested. All 50 are demoted to Tier C, which leaves
+**33 tied at rank 1** with nothing to separate them; the redesigned order correlates with the original at
 **ρ = −0.035**. All 50 clear the nominal 10-fold selectivity bar — propagate the
 models' own error and that bar is a 0.97σ claim, and at 2σ two clear it. The
 pre-registered control then found the tie is about half method and half input
