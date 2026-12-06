@@ -1,16 +1,23 @@
 # oxtr-design-bench
 
-**Which AI-designed drug candidates are worth making?** This is the audit that
-answers it — and on our own shortlist, the answer was none of them yet.
+**Which AI-designed drug candidates are worth making?** This is the check that
+answers it. Run on our own shortlist of 50, the answer was none of them yet.
 
-**Women's Health Research Acceleration Challenge** — Nucleate PNW, Creative
+Not one of the 50 molecules looked like chemistry the scoring models had ever
+been trained on, so every potency score was a guess. Strip those out and 33 of
+the 50 tie for first with nothing to tell them apart. We then pre-registered a
+control against our own headline and got three of four predictions wrong, which
+is how we found the real cause sat upstream of the ranking we built this to
+criticise.
+
+**Women's Health Research Acceleration Challenge.** Nucleate PNW, Creative
 Destruction Lab Seattle, and Anthropic's AI for Science program, December 4–6,
 2026. Built with Claude Code.
 
 **Team.** [Keith Lionel Tukei](https://www.linkedin.com/in/kltukei/),
 [Justina Žurauskienė](https://www.linkedin.com/in/justina-%C5%BEurauskien%C4%97-654b64106/),
 Yashita Tanwar and
-[Ike Keku](https://www.linkedin.com/in/ike-keku-27a2b6195/) —
+[Ike Keku](https://www.linkedin.com/in/ike-keku-27a2b6195/).
 [Imoukhuede Lab](https://sites.bioe.uw.edu/imoukhuede/), University of Washington
 Bioengineering.
 
@@ -25,87 +32,105 @@ Bioengineering.
 
 ## Background
 
-Oxytocin — sold as Pitocin — is the drug used to start and strengthen labor, in a
-country with **3,628,934 births a year** (CDC/NCHS, 2024). The dose each patient
-needs varies severalfold and cannot be predicted in advance, so clinicians
-titrate upward from a low starting point, and climbing too far is where the harm
-sits: uterine hyperstimulation, abnormal fetal heart-rate patterns, postpartum
-hemorrhage and unplanned cesarean delivery. Part of why the dose climbs is the
-receptor itself — prolonged exposure desensitizes it, and in cultured human
-myometrial cells 10 nM oxytocin half-inactivated responsiveness in 4.2 hours.
+**We need a better drug for labor, and the shelf is close to empty.**
 
-The options are thin. Oxytocin is a peptide, so it is infused rather than taken,
-and the alternatives are analogs of the same backbone — every clinical OXTR
-peptide is an oxytocin analog, which is also why there is essentially no
-structurally independent peptide control to validate against. A small molecule
-could in principle be oral, stable at room temperature, and tuned to drive the
-contractile Gq signal while engaging less β-arrestin, which is the mechanistic
-hypothesis behind this work. But nearly every small-molecule OXTR ligand
-developed so far is an *antagonist*, built to stop preterm labor rather than
-start labor at term: of the 16 public reference ligands in this repository, 13
-are antagonists and only 3 are non-peptide agonists, none of them an approved
-drug, and for one of those three the published direction and selectivity
-evidence disagrees with itself. Our lab's review of the receptor's lifecycle sets
-out that evidence and what remains unresolved
+Oxytocin, sold as Pitocin, is the drug used to start and strengthen labor. There
+were **3,628,934 births in the United States in 2024** (CDC/NCHS). The dose each
+patient needs varies several times over, and nobody can predict it in advance. So clinicians start low and work upward. Going too far is where the
+harm sits: contractions that come too hard and too close together, a distressed
+baby, heavy bleeding after delivery, unplanned cesareans.
+
+Part of the reason the dose keeps climbing is the receptor itself. Keep it
+exposed to the drug and it stops answering. In human uterine cells, responses
+fell by half in about four hours. The dose rises to shout at a receptor that is
+no longer listening.
+
+The alternatives are thin. Oxytocin is a peptide, a small protein, so it has to
+be infused rather than swallowed, and every other approved option is a near-copy
+of the same molecule. A conventional small-molecule drug could be taken by mouth
+and kept at room temperature, and it could be tuned to trigger contraction
+without wearing the receptor out. That last part is the hypothesis this work
+rests on.
+
+The problem is that almost every small molecule aimed at this receptor so far
+was built to *stop* premature labor, not to start labor at term. Of the 16
+publicly known reference compounds in this repository, 13 are blockers. Only
+three switch the receptor on, none of those three is an approved drug, and for
+one of them the published evidence contradicts itself about what it even does.
+Our lab's review of the receptor's lifecycle covers that evidence and what is
+still unsettled
 ([Žurauskienė et al., *Front. Endocrinol.* 2026](https://doi.org/10.3389/fendo.2026.1996063)).
 
-So our lab ran a generative campaign at that gap: 25,000 molecules generated,
-7,498 clearing a drug-likeness filter, 229 clearing an affinity and RL-score cut,
-and the top 50 released as a shortlist. Then came the problem this repository
-exists for.
+So we pointed AI at the gap. It generated 25,000 molecules. 7,498 survived a
+filter for looking like a usable drug, 229 survived a cut on predicted binding,
+and the best 50 of those became a shortlist. Then came the problem this
+repository exists for. We had no way to know whether that ranking meant
+anything.
 
 ## What we built
 
-**The bottleneck is not generating molecules. It is telling a good design from a
-modelling artifact before anyone spends money on synthesis.**
+**The hard part is not making molecules. It is telling a real design from a
+computer artifact before anyone spends money making it.**
 
-An audit and ranking layer that sits downstream of any generative pipeline and
-reports which of its scores can support a shortlist decision. Six checks, each
-aimed at a specific way a modelling result can be confidently wrong — a search
-box that lands off the binding pocket, scores driven by molecular size rather
-than fit, controls validated against the structure they were solved around,
-predictions made outside any model's training support, effects smaller than their
-own measurement scatter, and genotype differences that are prediction noise —
-plus a ranking procedure that **abstains** rather than guessing.
+This is the check that runs after the designing is done. It asks six questions,
+each one a specific way a result can look confident and still be wrong.
+
+Was the software even aimed at the right protein? Is it rewarding molecules for
+being large rather than for fitting? Were the reference compounds the same ones
+the protein structure was built around, in which case they prove nothing? Is the
+model being asked about chemistry it has never seen? Is the effect smaller than
+the noise in the measurement? Are the differences between genetic variants real,
+or just model noise?
+
+Then it re-ranks the candidates. Where the evidence will not support a ranking,
+it says so instead of guessing.
 
 ## How we built it
 
-Evidence is **tiered**, and a prediction must earn the right to rank:
+Every number has to earn the right to count. Each prediction goes into one of
+three levels, and the level decides what it is allowed to do.
 
-| Tier | Admits | Authority |
+| Level | What it is | What it may do |
 |---|---|---|
-| **A** | deterministic, or empirical with a published error | **ranks** |
-| **B** | a model prediction *with* quantified uncertainty *and* the query inside the model's domain | **ranks, with an interval** |
-| **C** | out-of-domain, unvalidated, or non-reproducible | gate or flag only — never a weight |
+| **A** | calculated directly from the molecule, or measured, with a known error | **decides the ranking** |
+| **B** | a model's guess that comes with error bars, about chemistry the model has actually seen | **counts, with the error bars shown** |
+| **C** | about chemistry the model has never seen, never checked, or not repeatable | may **veto** a molecule, never score one |
 
-Tier is a property of the *prediction*, not of the property, so the same affinity
-model is Tier B for an in-domain molecule and Tier C for one outside it. The
-profile loader **refuses** to give a Tier C objective a weight. Structural
-toxicity alerts sit above the tiers entirely, as hard gates: a molecule carrying
-one is rejected before any ranking happens, which is stronger than any weight,
-because a weight can be outvoted and a gate cannot.
+The level belongs to the prediction, not to the property. The same model is
+level B for a molecule it recognises and level C for one it does not, so it gets
+decided molecule by molecule. The software then refuses to let a level C number
+carry any weight at all.
 
-**Claude Code** wrote the ingestion layer, the tiering logic, the comparison
-harness and the 211 tests. Claude is **deliberately not in the scoring path** —
-every number is computed by deterministic code and reproducible from committed
-data, because a language model's prediction carries no measurable applicability
-domain, which is the exact Tier C defect this redesign removes.
+Toxicity sits above all three. A molecule carrying a known structural alarm is
+thrown out before ranking starts. That is a veto, not a penalty, and the
+difference matters: a penalty can be outvoted by a good score elsewhere, and a
+veto cannot.
+
+**Claude Code** wrote the code that reads the data, applies the three levels,
+runs the comparison, and the 211 tests. Claude is deliberately kept out of the
+scoring itself. Every number comes from ordinary code anyone can re-run. A
+language model cannot tell you how much to trust its own answer about a molecule
+it has never seen, which is the exact failure this project exists to remove.
 
 ## How we validated it
 
-Success metrics were committed to [VALIDATION_PLAN.md](VALIDATION_PLAN.md)
-**before** either ranking procedure ran; the git history shows the order.
+We wrote down what would count as success before running anything
+([VALIDATION_PLAN.md](VALIDATION_PLAN.md)), and the commit history proves the
+order. That is what makes this evidence rather than a story told afterwards.
 
-Then we tested our own headline. The obvious objection to a 33-way tie is that
-the input was pre-filtered on the properties being scored, so a second control
-was pre-registered — seed, draw procedure and four numbered predictions committed
-at `d273bb3` **before any molecule was drawn** — and 50 molecules were drawn at
-random from each stage of the cascade.
-**Three of the four predictions did not hold as stated. One held in full.**
+Then we attacked our own result. The obvious complaint about 33 molecules tying
+for first is that we had already filtered them on the same properties we then
+scored, so of course they look alike. So we wrote down four predictions, the
+random seed and the exact procedure, committed all of it before drawing a single
+molecule (`d273bb3`), and pulled 50 at random from each earlier stage of the
+pipeline.
+
+**Three of the four predictions turned out wrong. One held.** Being wrong in
+public is the point. It is how we found the problem was not where we thought.
 
 ## How to run it
 
-Offline, from a clean checkout, with no API key, GPU or docking binary:
+Offline, from a clean checkout. No API key, no GPU, no docking binary.
 
 ```bash
 conda env create -f environment/environment.yml
@@ -116,7 +141,7 @@ oxtr-bench compare --out out/compare       # the whole result
 oxtr-bench manifest verify out/compare --strict
 ```
 
-Full instructions, every other command, and the optional analyses:
+Every other command, the optional analyses and a map of the tree are in
 **[docs/usage.md](docs/usage.md)**.
 
 ---
@@ -129,39 +154,48 @@ Full instructions, every other command, and the optional analyses:
 
 ![Reference controls under 15 ranking methods, 229 ranked draw](docs/figures/ranking-15ways-controls-selective229.svg)
 
-*Top: the same 50 candidates under both procedures. Middle: the three shortlist
-candidates with the best deterministic drug-likeness. Bottom: three real OXTR
-antagonists that reached clinical trials — and every designed molecule scores
-better than all three on drug-likeness, which is why drug-likeness cannot tell
-you what to synthesize. Bottom: where those 16 controls land under fifteen
-ranking procedures — a robustness view, not a nomination list. The other two
-draws, the caveats and the rank table are in
-[docs/ranking-comparisons.md](docs/ranking-comparisons.md).*
+*First: the same 50 candidates under the old ranking and the new one. Second:
+the three shortlist molecules that score best on properties calculated straight
+from the structure. Third: three real OXTR drugs that reached clinical trials.
+Every designed molecule above scores better than all three on drug-likeness,
+which is exactly why drug-likeness cannot tell you what to make. Fourth: where
+16 known reference drugs land under fifteen different ranking methods, as a
+robustness check rather than a list of nominations. The other two draws and the
+caveats are in [docs/ranking-comparisons.md](docs/ranking-comparisons.md).*
 
 ---
 
 ## Results
 
-**Not one of the 50** molecules looks like the chemistry the scoring models
-learned from, so every potency score is a guess made outside the range where
-those models have ever been tested. All 50 are demoted to Tier C, which leaves
-**33 tied at rank 1** with nothing to separate them; the redesigned order correlates with the original at
-**ρ = −0.035**. All 50 clear the nominal 10-fold selectivity bar — propagate the
-models' own error and that bar is a 0.97σ claim, and at 2σ two clear it. The
-pre-registered control then found the tie is about half method and half input
-set, and **not at the stage we suspected**: the share tied at the top runs
-**34% → 41% → 71% → 66%** across the cascade, so a third of the *unselected*
-library already maxes out every objective and the ranking step we set out to
-critique contributed none of the concentration. Separately, the geometry check
-found the docking box **163.99 Å** from the activated receptor with zero atoms
-inside — and named the G protein it was actually measuring — then passed at
-**4.40 Å** once the structures were superposed, against a 5 Å gate.
+Not one of the 50 molecules looks like the chemistry the scoring models learned
+from. Every potency score is a guess made outside the range where those models
+have ever been tested, so every one of them is barred from deciding the ranking.
+That leaves **33 molecules tied for first** with nothing to tell them apart. The
+new order and the old one have almost nothing to do with each other.
 
-**Nothing here is assayed.** This is not evidence that the redesigned ranking
-finds better molecules, only that the original ordering rested on evidence that
-cannot support an ordering.
+On selectivity, all 50 clear the usual bar of being ten times more selective for
+the target than for the competing receptor. Carry the models' own error through
+the arithmetic, though, and that bar turns out to be a claim barely bigger than
+the noise behind it. Ask for a margin twice the size of the noise and **two** of
+the 50 survive.
 
-Every number above, with its figure and its limits:
+The control then showed the tie is about half our method and half our input set,
+and not at the stage we suspected. The share of molecules tied at the top runs
+**34% → 41% → 71% → 66%** along the pipeline. A third of the molecules that
+passed no filter at all already max out every property we score on, and the
+ranking step this whole project set out to criticise added none of the pile-up.
+
+The aim check is the one to look at if you only look at one. It found the search
+box **163.99 Å** from the activated receptor with nothing inside it, and it
+named the protein the software had actually been measuring all along. Line the
+two structures up first and the same check passes at **4.40 Å**, against a 5 Å
+limit. No model involved, just coordinates.
+
+**Nothing here has been tested in a lab.** This is not evidence that the new
+ranking finds better molecules. It is evidence that the old ordering rested on
+numbers that could not support an ordering at all.
+
+Every number above, with its figure and its limits, is in
 **[results/README.md](results/README.md)**.
 
 ### Where to find each thing judges are scoring
@@ -170,48 +204,47 @@ Every number above, with its figure and its limits:
 |---|---|---|
 | Women's health need | 20 | [Background](#background) |
 | MVP and approach | 25 | [What we built](#what-we-built), [How we built it](#how-we-built-it), [docs/usage.md](docs/usage.md), [examples/oxtr/](examples/oxtr/README.md) |
-| Validation and learning | 25 | [results/README.md](results/README.md) — all of it at once. In detail: [verdict.md](verdict.md) and its [plan](VALIDATION_PLAN.md); the control against our own headline, [control_verdict.md](control_verdict.md) and its [pre-registration](VALIDATION_PLAN_control.md); failure analysis in [the eleven faults](results/README.md#5-the-faults-this-is-built-around); limits in [What this does not show](results/README.md#9-what-this-does-not-show) |
-| Translation potential | 10 | [Translation and next step](#translation-and-next-step) — adopter, integration, next validation step |
-| Translation pathway | 10 | [Translation and next step](#translation-and-next-step) — market assumptions, competition, regulatory |
+| Validation and learning | 25 | [results/README.md](results/README.md) has all of it at once. In detail: [verdict.md](verdict.md) and its [plan](VALIDATION_PLAN.md); the control against our own headline, [control_verdict.md](control_verdict.md) and its [pre-registration](VALIDATION_PLAN_control.md); failure analysis in [the eleven faults](results/README.md#5-the-faults-this-is-built-around); limits in [What this does not show](results/README.md#9-what-this-does-not-show) |
+| Translation potential | 10 | [Translation and next step](#translation-and-next-step), for the adopter, the integration and the next validation step |
+| Translation pathway | 10 | [Translation and next step](#translation-and-next-step), for market assumptions, competition and regulatory position |
 | 3-minute pitch | 10 | the submitted deck |
 
 ---
 
 ## Translation and next step
 
-**Who adopts this.** Academic and biotech computational chemistry groups that
-run generative design and then have to decide what to synthesize. The unit of
-value is a synthesis decision avoided: a single small-molecule series pushed to
-synthesis and assay on a modelling artifact costs far more than the audit that
-would have caught it. The second adopter is the reviewer — a funder, an internal
-go/no-go committee, or a journal — who currently has no way to ask a design
-pipeline what it cannot tell them.
+**Who adopts this.** Computational chemistry groups in academia and biotech who
+run generative design and then have to decide what to make. The unit of value is
+a synthesis decision avoided. Pushing one small-molecule series to synthesis and
+assay on a modelling artifact costs far more than the check that would have
+caught it. The second adopter is whoever has to review that decision: a funder,
+an internal go/no-go committee, a journal. None of them can currently ask a
+design pipeline what it cannot tell them.
 
-**How it integrates.** The pipeline consumes a CSV of candidates plus their
-predicted properties, which is what every design stack already produces, and a
-YAML profile describing the target. It does not require adopting the generator,
-the docking backend or the models — it sits downstream of whatever is already in
-use. `oxtr-bench compare` can be run before a shortlist leaves the computational
-group.
+**How it fits in.** It takes a CSV of candidates and their predicted properties,
+which is what every design stack already produces, plus a short profile
+describing the target. You do not have to adopt our generator, our docking
+backend or our models. It sits downstream of whatever you already use, and
+`oxtr-bench compare` runs before a shortlist leaves the computational group.
 
-**Market assumptions and competition.** The near neighbours are compound triage
-and ADMET filtering platforms, which rank, and reproducibility tooling, which
-records. Neither refuses. The claim here is that the missing primitive is
-abstention with a stated reason, and that assumption has not been market-tested;
-no adopter interview has been conducted.
+**Market and competition.** The nearest products are compound triage and ADMET
+filtering platforms, which rank, and reproducibility tooling, which records.
+Neither refuses. Our claim is that the missing piece is refusal with a stated
+reason. That claim has not been market-tested and we have interviewed no
+adopters, which is the honest state of it.
 
-**Regulatory pathway.** None applies to this repository. It is research
+**Regulatory position.** Nothing applies to this repository. It is research
 software, not a device and not a clinical decision tool, and it touches no
-patient data. Regulatory exposure begins only for a molecule that eventually
-emerges, on the ordinary IND path, and nothing here is near that.
+patient data. Regulation starts to matter only for a molecule that eventually
+comes out of a pipeline like this, on the ordinary IND path, and nothing here is
+close to that.
 
-**The next validation step is the one that matters most.** Nothing in this
-repository is assayed, so it cannot yet show the redesigned ranking finds better
-molecules — only that the old ordering rested on evidence that does not support
-an ordering. The test is a retrospective one on a target where held-out measured
-activity exists: run both procedures, and check whether the molecules the
-evidence tiers refuse to rank are the ones that fail. That requires no new
-chemistry and is the first thing to do after the event.
+**The next step is the one that matters most.** Nothing in this repository has
+been assayed, so it cannot yet show the new ranking finds better molecules. The
+test is retrospective, on a target where held-out measured activity already
+exists: run both procedures and check whether the molecules the evidence levels
+refuse to rank are the ones that fail. It needs no new chemistry, and it is the
+first thing to do after this event.
 
 ---
 
@@ -222,20 +255,20 @@ chemistry and is the first thing to do after the event.
 | [results/README.md](results/README.md) | every result, its figure, the eleven faults, and the full limits |
 | [docs/usage.md](docs/usage.md) | install, every command, the optional analyses, the publication guard |
 | [data/README.md](data/README.md) | every committed table and what its columns mean |
-| [docs/ranking-comparisons.md](docs/ranking-comparisons.md) | three procedures on the same 50; four populations under fourteen |
-| [docs/alignment-check.md](docs/alignment-check.md) | the geometry check, in full |
+| [docs/ranking-comparisons.md](docs/ranking-comparisons.md) | three procedures on the same 50, and four populations under fourteen |
+| [docs/alignment-check.md](docs/alignment-check.md) | the aim check, in full |
 | [verdict.md](verdict.md) · [control_verdict.md](control_verdict.md) | the two recorded results |
 | [NOTICE_TODO.md](NOTICE_TODO.md) | open items: copyright holder, CoMotion approval, third-party licence terms |
-| [notes.md](notes.md) | working notes and the literature — scratch, not results |
+| [notes.md](notes.md) | working notes and the literature, which are scratch rather than results |
 
 > **Release status.** Released with the PI's sign-off and the agreement of the
-> manuscript co-authors, under [PolyForm Noncommercial 1.0.0](LICENSE) — free for
+> manuscript co-authors, under [PolyForm Noncommercial 1.0.0](LICENSE). Free for
 > research and teaching, commercial rights reserved, because the method here is
-> an intermediate stage of ongoing research. That licence is **provisional**: UW
+> an intermediate stage of ongoing research. The licence is **provisional**: UW
 > CoMotion has not approved it and may replace it, and PolyForm Noncommercial is
 > not an OSI-approved open-source licence. The
-> [shortlist release record](data/shortlist/RELEASED.txt) documents the recorded
-> scope.
+> [shortlist release record](data/shortlist/RELEASED.txt) documents what was
+> settled and what was not.
 
 ## Collaborators
 
