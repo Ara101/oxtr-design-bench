@@ -1,0 +1,29 @@
+{
+  "schema": "oxtr-admet-manifest-v1",
+  "kind": "admet-joint-ranking",
+  "input_sha256": {
+    "data/admet_ai/feature_matrix.json": "97fd6415277ea1f54a192f0e7c7aa3d19b9412d7b61bf6eabcf93ba0b61870f2",
+    "data/admet_ai/feature_manifest.json": "3e5f9ac269191535727b583e80ee3fc3e820854211516acb7516efc606dda317",
+    "analyses/admet_ai/policy.json": "5d3d59cd8d5a9d3848dd383a27a4a9dbed1f4be924e25207c21a6fc2669f5b33"
+  },
+  "source_code_sha256": {
+    "analyses/admet_ai/joint_runner.py": "2d65add70ac29c04ab69a6ca22f26a453027f05c73f8aba257033a7cad12c623",
+    "analyses/admet_ai/analysis.py": "576b769045c9828187b3c9ec846cf5131664780f93e5c8ed1184b238dd618bdc",
+    "analyses/admet_ai/mcda.py": "d4ca0bcbe328084b8b6ee46a9836770b56efc8083977b49f573c4d812b0e7149",
+    "analyses/admet_ai/provenance.py": "7c658c6b9f22eaa222ace795221b323e28bcd1eb53f590de4999893c3765d12b",
+    "analyses/admet_ai/feature_matrix.py": "2a37b6b2f37de8b85b97df33c79a844a06783aeffcceff0e4c0e8e1117c00618"
+  },
+  "output_sha256": {
+    "analysis.json": "c1c197c43977e097e515c0fa0865371403345fcb84905a431799e376c8872cee",
+    "ranked_molecules.json": "d1a721ee000577b043fc7987996aeb84b079fae78901a3eb176588ec291dc85b"
+  },
+  "python": "3.11.3",
+  "versions": {
+    "numpy": "1.25.2",
+    "scipy": "1.13.1",
+    "rdkit": "2023.3.3"
+  },
+  "candidate_uploads": false,
+  "applicability_domain_established": false,
+  "interpretation": "Unsigned reproducibility record; does not validate experimental safety or OXTR activity."
+}

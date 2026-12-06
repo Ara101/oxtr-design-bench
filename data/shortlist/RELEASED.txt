@@ -120,3 +120,15 @@ data/admet_ai/inputs/reference16.csv
 data/admet_ai/feature_matrix.json
 data/admet_ai/feature_manifest.json
 AGENTS.md
+
+# Add experimental consensus ranking and sensitivity analysis — derived artifacts of the already released 50 and public controls.
+# No additional generated structures or source-campaign material are released.
+analyses/admet_ai/analysis.py
+analyses/admet_ai/mcda.py
+analyses/admet_ai/joint_runner.py
+analyses/admet_ai/verify_joint.py
+analyses/admet_ai/tests/test_methods.py
+analyses/admet_ai/tests/test_joint.py
+results/admet_ai/joint66/analysis.json
+results/admet_ai/joint66/ranked_molecules.json
+results/admet_ai/joint66/run_manifest.json
