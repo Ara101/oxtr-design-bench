@@ -32,6 +32,15 @@ them. The redesigned order correlates with the original at **ρ = −0.035**. Un
 the nominal 10-fold selectivity bar all 50 pass — that bar is a 0.97σ claim, and
 at 2σ two pass.
 
+**And the tie was then controlled.** Those 50 are a selected set, so a
+pre-registered control drew 50 at random from each stage of the cascade behind
+them. The share tied at the top runs **34% → 41% → 71% → 66%** from the
+unselected 25,000-molecule library to the shortlist: selection roughly doubles
+the tie, but a third of the *unselected* library already maxes out every ranking
+objective, so about half of it is the desirability curves themselves — and the
+ranking step this comparison is about contributed none of it. See
+[control_verdict.md](control_verdict.md).
+
 **What it does not show.** Nothing here is assayed. There is no measured OXTR
 activity for any of these 50 compounds, so this is not evidence that the
 redesigned ranking finds *better* molecules — only that the original ordering
@@ -274,6 +283,18 @@ at Tanimoto 0.54 to the 7QVM co-crystal ligand. Carbetocin (0.69) and vasopressi
 (0.67) likewise. Every clinical OXTR peptide is an oxytocin backbone analog, so
 **on the peptide side there is essentially no structurally independent control**,
 and the PASS/FAIL gate rests on the nonpeptide set instead.
+
+That nonpeptide set is now **11 small molecules spanning 338–605 Da**, which
+overlaps the candidates' range and so answers fault #3 above with controls rather
+than a promise. Three of them — nolasiban, L-371,257 and cligosiban — are both
+`structure_conflict: none` and size-matched, and are the only controls a
+PASS/FAIL claim may rest on. All 16 controls carry a PubChem CID whose InChIKey a
+network test re-verifies; none was transcribed from memory. Their drug-likeness
+scores are in [control_verdict.md](control_verdict.md) and
+[data/control/controls_reference.csv](data/control/controls_reference.csv), and
+one of them — SSR-126768A, an orally active antagonist that delayed parturition
+in rats — **fails the tocolytic profile's own 600 Da gate by 4.5 Da**, which is
+reported rather than hidden because it is evidence about the gate.
 
 ## What the ranking redesign changes
 
