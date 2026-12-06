@@ -1,0 +1,81 @@
+{
+  "schema": "oxtr-admet-validation-v1",
+  "checked_date": "2026-12-05",
+  "benchmark_tests": {
+    "passed": 183,
+    "network_test_deselected": 1,
+    "environment": "RDKit 2024.3.5; NumPy 1.26.4; pandas 2.2.3; SciPy 1.15.3; scikit-learn 1.6.1; PyYAML 6.0.2; pytest 8.3.4",
+    "versions": {
+      "rdkit": "2024.3.5",
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.6.1",
+      "PyYAML": "6.0.2",
+      "pytest": "8.3.4"
+    }
+  },
+  "optional_analysis_tests": {
+    "passed": 36,
+    "environment": "Pinned optional ADMET-AI analysis environment; exact prediction package versions in caches"
+  },
+  "measurement_and_ranking_equivalence": {
+    "measurements_identical": true,
+    "ranking_identical": true
+  },
+  "report_checks": {
+    "table_rows": {
+      "jointRanking": 28,
+      "controlAudit": 16,
+      "criteria": 6,
+      "screeningThresholds": 3,
+      "sensitivity": 7,
+      "heldRows": 38,
+      "predictionQC": 5,
+      "matrixExplorer": 0
+    },
+    "local_links_checked": 7,
+    "javascript": {
+      "feature_columns": 207,
+      "rows_per_feature": 66,
+      "controls_per_feature": 16,
+      "held_without_rank": 38,
+      "all_features_exercised": true
+    }
+  },
+  "hash_checks": {
+    "status": "verified",
+    "checks_passed": 43,
+    "models_checked": true,
+    "joint_rows": 66,
+    "scope": "Consistency with unsigned recorded hashes; no biological validation."
+  },
+  "summary": {
+    "joint_input_rows": 66,
+    "feature_count": 207,
+    "ranked_joint_rows": 28,
+    "held_rows": 38,
+    "withheld_missing_ranking_features": 0,
+    "by_type": {
+      "designed_candidate": {
+        "input": 50,
+        "ranked": 21,
+        "held": 29
+      },
+      "control": {
+        "input": 16,
+        "ranked": 7,
+        "held": 9
+      }
+    }
+  },
+  "upstream_base": "1f34b4e9293920735d4b5edf15d3583ce1e1265e",
+  "scope": "Implementation, identity and reproducibility checks; no endpoint-matched experimental validation. Full private-campaign census and deny-list are not available in this repository.",
+  "release_scope_checks": {
+    "protected_already_released_structures": 199,
+    "private_campaign_denylist_available": false,
+    "new_predicted_structures": 66,
+    "new_unreleased_structures": 0,
+    "private_path_and_credential_marker_hits": 0
+  }
+}

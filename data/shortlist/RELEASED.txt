@@ -132,3 +132,12 @@ analyses/admet_ai/tests/test_joint.py
 results/admet_ai/joint66/analysis.json
 results/admet_ai/joint66/ranked_molecules.json
 results/admet_ai/joint66/run_manifest.json
+
+# Offline ADMET-AI report and documentation for the same released cohort.
+# No additional generated structures or source-campaign material are released.
+analyses/admet_ai/README.txt
+analyses/admet_ai/build_joint_report.py
+analyses/admet_ai/pipeline_block.py
+results/admet_ai/joint66/review.html
+results/admet_ai/joint66/joint_consensus.png
+results/admet_ai/joint66/validation.json

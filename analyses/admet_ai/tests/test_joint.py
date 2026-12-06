@@ -137,7 +137,7 @@ def test_endpoint_qc_respects_units_not_blanket_negative_clipping(endpoint,value
     assert endpoint_valid({"members":values,"mean":np.mean(values)},spec)==expected
 
 
-@pytest.mark.parametrize("name",["analyses/admet_ai/policy.json","data/control/controls_reference.csv","results/admet_ai/joint66/analysis.json","analyses/admet_ai/joint_runner.py"])
+@pytest.mark.parametrize("name",["analyses/admet_ai/policy.json","data/control/controls_reference.csv","results/admet_ai/joint66/analysis.json","results/admet_ai/joint66/review.html","analyses/admet_ai/joint_runner.py"])
 def test_joint_manifest_detects_changed_policy_input_output_or_code(tmp_path,name):
     clone=tmp_path/"bundle"
     shutil.copytree(ROOT,clone,ignore=shutil.ignore_patterns("__pycache__",".pytest_cache",".mpl-cache",".git"))
