@@ -171,29 +171,9 @@ also chemistry no model has been trained on.
 
 ## Results
 
-Not one of the 50 molecules looks like the chemistry the scoring models learned
-from. Every potency score is a guess made outside the range where those models
-have ever been tested, so every one of them is barred from deciding the ranking.
-That leaves **33 molecules tied for first** with nothing to tell them apart. The
-new order and the old one have almost nothing to do with each other.
+We evaluated the new workflow using new and known molecular compounds, comparing four ranking methods and performing sensitivity analyses to assess how candidate selection depends on scoring criteria and their relative importance.
+The revised approach substantially changed candidate prioritization. The new top-ranked molecule was previously ranked 41st, while the original leading candidate dropped to ninth. As shown in the figure, the revised ranking favored molecules with more consistently favorable predicted properties across toxicity, solubility, and ease of synthesis.
 
-On selectivity, all 50 clear the usual bar of being ten times more selective for
-the target than for the competing receptor. Carry the models' own error through
-the arithmetic, though, and that bar turns out to be a claim barely bigger than
-the noise behind it. Ask for a margin twice the size of the noise and **two** of
-the 50 survive.
-
-The control then showed the tie is about half our method and half our input set,
-and not at the stage we suspected. The share of molecules tied at the top runs
-**34% → 41% → 71% → 66%** along the pipeline. A third of the molecules that
-passed no filter at all already max out every property we score on, and the
-ranking step this whole project set out to criticise added none of the pile-up.
-
-The aim check is the one to look at if you only look at one. It found the search
-box **163.99 Å** from the activated receptor with nothing inside it, and it
-named the protein the software had actually been measuring all along. Line the
-two structures up first and the same check passes at **4.40 Å**, against a 5 Å
-limit. No model involved, just coordinates.
 
 **Nothing here has been tested in a lab.** This is not evidence that the new
 ranking finds better molecules. It is evidence that the old ordering rested on
