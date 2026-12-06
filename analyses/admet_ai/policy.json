@@ -1,0 +1,154 @@
+{
+  "schema": "oxtr-experimental-admet-policy-v1",
+  "candidate_count": 66,
+  "random_seed": 34071,
+  "numerical_tie_tolerance": 1e-12,
+  "source_repository": "Ara101/oxtr-design-bench",
+  "source_data_commit": "1f34b4e9293920735d4b5edf15d3583ce1e1265e",
+  "admet_ai_version": "1.4.0",
+  "baseline_prediction": "ensemble_mean",
+  "baseline_scaling": "anchored",
+  "screening": {
+    "endpoints": [
+      "hERG",
+      "AMES",
+      "DILI"
+    ],
+    "hold_mean_threshold": 0.8,
+    "all_members_positive_threshold": 0.5,
+    "sensitivity_mean_thresholds": [
+      0.7,
+      0.8,
+      0.9
+    ],
+    "missing_core_prediction_action": "hold_for_missing_prediction",
+    "interpretation": "Research-policy hold if any core endpoint has ensemble mean >= threshold AND all five members >=0.5. Heuristic, uncalibrated; not a human-toxicity threshold or safety clearance. Unknown ADMET applicability stays flagged for every candidate."
+  },
+  "block_weights": {
+    "residual_toxicity": 0.3333333333333333,
+    "synthesis": 0.3333333333333333,
+    "solubility": 0.3333333333333333
+  },
+  "main_features": {
+    "residual_toxicity": [
+      "admet.hERG",
+      "admet.AMES",
+      "admet.DILI"
+    ],
+    "synthesis": [
+      "structure.sascore"
+    ],
+    "solubility": [
+      "repo.logs",
+      "admet.Solubility_AqSolDB"
+    ]
+  },
+  "structural_profile": {
+    "structural_weight": 0.3,
+    "features": {
+      "derived.delta_mean": 0.5,
+      "derived.delta_sd": 0.25,
+      "derived.wt_model_mean_range": 0.25
+    },
+    "label": "Exploratory only: inherited docking provenance unverified; no claim of OXTR agonism or genotype-effect validation."
+  },
+  "historical_stress": {
+    "weight": 0.1,
+    "features": [
+      "repo.pred_affinity",
+      "repo.pred_selectivity_min_counter",
+      "repo.bias_score"
+    ],
+    "contributes_to_primary_consensus": false,
+    "label": "Unsupported historical-prediction stress test; excluded from primary and robustness frequencies."
+  },
+  "methods": [
+    "weighted_sum",
+    "topsis",
+    "vikor",
+    "promethee_ii"
+  ],
+  "method_consensus_weights": {
+    "weighted_sum": 0.16666666666666666,
+    "topsis": 0.16666666666666666,
+    "vikor": 0.3333333333333333,
+    "promethee_ii": 0.3333333333333333
+  },
+  "consensus": "Average-rank Borda points, 1-(midrank-1)/(n-1), family-balanced weighted mean; final exact ties share competition rank.",
+  "promethee": {
+    "q": 0.05,
+    "p": 0.2,
+    "sensitivity_pairs": [
+      [
+        0,
+        0.1
+      ],
+      [
+        0.05,
+        0.2
+      ],
+      [
+        0.1,
+        0.3
+      ]
+    ],
+    "units": "Dimensionless utility differences; explicit preference assumptions, not measurement-error or biological thresholds."
+  },
+  "vikor": {
+    "v": 0.5,
+    "sensitivity_v": [
+      0.25,
+      0.5,
+      0.75
+    ]
+  },
+  "weight_draws": 200,
+  "family_weight_draws": 100,
+  "top_k": [
+    3,
+    5,
+    10
+  ],
+  "sensitivity_scaling": [
+    "anchored",
+    "cohort_minmax",
+    "fractional_rank"
+  ],
+  "sources": {
+    "vikor_topsis": "https://doi.org/10.1016/S0377-2217(03)00020-1",
+    "promethee": "https://doi.org/10.1287/mnsc.31.6.647",
+    "uncertain_candidate_ranking": "https://doi.org/10.1177/09622802211002861",
+    "admet_ai": "https://doi.org/10.1093/bioinformatics/btae416",
+    "sascore": "https://doi.org/10.1186/1758-2946-1-8"
+  },
+  "selection_basis": "Inherited v0.4 thresholds and preference weights retained without tuning to reference outcomes. Joint cohort references and method ideals are recomputed. No measured outcome validation.",
+  "designed_candidate_count": 50,
+  "reference_count": 16,
+  "reference_names": [
+    "oxytocin",
+    "carbetocin",
+    "atosiban",
+    "barusiban",
+    "vasopressin",
+    "retosiban",
+    "epelsiban",
+    "cligosiban",
+    "nolasiban",
+    "L-368,899",
+    "L-367,773",
+    "SSR-126768A",
+    "L-371,257",
+    "WAY-267464",
+    "TC OT 39",
+    "LIT-001"
+  ],
+  "reference_set": "all16",
+  "selected_candidate_table": "data/shortlist/candidates.csv",
+  "reference_table": "data/control/controls_reference.csv",
+  "run_scope": "Optional experimental workflow for the released 50 and 16 public references; independent of the benchmark default ranking. One joint cohort; no new source-campaign molecules.",
+  "reference_choice_basis": "User confirmed all 16 current reference controls; final joint matrix has 66 rows.",
+  "esol_candidate_match_tolerance": 0.0005001,
+  "esol_reference_rule": "Compute Delaney 2004 equation using pinned RDKit, round to 3 decimals, retain candidate inherited values after verifying reproduction within source rounding precision.",
+  "selection_baseline_remeasured": false,
+  "ADMET_evidence_tier": "C: candidate applicability not established"
+}

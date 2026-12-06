@@ -701,6 +701,21 @@ that could make an agonist profile benchmarkable.
 
 ---
 
+## Optional ADMET-AI joint analysis
+
+The experimental workflow in [analyses/admet_ai/README.txt](analyses/admet_ai/README.txt)
+adds local ADMET-AI predictions for the released 50 molecules and all 16 public
+reference controls. It provides a [66-row feature matrix](data/admet_ai/feature_matrix.json),
+[four-method consensus and sensitivity results](results/admet_ai/joint66/analysis.json),
+and an [offline HTML report](results/admet_ai/joint66/review.html).
+
+It uses a separate optional environment and leaves the default benchmark ranking
+and dependencies unchanged. ADMET/ESOL applicability is unestablished, so these
+predictions retain Tier C status. The provisional screen yields 28 jointly ranked
+rows and 38 holds; neither status establishes experimental safety or OXTR activity.
+The full-library selection baseline has not been remeasured. Download or clone the
+report directory to view the HTML locally; GitHub displays its source.
+
 ## Collaborators
 
 | | GitHub |

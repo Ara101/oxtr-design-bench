@@ -1,0 +1,4808 @@
+{
+  "schema": "oxtr-joint-ranked-v0.6",
+  "summary": {
+    "joint_input_rows": 66,
+    "feature_count": 207,
+    "ranked_joint_rows": 28,
+    "held_rows": 38,
+    "withheld_missing_ranking_features": 0,
+    "by_type": {
+      "designed_candidate": {
+        "input": 50,
+        "ranked": 21,
+        "held": 29
+      },
+      "control": {
+        "input": 16,
+        "ranked": 7,
+        "held": 9
+      }
+    }
+  },
+  "eligible_joint_order": [
+    {
+      "candidate_id": "rank41",
+      "smiles": "O=C(NCC1CC1)c1ccccc1",
+      "canonical_smiles": "O=C(NCC1CC1)c1ccccc1",
+      "consensus_rank": 1,
+      "consensus_score": 1.0,
+      "methods": {
+        "weighted_sum": {
+          "rank": 1.0,
+          "native_score": 0.8689965169632085
+        },
+        "topsis": {
+          "rank": 1.0,
+          "native_score": 0.8457437172149871
+        },
+        "vikor": {
+          "rank": 1.0,
+          "native_score": 0.0
+        },
+        "promethee_ii": {
+          "rank": 1.0,
+          "native_score": 0.5394297399460638
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 1.0,
+      "scenario_rank_max": 4.0,
+      "balanced_top_k_support": {
+        "3": 0.9667857142857142,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.07666185274720191,
+        "AMES": 0.10114419534802437,
+        "DILI": 0.17898601591587066
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.07666185274720191,
+        "admet.AMES": 0.10114419534802437,
+        "admet.DILI": 0.17898601591587066,
+        "structure.sascore": 1.3747798747489508,
+        "repo.logs": -2.221,
+        "admet.Solubility_AqSolDB": -2.1532710886143187
+      },
+      "structural_complete": false,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.10259312747253312,
+        "admet.AMES": 0.09987286718355284,
+        "admet.DILI": 0.0912237760093477,
+        "structure.sascore": 0.3194525972315203,
+        "repo.logs": 0.12715206812970176,
+        "admet.Solubility_AqSolDB": 0.1287020809365525
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank41",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank46",
+      "smiles": "COc1ccc(C(=O)N2CCCC2)cc1OC",
+      "canonical_smiles": "COc1ccc(C(=O)N2CCCC2)cc1OC",
+      "consensus_rank": 2,
+      "consensus_score": 0.9629629629629629,
+      "methods": {
+        "weighted_sum": {
+          "rank": 2.0,
+          "native_score": 0.8335986366199808
+        },
+        "topsis": {
+          "rank": 2.0,
+          "native_score": 0.7714611679996581
+        },
+        "vikor": {
+          "rank": 2.0,
+          "native_score": 0.06188793108501554
+        },
+        "promethee_ii": {
+          "rank": 2.0,
+          "native_score": 0.47031802249522736
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 1.0,
+      "scenario_rank_max": 4.0,
+      "balanced_top_k_support": {
+        "3": 0.9824999999999999,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.13323169499635695,
+        "AMES": 0.1711634501814842,
+        "DILI": 0.41563465297222135
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.13323169499635695,
+        "admet.AMES": 0.1711634501814842,
+        "admet.DILI": 0.41563465297222135,
+        "structure.sascore": 1.5047021587636316,
+        "repo.logs": -2.584,
+        "admet.Solubility_AqSolDB": -1.363197760523066
+      },
+      "structural_complete": false,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.09630758944484921,
+        "admet.AMES": 0.09209294997983508,
+        "admet.DILI": 0.06492948300308651,
+        "structure.sascore": 0.31464066078653213,
+        "repo.logs": 0.11884461659422987,
+        "admet.Solubility_AqSolDB": 0.14678333681144795
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank46",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank16",
+      "smiles": "COc1ccccc1OCC(=O)N1CCOCC1",
+      "canonical_smiles": "COc1ccccc1OCC(=O)N1CCOCC1",
+      "consensus_rank": 3,
+      "consensus_score": 0.9259259259259259,
+      "methods": {
+        "weighted_sum": {
+          "rank": 3.0,
+          "native_score": 0.8288629881698901
+        },
+        "topsis": {
+          "rank": 3.0,
+          "native_score": 0.7476639502606302
+        },
+        "vikor": {
+          "rank": 3.0,
+          "native_score": 0.09203494755171135
+        },
+        "promethee_ii": {
+          "rank": 3.0,
+          "native_score": 0.4312105162776216
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 1.0,
+      "scenario_rank_max": 7.0,
+      "balanced_top_k_support": {
+        "3": 0.796360544217687,
+        "5": 0.9967857142857143,
+        "10": 1.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.07346936902031302,
+        "AMES": 0.36761474013328554,
+        "DILI": 0.48206758201122285
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.07346936902031302,
+        "admet.AMES": 0.36761474013328554,
+        "admet.DILI": 0.48206758201122285,
+        "structure.sascore": 1.6792793313173604,
+        "repo.logs": -1.968,
+        "admet.Solubility_AqSolDB": -0.9174237988113843
+      },
+      "structural_complete": true,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.10294784788663189,
+        "admet.AMES": 0.07026502887407939,
+        "admet.DILI": 0.05754804644319746,
+        "structure.sascore": 0.30817483958083847,
+        "repo.logs": 0.13294211010897003,
+        "admet.Solubility_AqSolDB": 0.1569851152761727
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank16",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank17",
+      "smiles": "COc1ccc(C(=O)N2CCOCC2)cc1OC",
+      "canonical_smiles": "COc1ccc(C(=O)N2CCOCC2)cc1OC",
+      "consensus_rank": 4,
+      "consensus_score": 0.8888888888888888,
+      "methods": {
+        "weighted_sum": {
+          "rank": 4.0,
+          "native_score": 0.8284362953650585
+        },
+        "topsis": {
+          "rank": 4.0,
+          "native_score": 0.7200590145534244
+        },
+        "vikor": {
+          "rank": 4.0,
+          "native_score": 0.10872708512491269
+        },
+        "promethee_ii": {
+          "rank": 4.0,
+          "native_score": 0.4293317807647498
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 1.0,
+      "scenario_rank_max": 7.0,
+      "balanced_top_k_support": {
+        "3": 0.21165532879818594,
+        "5": 0.9707142857142858,
+        "10": 1.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.0751407727599144,
+        "AMES": 0.26351592093706133,
+        "DILI": 0.5811212480068206
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.0751407727599144,
+        "admet.AMES": 0.26351592093706133,
+        "admet.DILI": 0.5811212480068206,
+        "structure.sascore": 1.6375873716932716,
+        "repo.logs": -2.188,
+        "admet.Solubility_AqSolDB": -0.7999208499297521
+      },
+      "structural_complete": true,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.10276213636000951,
+        "admet.AMES": 0.08183156434032651,
+        "admet.DILI": 0.046542083554797706,
+        "structure.sascore": 0.3097189862335825,
+        "repo.logs": 0.12790729099656284,
+        "admet.Solubility_AqSolDB": 0.15967423387977928
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank17",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank10",
+      "smiles": "COc1ccc(C(=O)NC2CCCC2)cc1OC",
+      "canonical_smiles": "COc1ccc(C(=O)NC2CCCC2)cc1OC",
+      "consensus_rank": 5,
+      "consensus_score": 0.8518518518518519,
+      "methods": {
+        "weighted_sum": {
+          "rank": 5.0,
+          "native_score": 0.7625716391285232
+        },
+        "topsis": {
+          "rank": 5.0,
+          "native_score": 0.6424141667238685
+        },
+        "vikor": {
+          "rank": 5.0,
+          "native_score": 0.2096157582041448
+        },
+        "promethee_ii": {
+          "rank": 5.0,
+          "native_score": 0.22275620216712327
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 4.0,
+      "scenario_rank_max": 12.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.793469387755102,
+        "10": 0.9714285714285714
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.0960476629436016,
+        "AMES": 0.24317073523998262,
+        "DILI": 0.614302909374237
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.0960476629436016,
+        "admet.AMES": 0.24317073523998262,
+        "admet.DILI": 0.614302909374237,
+        "structure.sascore": 1.5661656522362577,
+        "repo.logs": -2.865,
+        "admet.Solubility_AqSolDB": -2.9526831458724785
+      },
+      "structural_complete": true,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.10043914856182204,
+        "admet.AMES": 0.08409214052889082,
+        "admet.DILI": 0.042855232291751436,
+        "structure.sascore": 0.3123642351023608,
+        "repo.logs": 0.11241377945520067,
+        "admet.Solubility_AqSolDB": 0.11040710318849734
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank10",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank03",
+      "smiles": "CNC(=O)c1c(C(F)(F)F)ccc(OC)c1OC",
+      "canonical_smiles": "CNC(=O)c1c(C(F)(F)F)ccc(OC)c1OC",
+      "consensus_rank": 6,
+      "consensus_score": 0.8024691358024691,
+      "methods": {
+        "weighted_sum": {
+          "rank": 8.0,
+          "native_score": 0.739113608551791
+        },
+        "topsis": {
+          "rank": 6.0,
+          "native_score": 0.6378048885440972
+        },
+        "vikor": {
+          "rank": 6.0,
+          "native_score": 0.23407661271467373
+        },
+        "promethee_ii": {
+          "rank": 6.0,
+          "native_score": 0.20119499957799206
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 5.0,
+      "scenario_rank_max": 12.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.14048563869992442,
+        "10": 0.9225680272108844
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.30241199135780333,
+        "AMES": 0.27746317237615586,
+        "DILI": 0.5719612956047058
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.30241199135780333,
+        "admet.AMES": 0.27746317237615586,
+        "admet.DILI": 0.5719612956047058,
+        "structure.sascore": 2.179309043013191,
+        "repo.logs": -2.832,
+        "admet.Solubility_AqSolDB": -2.0555762119638463
+      },
+      "structural_complete": true,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.07750977873802184,
+        "admet.AMES": 0.08028186973598268,
+        "admet.DILI": 0.04755985604392158,
+        "structure.sascore": 0.28965522062914106,
+        "repo.logs": 0.11316900232206178,
+        "admet.Solubility_AqSolDB": 0.13093788108266186
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank03",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank25",
+      "smiles": "COc1ccc(C(=O)NC2CCCCC2)cc1OC",
+      "canonical_smiles": "COc1ccc(C(=O)NC2CCCCC2)cc1OC",
+      "consensus_rank": 7,
+      "consensus_score": 0.7716049382716049,
+      "methods": {
+        "weighted_sum": {
+          "rank": 7.0,
+          "native_score": 0.7464168194180172
+        },
+        "topsis": {
+          "rank": 8.0,
+          "native_score": 0.617240080017338
+        },
+        "vikor": {
+          "rank": 7.0,
+          "native_score": 0.2461547225248309
+        },
+        "promethee_ii": {
+          "rank": 7.0,
+          "native_score": 0.18707234246820242
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 3.0,
+      "scenario_rank_max": 14.0,
+      "balanced_top_k_support": {
+        "3": 0.028571428571428574,
+        "5": 0.03321428571428572,
+        "10": 0.9567857142857142
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.13540993332862855,
+        "AMES": 0.17896800339221955,
+        "DILI": 0.6218066692352295
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.13540993332862855,
+        "admet.AMES": 0.17896800339221955,
+        "admet.DILI": 0.6218066692352295,
+        "structure.sascore": 1.593589969165544,
+        "repo.logs": -3.185,
+        "admet.Solubility_AqSolDB": -3.37836812371242
+      },
+      "structural_complete": false,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.09606556296348571,
+        "admet.AMES": 0.09122577740086449,
+        "admet.DILI": 0.042021481196085606,
+        "structure.sascore": 0.3113485196605354,
+        "repo.logs": 0.10509040620079024,
+        "admet.Solubility_AqSolDB": 0.10066507199625563
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank25",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank09",
+      "smiles": "COc1ccccc1CNC(=O)c1c(Cl)cnn1C",
+      "canonical_smiles": "COc1ccccc1CNC(=O)c1c(Cl)cnn1C",
+      "consensus_rank": 8,
+      "consensus_score": 0.7037037037037037,
+      "methods": {
+        "weighted_sum": {
+          "rank": 9.0,
+          "native_score": 0.7301233763775229
+        },
+        "topsis": {
+          "rank": 11.0,
+          "native_score": 0.589843352474885
+        },
+        "vikor": {
+          "rank": 8.0,
+          "native_score": 0.28561976924885035
+        },
+        "promethee_ii": {
+          "rank": 9.0,
+          "native_score": 0.16224270147283737
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 6.0,
+      "scenario_rank_max": 18.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.9382142857142857
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.10503690093755721,
+        "AMES": 0.2505519390106201,
+        "DILI": 0.7310930371284485
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.10503690093755721,
+        "admet.AMES": 0.2505519390106201,
+        "admet.DILI": 0.7310930371284485,
+        "structure.sascore": 2.0070829057886694,
+        "repo.logs": -3.006,
+        "admet.Solubility_AqSolDB": -2.8694652730775028
+      },
+      "structural_complete": true,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.09944034434027141,
+        "admet.AMES": 0.08327200677659775,
+        "admet.DILI": 0.029878551430172384,
+        "structure.sascore": 0.2960339664522715,
+        "repo.logs": 0.10918691811497608,
+        "admet.Solubility_AqSolDB": 0.11231158926323373
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank09",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank01",
+      "smiles": "O=C(CC1CC(O)C2OCOCC2O1)NCc1ccco1",
+      "canonical_smiles": "O=C(CC1CC(O)C2OCOCC2O1)NCc1ccco1",
+      "consensus_rank": 9,
+      "consensus_score": 0.6851851851851851,
+      "methods": {
+        "weighted_sum": {
+          "rank": 6.0,
+          "native_score": 0.7471612047296065
+        },
+        "topsis": {
+          "rank": 7.0,
+          "native_score": 0.6187511810638961
+        },
+        "vikor": {
+          "rank": 14.0,
+          "native_score": 0.41915762175698146
+        },
+        "promethee_ii": {
+          "rank": 8.0,
+          "native_score": 0.17925837325379718
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 4.0,
+      "scenario_rank_max": 18.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.05892857142857143,
+        "10": 0.7171088435374149
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.0538430041866377,
+        "AMES": 0.4551261246204376,
+        "DILI": 0.386946339905262
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.0538430041866377,
+        "admet.AMES": 0.4551261246204376,
+        "admet.DILI": 0.386946339905262,
+        "structure.sascore": 3.8659738408116757,
+        "repo.logs": -1.707,
+        "admet.Solubility_AqSolDB": -1.3418171297355441
+      },
+      "structural_complete": true,
+      "flags": [
+        "unspecified_potential_stereochemistry: chemical identity review",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.10512855509037358,
+        "admet.AMES": 0.060541541708840255,
+        "admet.DILI": 0.06811707334385977,
+        "structure.sascore": 0.22718615404401202,
+        "repo.logs": 0.13891523641959858,
+        "admet.Solubility_AqSolDB": 0.1472726441229222
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank01",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank15",
+      "smiles": "COc1ccc(C(=O)NCc2ccco2)cc1OC",
+      "canonical_smiles": "COc1ccc(C(=O)NCc2ccco2)cc1OC",
+      "consensus_rank": 10,
+      "consensus_score": 0.6728395061728395,
+      "methods": {
+        "weighted_sum": {
+          "rank": 10.0,
+          "native_score": 0.7277261535653674
+        },
+        "topsis": {
+          "rank": 9.0,
+          "native_score": 0.5942892996697274
+        },
+        "vikor": {
+          "rank": 9.0,
+          "native_score": 0.2870465553439622
+        },
+        "promethee_ii": {
+          "rank": 11.0,
+          "native_score": 0.1202634374124335
+        }
+      },
+      "pareto_layer": 3,
+      "scenario_rank_min": 6.0,
+      "scenario_rank_max": 18.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.8949999999999999
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.12400743365287781,
+        "AMES": 0.32665143311023714,
+        "DILI": 0.7240359663963318
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.12400743365287781,
+        "admet.AMES": 0.32665143311023714,
+        "admet.DILI": 0.7240359663963318,
+        "structure.sascore": 1.6715104819860578,
+        "repo.logs": -2.961,
+        "admet.Solubility_AqSolDB": -3.134980648527085
+      },
+      "structural_complete": true,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.09733250737190247,
+        "admet.AMES": 0.07481650743219587,
+        "admet.DILI": 0.03066267040040757,
+        "structure.sascore": 0.3084625747412571,
+        "repo.logs": 0.11021676747887756,
+        "admet.Solubility_AqSolDB": 0.10623512614072679
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank15",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank11",
+      "smiles": "COc1ccc(CNC(=O)c2ccco2)cc1OC",
+      "canonical_smiles": "COc1ccc(CNC(=O)c2ccco2)cc1OC",
+      "consensus_rank": 11,
+      "consensus_score": 0.6296296296296295,
+      "methods": {
+        "weighted_sum": {
+          "rank": 12.0,
+          "native_score": 0.7216569664141984
+        },
+        "topsis": {
+          "rank": 10.0,
+          "native_score": 0.5917146468239882
+        },
+        "vikor": {
+          "rank": 10.0,
+          "native_score": 0.29448889464731776
+        },
+        "promethee_ii": {
+          "rank": 12.0,
+          "native_score": 0.10355653770281206
+        }
+      },
+      "pareto_layer": 3,
+      "scenario_rank_min": 7.0,
+      "scenario_rank_max": 20.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.2933012093726379
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.15536969229578973,
+        "AMES": 0.3515670418739319,
+        "DILI": 0.7171263694763184
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.15536969229578973,
+        "admet.AMES": 0.3515670418739319,
+        "admet.DILI": 0.7171263694763184,
+        "structure.sascore": 1.7018515076270795,
+        "repo.logs": -2.961,
+        "admet.Solubility_AqSolDB": -3.1113885509345893
+      },
+      "structural_complete": true,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.09384781196713447,
+        "admet.AMES": 0.07204810645845201,
+        "admet.DILI": 0.03143040339152018,
+        "structure.sascore": 0.30733883305084886,
+        "repo.logs": 0.11021676747887756,
+        "admet.Solubility_AqSolDB": 0.1067750440673653
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank11",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank31",
+      "smiles": "O=C(NCc1ccco1)c1cccc(C(F)(F)F)c1",
+      "canonical_smiles": "O=C(NCc1ccco1)c1cccc(C(F)(F)F)c1",
+      "consensus_rank": 12,
+      "consensus_score": 0.5679012345679012,
+      "methods": {
+        "weighted_sum": {
+          "rank": 13.0,
+          "native_score": 0.7065740940534193
+        },
+        "topsis": {
+          "rank": 13.0,
+          "native_score": 0.5794060003259757
+        },
+        "vikor": {
+          "rank": 11.0,
+          "native_score": 0.3415516231042237
+        },
+        "promethee_ii": {
+          "rank": 14.0,
+          "native_score": 0.0529831794811352
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 7.0,
+      "scenario_rank_max": 19.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.08290816326530612
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.3320877343416214,
+        "AMES": 0.18593783155083657,
+        "DILI": 0.6511801362037659
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.3320877343416214,
+        "admet.AMES": 0.18593783155083657,
+        "admet.DILI": 0.6511801362037659,
+        "structure.sascore": 1.831923834671107,
+        "repo.logs": -3.773,
+        "admet.Solubility_AqSolDB": -3.014278590245755
+      },
+      "structural_complete": false,
+      "flags": [
+        "3/75 lipophilicity/polarity context flag",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.07421247396204206,
+        "admet.AMES": 0.09045135204990705,
+        "admet.DILI": 0.03875776264402601,
+        "structure.sascore": 0.3025213394566256,
+        "repo.logs": 0.09163370784581099,
+        "admet.Solubility_AqSolDB": 0.10899745809500738
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank31",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank23",
+      "smiles": "O=C(NCc1cccc(C(F)(F)F)c1)c1ccco1",
+      "canonical_smiles": "O=C(NCc1cccc(C(F)(F)F)c1)c1ccco1",
+      "consensus_rank": 13,
+      "consensus_score": 0.537037037037037,
+      "methods": {
+        "weighted_sum": {
+          "rank": 15.0,
+          "native_score": 0.6957517057894629
+        },
+        "topsis": {
+          "rank": 12.0,
+          "native_score": 0.5804380517687785
+        },
+        "vikor": {
+          "rank": 12.0,
+          "native_score": 0.3560018488005944
+        },
+        "promethee_ii": {
+          "rank": 15.0,
+          "native_score": 0.04064354011473593
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 7.0,
+      "scenario_rank_max": 20.5,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.045
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.4722647488117218,
+        "AMES": 0.20020596086978912,
+        "DILI": 0.5625909745693207
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.4722647488117218,
+        "admet.AMES": 0.20020596086978912,
+        "admet.DILI": 0.5625909745693207,
+        "structure.sascore": 1.8503784065143574,
+        "repo.logs": -3.773,
+        "admet.Solubility_AqSolDB": -3.137568408948209
+      },
+      "structural_complete": false,
+      "flags": [
+        "3/75 lipophilicity/polarity context flag",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.058637250132030916,
+        "admet.AMES": 0.0888660043478012,
+        "admet.DILI": 0.048601002825631026,
+        "structure.sascore": 0.30183783679576454,
+        "repo.logs": 0.09163370784581099,
+        "admet.Solubility_AqSolDB": 0.10617590384242404
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank23",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank43",
+      "smiles": "Cc1ncncc1CC(=O)C1C2CC3CC(C2)CC1(O)C3",
+      "canonical_smiles": "Cc1ncncc1CC(=O)C1C2CC3CC(C2)CC1(O)C3",
+      "consensus_rank": 13,
+      "consensus_score": 0.537037037037037,
+      "methods": {
+        "weighted_sum": {
+          "rank": 11.0,
+          "native_score": 0.7276945839027439
+        },
+        "topsis": {
+          "rank": 14.0,
+          "native_score": 0.5498377559284154
+        },
+        "vikor": {
+          "rank": 18.0,
+          "native_score": 0.6183200989655061
+        },
+        "promethee_ii": {
+          "rank": 10.0,
+          "native_score": 0.14229057608389967
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 2.0,
+      "scenario_rank_max": 19.5,
+      "balanced_top_k_support": {
+        "3": 0.030000000000000002,
+        "5": 0.032857142857142856,
+        "10": 0.11309523809523811
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.045634417701512574,
+        "AMES": 0.09736616108566523,
+        "DILI": 0.1606229893863201
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.045634417701512574,
+        "admet.AMES": 0.09736616108566523,
+        "admet.DILI": 0.1606229893863201,
+        "structure.sascore": 5.118574383659221,
+        "repo.logs": -2.942,
+        "admet.Solubility_AqSolDB": -1.8058907319772843
+      },
+      "structural_complete": false,
+      "flags": [
+        "unspecified_potential_stereochemistry: chemical identity review",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.10604062025538749,
+        "admet.AMES": 0.10029264876825941,
+        "admet.DILI": 0.09326411229040887,
+        "structure.sascore": 0.18079354134595477,
+        "repo.logs": 0.11065159276585818,
+        "admet.Solubility_AqSolDB": 0.13665206847687505
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank43",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank32",
+      "smiles": "O=C(N1CCOCC1)C1(c2nnco2)C2CC3CC(C2)CC1C3",
+      "canonical_smiles": "O=C(N1CCOCC1)C1(c2nnco2)C2CC3CC(C2)CC1C3",
+      "consensus_rank": 15,
+      "consensus_score": 0.4691358024691358,
+      "methods": {
+        "weighted_sum": {
+          "rank": 14.0,
+          "native_score": 0.6972032217896111
+        },
+        "topsis": {
+          "rank": 18.0,
+          "native_score": 0.5090253280529274
+        },
+        "vikor": {
+          "rank": 17.0,
+          "native_score": 0.546407247620905
+        },
+        "promethee_ii": {
+          "rank": 13.0,
+          "native_score": 0.058643807752756634
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 7.0,
+      "scenario_rank_max": 19.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.04321428571428571
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.03941479721106589,
+        "AMES": 0.1474728301167488,
+        "DILI": 0.5717852294445038
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.03941479721106589,
+        "admet.AMES": 0.1474728301167488,
+        "admet.DILI": 0.5717852294445038,
+        "structure.sascore": 4.362217697529587,
+        "repo.logs": -2.859,
+        "admet.Solubility_AqSolDB": -2.2359893868964806
+      },
+      "structural_complete": false,
+      "flags": [
+        "unspecified_potential_stereochemistry: chemical identity review",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.10673168919877045,
+        "admet.AMES": 0.09472524109813901,
+        "admet.DILI": 0.047579418950610686,
+        "structure.sascore": 0.20880675194334858,
+        "repo.logs": 0.11255109270372089,
+        "admet.Solubility_AqSolDB": 0.12680902789502146
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank32",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank44",
+      "smiles": "COc1cccc(C(=O)NCc2ccccc2Cl)c1",
+      "canonical_smiles": "COc1cccc(C(=O)NCc2ccccc2Cl)c1",
+      "consensus_rank": 16,
+      "consensus_score": 0.4506172839506173,
+      "methods": {
+        "weighted_sum": {
+          "rank": 17.0,
+          "native_score": 0.6598713545056677
+        },
+        "topsis": {
+          "rank": 16.0,
+          "native_score": 0.5264847040458323
+        },
+        "vikor": {
+          "rank": 13.0,
+          "native_score": 0.4183939019965336
+        },
+        "promethee_ii": {
+          "rank": 18.0,
+          "native_score": -0.14015898513331312
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 13.0,
+      "scenario_rank_max": 26.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.37085674703121185,
+        "AMES": 0.3248300671577454,
+        "DILI": 0.7600694537162781
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.37085674703121185,
+        "admet.AMES": 0.3248300671577454,
+        "admet.DILI": 0.7600694537162781,
+        "structure.sascore": 1.4845720204475938,
+        "repo.logs": -3.818,
+        "admet.Solubility_AqSolDB": -4.180902527409891
+      },
+      "structural_complete": false,
+      "flags": [
+        "3/75 lipophilicity/polarity context flag",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.0699048058854209,
+        "admet.AMES": 0.07501888142691718,
+        "admet.DILI": 0.02665894958708021,
+        "structure.sascore": 0.3153862214649039,
+        "repo.logs": 0.09060385848190951,
+        "admet.Solubility_AqSolDB": 0.08229863765943589
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank44",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank29",
+      "smiles": "COc1ccc(CC23CN4CN(CC(C)(C4)C2=O)C3)cc1O",
+      "canonical_smiles": "COc1ccc(CC23CN4CN(CC(C)(C4)C2=O)C3)cc1O",
+      "consensus_rank": 17,
+      "consensus_score": 0.41358024691358025,
+      "methods": {
+        "weighted_sum": {
+          "rank": 16.0,
+          "native_score": 0.6754121623034349
+        },
+        "topsis": {
+          "rank": 15.0,
+          "native_score": 0.5302496459014816
+        },
+        "vikor": {
+          "rank": 19.0,
+          "native_score": 0.642725763830226
+        },
+        "promethee_ii": {
+          "rank": 16.0,
+          "native_score": -0.03920337967694195
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 6.0,
+      "scenario_rank_max": 22.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.04357142857142857
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.5465488195419311,
+        "AMES": 0.27282270342111586,
+        "DILI": 0.032405101135373114
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.5465488195419311,
+        "admet.AMES": 0.27282270342111586,
+        "admet.DILI": 0.032405101135373114,
+        "structure.sascore": 4.833841279154673,
+        "repo.logs": -2.416,
+        "admet.Solubility_AqSolDB": -2.4158824977155695
+      },
+      "structural_complete": false,
+      "flags": [
+        "unspecified_potential_stereochemistry: chemical identity review",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.05038346449534098,
+        "admet.AMES": 0.08079747739765378,
+        "admet.DILI": 0.10751054431829188,
+        "structure.sascore": 0.19133921188316028,
+        "repo.logs": 0.12268938755279538,
+        "admet.Solubility_AqSolDB": 0.12269207665619267
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank29",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank37",
+      "smiles": "O=C(NCc1ccco1)c1cccc(OC(F)(F)F)c1",
+      "canonical_smiles": "O=C(NCc1ccco1)c1cccc(OC(F)(F)F)c1",
+      "consensus_rank": 18,
+      "consensus_score": 0.4012345679012346,
+      "methods": {
+        "weighted_sum": {
+          "rank": 18.0,
+          "native_score": 0.6431413403885113
+        },
+        "topsis": {
+          "rank": 17.0,
+          "native_score": 0.5130221524645533
+        },
+        "vikor": {
+          "rank": 15.0,
+          "native_score": 0.43775577957031364
+        },
+        "promethee_ii": {
+          "rank": 19.0,
+          "native_score": -0.14115607355301
+        }
+      },
+      "pareto_layer": 4,
+      "scenario_rank_min": 13.0,
+      "scenario_rank_max": 28.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.2636512041091919,
+        "AMES": 0.5433010160923004,
+        "DILI": 0.7965096831321716
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.2636512041091919,
+        "admet.AMES": 0.5433010160923004,
+        "admet.DILI": 0.7965096831321716,
+        "structure.sascore": 1.9363243118749534,
+        "repo.logs": -3.71,
+        "admet.Solubility_AqSolDB": -3.5717121756245795
+      },
+      "structural_complete": false,
+      "flags": [
+        "3/75 lipophilicity/polarity context flag",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.08181653287675646,
+        "admet.AMES": 0.05074433154529995,
+        "admet.DILI": 0.022610035207536485,
+        "structure.sascore": 0.29865465511574246,
+        "repo.logs": 0.09307549695527303,
+        "admet.Solubility_AqSolDB": 0.09624028868790294
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank37",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "control:nolasiban",
+      "smiles": "CC1=CC=CC=C1C2=CC=C(C=C2)C(=O)N3C/C(=N\\OC)/C[C@H]3CO",
+      "canonical_smiles": "CO/N=C1/C[C@@H](CO)N(C(=O)c2ccc(-c3ccccc3C)cc2)C1",
+      "consensus_rank": 19,
+      "consensus_score": 0.3333333333333333,
+      "methods": {
+        "weighted_sum": {
+          "rank": 21.0,
+          "native_score": 0.6077267385561381
+        },
+        "topsis": {
+          "rank": 19.0,
+          "native_score": 0.4678111178034873
+        },
+        "vikor": {
+          "rank": 16.0,
+          "native_score": 0.49286553140542555
+        },
+        "promethee_ii": {
+          "rank": 21.0,
+          "native_score": -0.21396358192861592
+        }
+      },
+      "pareto_layer": 3,
+      "scenario_rank_min": 15.5,
+      "scenario_rank_max": 25.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.6831269204616547,
+        "AMES": 0.3733115017414093,
+        "DILI": 0.587224131822586
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.6831269204616547,
+        "admet.AMES": 0.3733115017414093,
+        "admet.DILI": 0.587224131822586,
+        "structure.sascore": 2.8172444479410714,
+        "repo.logs": -3.838,
+        "admet.Solubility_AqSolDB": -3.3703554300382224
+      },
+      "structural_complete": false,
+      "flags": [
+        "reference_only: not a new synthesis candidate",
+        "ADMET applicability unknown",
+        "No measured endpoint-matched ADMET safety labels supplied",
+        "Pharmacology role is source metadata, not a ranking feature"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.035208119948705034,
+        "admet.AMES": 0.06963205536206564,
+        "admet.DILI": 0.04586398535304599,
+        "structure.sascore": 0.26602798340958994,
+        "repo.logs": 0.09014614765350887,
+        "admet.Solubility_AqSolDB": 0.1008484468292225
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "control",
+      "display_name": "nolasiban",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "control:vasopressin",
+      "smiles": "C1C[C@H](N(C1)C(=O)[C@@H]2CSSC[C@@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N2)CC(=O)N)CCC(=O)N)CC3=CC=CC=C3)CC4=CC=C(C=C4)O)N)C(=O)N[C@@H](CCCN=C(N)N)C(=O)NCC(=O)N",
+      "canonical_smiles": "NC(=O)CC[C@@H]1NC(=O)[C@H](Cc2ccccc2)NC(=O)[C@H](Cc2ccc(O)cc2)NC(=O)[C@@H](N)CSSC[C@@H](C(=O)N2CCC[C@H]2C(=O)N[C@@H](CCCN=C(N)N)C(=O)NCC(N)=O)NC(=O)[C@H](CC(N)=O)NC1=O",
+      "consensus_rank": 20,
+      "consensus_score": 0.30246913580246915,
+      "methods": {
+        "weighted_sum": {
+          "rank": 19.0,
+          "native_score": 0.6287395383195671
+        },
+        "topsis": {
+          "rank": 20.0,
+          "native_score": 0.43550407981775435
+        },
+        "vikor": {
+          "rank": 23.0,
+          "native_score": 0.8652090900605922
+        },
+        "promethee_ii": {
+          "rank": 17.0,
+          "native_score": -0.13281357800435423
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 9.0,
+      "scenario_rank_max": 26.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.03071428571428572
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.2206711307168007,
+        "AMES": 0.29050435721874235,
+        "DILI": 0.17238449677824974
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.2206711307168007,
+        "admet.AMES": 0.29050435721874235,
+        "admet.DILI": 0.17238449677824974,
+        "structure.sascore": 6.04008666611952,
+        "repo.logs": -2.022,
+        "admet.Solubility_AqSolDB": -3.7138421742994074
+      },
+      "structural_complete": false,
+      "flags": [
+        "reference_only: not a new synthesis candidate",
+        "ADMET applicability unknown",
+        "No measured endpoint-matched ADMET safety labels supplied",
+        "Pharmacology role is source metadata, not a ranking feature",
+        "Peptide: small-molecule ADMET/ESOL/SA transferability unestablished; joint placement can reflect modality differences",
+        "Co-crystal ligand or related scaffold: not an independent docking validation"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.08659209658702215,
+        "admet.AMES": 0.07883284919791751,
+        "admet.DILI": 0.09195727813575003,
+        "structure.sascore": 0.14666345681038812,
+        "repo.logs": 0.13170629087228827,
+        "admet.Solubility_AqSolDB": 0.09298756671620097
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "control",
+      "display_name": "vasopressin",
+      "modality": "peptide"
+    },
+    {
+      "candidate_id": "control:atosiban",
+      "smiles": "CC[C@H](C)[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@@H](CSSCCC(=O)N[C@@H](C(=O)N1)CC2=CC=C(C=C2)OCC)C(=O)N3CCC[C@H]3C(=O)N[C@@H](CCCN)C(=O)NCC(=O)N)CC(=O)N)[C@@H](C)O",
+      "canonical_smiles": "CCOc1ccc(C[C@H]2NC(=O)CCSSC[C@@H](C(=O)N3CCC[C@H]3C(=O)N[C@@H](CCCN)C(=O)NCC(N)=O)NC(=O)[C@H](CC(N)=O)NC(=O)[C@H]([C@@H](C)O)NC(=O)[C@H]([C@@H](C)CC)NC2=O)cc1",
+      "consensus_rank": 21,
+      "consensus_score": 0.24074074074074073,
+      "methods": {
+        "weighted_sum": {
+          "rank": 20.0,
+          "native_score": 0.610875978782165
+        },
+        "topsis": {
+          "rank": 21.0,
+          "native_score": 0.3823012925258864
+        },
+        "vikor": {
+          "rank": 24.0,
+          "native_score": 0.8671425483152583
+        },
+        "promethee_ii": {
+          "rank": 20.0,
+          "native_score": -0.14969284277933795
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 11.0,
+      "scenario_rank_max": 25.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.17429251819849015,
+        "AMES": 0.10208317860960961,
+        "DILI": 0.4350389659404755
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.17429251819849015,
+        "admet.AMES": 0.10208317860960961,
+        "admet.DILI": 0.4350389659404755,
+        "structure.sascore": 5.901486585420213,
+        "repo.logs": -2.963,
+        "admet.Solubility_AqSolDB": -3.6424712238481605
+      },
+      "structural_complete": false,
+      "flags": [
+        "reference_only: not a new synthesis candidate",
+        "ADMET applicability unknown",
+        "No measured endpoint-matched ADMET safety labels supplied",
+        "Pharmacology role is source metadata, not a ranking feature",
+        "Peptide: small-molecule ADMET/ESOL/SA transferability unestablished; joint placement can reflect modality differences",
+        "Co-crystal ligand or related scaffold: not an independent docking validation"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.09174527575572332,
+        "admet.AMES": 0.09976853571004338,
+        "admet.DILI": 0.06277344822883606,
+        "structure.sascore": 0.15179679313258468,
+        "repo.logs": 0.11017099639603747,
+        "admet.Solubility_AqSolDB": 0.09462092955894008
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "control",
+      "display_name": "atosiban",
+      "modality": "peptide"
+    },
+    {
+      "candidate_id": "control:epelsiban",
+      "smiles": "CC[C@H](C)[C@@H]1C(=O)N[C@@H](C(=O)N1[C@H](C2=C(N=C(C=C2)C)C)C(=O)N3CCOCC3)C4CC5=CC=CC=C5C4",
+      "canonical_smiles": "CC[C@H](C)[C@@H]1C(=O)N[C@H](C2Cc3ccccc3C2)C(=O)N1[C@@H](C(=O)N1CCOCC1)c1ccc(C)nc1C",
+      "consensus_rank": 22,
+      "consensus_score": 0.19753086419753085,
+      "methods": {
+        "weighted_sum": {
+          "rank": 24.0,
+          "native_score": 0.5737550999288067
+        },
+        "topsis": {
+          "rank": 24.0,
+          "native_score": 0.36858873843065226
+        },
+        "vikor": {
+          "rank": 20.0,
+          "native_score": 0.6823094184054165
+        },
+        "promethee_ii": {
+          "rank": 24.0,
+          "native_score": -0.3276215974037837
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 18.0,
+      "scenario_rank_max": 27.5,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.5849912941455842,
+        "AMES": 0.14855576157569886,
+        "DILI": 0.7276927351951599
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.5849912941455842,
+        "admet.AMES": 0.14855576157569886,
+        "admet.DILI": 0.7276927351951599,
+        "structure.sascore": 4.094057770158695,
+        "repo.logs": -4.629,
+        "admet.Solubility_AqSolDB": -2.8831040762429874
+      },
+      "structural_complete": false,
+      "flags": [
+        "reference_only: not a new synthesis candidate",
+        "ADMET applicability unknown",
+        "No measured endpoint-matched ADMET safety labels supplied",
+        "Pharmacology role is source metadata, not a ranking feature",
+        "Co-crystal ligand or related scaffold: not an independent docking validation"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.04611207842826843,
+        "admet.AMES": 0.0946049153804779,
+        "admet.DILI": 0.030256362756093346,
+        "structure.sascore": 0.2187386011052335,
+        "repo.logs": 0.07204368439026299,
+        "admet.Solubility_AqSolDB": 0.11199945786847038
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "control",
+      "display_name": "epelsiban",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "control:oxytocin",
+      "smiles": "CC[C@H](C)[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@@H](CSSC[C@@H](C(=O)N[C@H](C(=O)N1)CC2=CC=C(C=C2)O)N)C(=O)N3CCC[C@H]3C(=O)N[C@@H](CC(C)C)C(=O)NCC(=O)N)CC(=O)N)CCC(=O)N",
+      "canonical_smiles": "CC[C@H](C)[C@@H]1NC(=O)[C@H](Cc2ccc(O)cc2)NC(=O)[C@@H](N)CSSC[C@@H](C(=O)N2CCC[C@H]2C(=O)N[C@@H](CC(C)C)C(=O)NCC(N)=O)NC(=O)[C@H](CC(N)=O)NC(=O)[C@H](CCC(N)=O)NC1=O",
+      "consensus_rank": 23,
+      "consensus_score": 0.1728395061728395,
+      "methods": {
+        "weighted_sum": {
+          "rank": 22.0,
+          "native_score": 0.5931686252480262
+        },
+        "topsis": {
+          "rank": 22.0,
+          "native_score": 0.37899162367365596
+        },
+        "vikor": {
+          "rank": 26.0,
+          "native_score": 0.9080947471185821
+        },
+        "promethee_ii": {
+          "rank": 22.0,
+          "native_score": -0.2316754279215386
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 14.0,
+      "scenario_rank_max": 28.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.13288577944040297,
+        "AMES": 0.25065145194530486,
+        "DILI": 0.32097594141960145
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.13288577944040297,
+        "admet.AMES": 0.25065145194530486,
+        "admet.DILI": 0.32097594141960145,
+        "structure.sascore": 5.965801396485568,
+        "repo.logs": -2.754,
+        "admet.Solubility_AqSolDB": -4.554629406355199
+      },
+      "structural_complete": false,
+      "flags": [
+        "reference_only: not a new synthesis candidate",
+        "ADMET applicability unknown",
+        "No measured endpoint-matched ADMET safety labels supplied",
+        "Pharmacology role is source metadata, not a ranking feature",
+        "Peptide: small-molecule ADMET/ESOL/SA transferability unestablished; joint placement can reflect modality differences",
+        "Co-crystal ligand or related scaffold: not an independent docking validation"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.09634602450662189,
+        "admet.AMES": 0.08326094978385501,
+        "admet.DILI": 0.07544711762004429,
+        "structure.sascore": 0.1494147630931271,
+        "repo.logs": 0.11495407455282432,
+        "admet.Solubility_AqSolDB": 0.07374569569155351
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "control",
+      "display_name": "oxytocin",
+      "modality": "peptide"
+    },
+    {
+      "candidate_id": "control:carbetocin",
+      "smiles": "CC[C@H](C)[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@@H](CSCCCC(=O)N[C@H](C(=O)N1)CC2=CC=C(C=C2)OC)C(=O)N3CCC[C@H]3C(=O)N[C@@H](CC(C)C)C(=O)NCC(=O)N)CC(=O)N)CCC(=O)N",
+      "canonical_smiles": "CC[C@H](C)[C@@H]1NC(=O)[C@H](Cc2ccc(OC)cc2)NC(=O)CCCSC[C@@H](C(=O)N2CCC[C@H]2C(=O)N[C@@H](CC(C)C)C(=O)NCC(N)=O)NC(=O)[C@H](CC(N)=O)NC(=O)[C@H](CCC(N)=O)NC1=O",
+      "consensus_rank": 24,
+      "consensus_score": 0.13580246913580252,
+      "methods": {
+        "weighted_sum": {
+          "rank": 23.0,
+          "native_score": 0.5759155827995971
+        },
+        "topsis": {
+          "rank": 27.0,
+          "native_score": 0.33233718688902353
+        },
+        "vikor": {
+          "rank": 25.0,
+          "native_score": 0.9018474628617807
+        },
+        "promethee_ii": {
+          "rank": 23.0,
+          "native_score": -0.2809813779334832
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 18.0,
+      "scenario_rank_max": 28.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.16920726746320724,
+        "AMES": 0.14601146578788757,
+        "DILI": 0.5467514097690582
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.16920726746320724,
+        "admet.AMES": 0.14601146578788757,
+        "admet.DILI": 0.5467514097690582,
+        "structure.sascore": 5.790103064464948,
+        "repo.logs": -3.267,
+        "admet.Solubility_AqSolDB": -4.315390426515193
+      },
+      "structural_complete": false,
+      "flags": [
+        "reference_only: not a new synthesis candidate",
+        "ADMET applicability unknown",
+        "No measured endpoint-matched ADMET safety labels supplied",
+        "Pharmacology role is source metadata, not a ranking feature",
+        "Peptide: small-molecule ADMET/ESOL/SA transferability unestablished; joint placement can reflect modality differences",
+        "Co-crystal ligand or related scaffold: not an independent docking validation"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.0923103036151992,
+        "admet.AMES": 0.09488761491245692,
+        "admet.DILI": 0.050360954470104635,
+        "structure.sascore": 0.15592210872352044,
+        "repo.logs": 0.10321379180434753,
+        "admet.Solubility_AqSolDB": 0.07922080927396832
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "control",
+      "display_name": "carbetocin",
+      "modality": "peptide"
+    },
+    {
+      "candidate_id": "rank21",
+      "smiles": "O=C(NCc1ccccc1)C1C2CC3CC1CC(C(F)(F)F)(C3)C2",
+      "canonical_smiles": "O=C(NCc1ccccc1)C1C2CC3CC1CC(C(F)(F)F)(C3)C2",
+      "consensus_rank": 25,
+      "consensus_score": 0.12345679012345681,
+      "methods": {
+        "weighted_sum": {
+          "rank": 27.0,
+          "native_score": 0.5357768410328985
+        },
+        "topsis": {
+          "rank": 23.0,
+          "native_score": 0.3716961462348869
+        },
+        "vikor": {
+          "rank": 22.0,
+          "native_score": 0.8091831603170838
+        },
+        "promethee_ii": {
+          "rank": 27.0,
+          "native_score": -0.44937154023488046
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 13.5,
+      "scenario_rank_max": 28.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.701107132434845,
+        "AMES": 0.2792237177491188,
+        "DILI": 0.15966193452477456
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.701107132434845,
+        "admet.AMES": 0.2792237177491188,
+        "admet.DILI": 0.15966193452477456,
+        "structure.sascore": 4.521149660420057,
+        "repo.logs": -4.633,
+        "admet.Solubility_AqSolDB": -5.407082395702527
+      },
+      "structural_complete": false,
+      "flags": [
+        "unspecified_potential_stereochemistry: chemical identity review",
+        "3/75 lipophilicity/polarity context flag",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.033210318618350554,
+        "admet.AMES": 0.08008625358343124,
+        "admet.DILI": 0.09337089616391393,
+        "structure.sascore": 0.20292038294740533,
+        "repo.logs": 0.07195214222458285,
+        "admet.Solubility_AqSolDB": 0.05423684749521453
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank21",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank08",
+      "smiles": "CC1(C)CC(NC(=O)c2noc(-c3ccccc3)n2)(C(F)(F)F)CC(C)(C)N1",
+      "canonical_smiles": "CC1(C)CC(NC(=O)c2noc(-c3ccccc3)n2)(C(F)(F)F)CC(C)(C)N1",
+      "consensus_rank": 26,
+      "consensus_score": 0.10493827160493828,
+      "methods": {
+        "weighted_sum": {
+          "rank": 28.0,
+          "native_score": 0.5261228562328666
+        },
+        "topsis": {
+          "rank": 25.0,
+          "native_score": 0.36263280423417155
+        },
+        "vikor": {
+          "rank": 21.0,
+          "native_score": 0.7008154004900322
+        },
+        "promethee_ii": {
+          "rank": 28.0,
+          "native_score": -0.4762562063144981
+        }
+      },
+      "pareto_layer": 4,
+      "scenario_rank_min": 18.0,
+      "scenario_rank_max": 28.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.7731171488761902,
+        "AMES": 0.41777955293655394,
+        "DILI": 0.6744887411594391
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.7731171488761902,
+        "admet.AMES": 0.41777955293655394,
+        "admet.DILI": 0.6744887411594391,
+        "structure.sascore": 3.1687585568084113,
+        "repo.logs": -4.727,
+        "admet.Solubility_AqSolDB": -4.401736682894465
+      },
+      "structural_complete": true,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.02520920568042331,
+        "admet.AMES": 0.06469116078482733,
+        "admet.DILI": 0.036167917648951206,
+        "structure.sascore": 0.2530089423404292,
+        "repo.logs": 0.06980090133109977,
+        "admet.Solubility_AqSolDB": 0.07724472844713573
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank08",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "rank02",
+      "smiles": "COC(=O)c1ccc(OCC(=O)OCC2(C)CC(CC34CN5CN(CC(C)(C5)C3=O)C4)CCO2)cc1",
+      "canonical_smiles": "COC(=O)c1ccc(OCC(=O)OCC2(C)CC(CC34CN5CN(CC(C)(C5)C3=O)C4)CCO2)cc1",
+      "consensus_rank": 27,
+      "consensus_score": 0.06172839506172841,
+      "methods": {
+        "weighted_sum": {
+          "rank": 26.0,
+          "native_score": 0.54462453510341
+        },
+        "topsis": {
+          "rank": 26.0,
+          "native_score": 0.3498347948026344
+        },
+        "vikor": {
+          "rank": 27.0,
+          "native_score": 0.9150627331547299
+        },
+        "promethee_ii": {
+          "rank": 26.0,
+          "native_score": -0.38224898448707917
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 20.0,
+      "scenario_rank_max": 28.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.7282485604286194,
+        "AMES": 0.29739340096712114,
+        "DILI": 0.25858078598976136
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.7282485604286194,
+        "admet.AMES": 0.29739340096712114,
+        "admet.DILI": 0.25858078598976136,
+        "structure.sascore": 5.481971782104224,
+        "repo.logs": -3.884,
+        "admet.Solubility_AqSolDB": -3.5142724915269907
+      },
+      "structural_complete": true,
+      "flags": [
+        "unspecified_potential_stereochemistry: chemical identity review",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.030194604396820063,
+        "admet.AMES": 0.07806739989254209,
+        "admet.DILI": 0.0823799126678043,
+        "structure.sascore": 0.1673343784405843,
+        "repo.logs": 0.08909341274818736,
+        "admet.Solubility_AqSolDB": 0.09755482695747189
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank02",
+      "modality": "small_molecule"
+    },
+    {
+      "candidate_id": "control:barusiban",
+      "smiles": "CC[C@H](C)[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@@H](CCSCCC(=O)N[C@@H](C(=O)N1)CC2=CNC3=CC=CC=C32)C(=O)N(C)[C@@H](CCCN)CO)CC(=O)N)[C@H](C)CC",
+      "canonical_smiles": "CC[C@@H](C)[C@@H]1NC(=O)[C@H]([C@@H](C)CC)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)CCSCC[C@@H](C(=O)N(C)[C@H](CO)CCCN)NC(=O)[C@H](CC(N)=O)NC1=O",
+      "consensus_rank": 28,
+      "consensus_score": 0.05555555555555557,
+      "methods": {
+        "weighted_sum": {
+          "rank": 25.0,
+          "native_score": 0.5526634209283098
+        },
+        "topsis": {
+          "rank": 28.0,
+          "native_score": 0.3099351597597681
+        },
+        "vikor": {
+          "rank": 28.0,
+          "native_score": 0.9241304849748704
+        },
+        "promethee_ii": {
+          "rank": 25.0,
+          "native_score": -0.37605218160055087
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 21.0,
+      "scenario_rank_max": 28.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.4164568305015564,
+        "AMES": 0.11297679729759694,
+        "DILI": 0.6521755933761597
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.4164568305015564,
+        "admet.AMES": 0.11297679729759694,
+        "admet.DILI": 0.6521755933761597,
+        "structure.sascore": 5.68543551202265,
+        "repo.logs": -4.295,
+        "admet.Solubility_AqSolDB": -2.920926942573268
+      },
+      "structural_complete": false,
+      "flags": [
+        "reference_only: not a new synthesis candidate",
+        "ADMET applicability unknown",
+        "No measured endpoint-matched ADMET safety labels supplied",
+        "Pharmacology role is source metadata, not a ranking feature",
+        "Peptide: small-molecule ADMET/ESOL/SA transferability unestablished; joint placement can reflect modality differences"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.06483812994427152,
+        "admet.AMES": 0.09855813363360033,
+        "admet.DILI": 0.03864715629153781,
+        "structure.sascore": 0.15979868473990183,
+        "repo.logs": 0.07968745522455391,
+        "admet.Solubility_AqSolDB": 0.11113386109444437
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "control",
+      "display_name": "barusiban",
+      "modality": "peptide"
+    }
+  ],
+  "all_molecules_sorted": [
+    {
+      "candidate_id": "rank41",
+      "smiles": "O=C(NCC1CC1)c1ccccc1",
+      "canonical_smiles": "O=C(NCC1CC1)c1ccccc1",
+      "consensus_rank": 1,
+      "consensus_score": 1.0,
+      "methods": {
+        "weighted_sum": {
+          "rank": 1.0,
+          "native_score": 0.8689965169632085
+        },
+        "topsis": {
+          "rank": 1.0,
+          "native_score": 0.8457437172149871
+        },
+        "vikor": {
+          "rank": 1.0,
+          "native_score": 0.0
+        },
+        "promethee_ii": {
+          "rank": 1.0,
+          "native_score": 0.5394297399460638
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 1.0,
+      "scenario_rank_max": 4.0,
+      "balanced_top_k_support": {
+        "3": 0.9667857142857142,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.07666185274720191,
+        "AMES": 0.10114419534802437,
+        "DILI": 0.17898601591587066
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.07666185274720191,
+        "admet.AMES": 0.10114419534802437,
+        "admet.DILI": 0.17898601591587066,
+        "structure.sascore": 1.3747798747489508,
+        "repo.logs": -2.221,
+        "admet.Solubility_AqSolDB": -2.1532710886143187
+      },
+      "structural_complete": false,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.10259312747253312,
+        "admet.AMES": 0.09987286718355284,
+        "admet.DILI": 0.0912237760093477,
+        "structure.sascore": 0.3194525972315203,
+        "repo.logs": 0.12715206812970176,
+        "admet.Solubility_AqSolDB": 0.1287020809365525
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank41",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank46",
+      "smiles": "COc1ccc(C(=O)N2CCCC2)cc1OC",
+      "canonical_smiles": "COc1ccc(C(=O)N2CCCC2)cc1OC",
+      "consensus_rank": 2,
+      "consensus_score": 0.9629629629629629,
+      "methods": {
+        "weighted_sum": {
+          "rank": 2.0,
+          "native_score": 0.8335986366199808
+        },
+        "topsis": {
+          "rank": 2.0,
+          "native_score": 0.7714611679996581
+        },
+        "vikor": {
+          "rank": 2.0,
+          "native_score": 0.06188793108501554
+        },
+        "promethee_ii": {
+          "rank": 2.0,
+          "native_score": 0.47031802249522736
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 1.0,
+      "scenario_rank_max": 4.0,
+      "balanced_top_k_support": {
+        "3": 0.9824999999999999,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.13323169499635695,
+        "AMES": 0.1711634501814842,
+        "DILI": 0.41563465297222135
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.13323169499635695,
+        "admet.AMES": 0.1711634501814842,
+        "admet.DILI": 0.41563465297222135,
+        "structure.sascore": 1.5047021587636316,
+        "repo.logs": -2.584,
+        "admet.Solubility_AqSolDB": -1.363197760523066
+      },
+      "structural_complete": false,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.09630758944484921,
+        "admet.AMES": 0.09209294997983508,
+        "admet.DILI": 0.06492948300308651,
+        "structure.sascore": 0.31464066078653213,
+        "repo.logs": 0.11884461659422987,
+        "admet.Solubility_AqSolDB": 0.14678333681144795
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank46",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank16",
+      "smiles": "COc1ccccc1OCC(=O)N1CCOCC1",
+      "canonical_smiles": "COc1ccccc1OCC(=O)N1CCOCC1",
+      "consensus_rank": 3,
+      "consensus_score": 0.9259259259259259,
+      "methods": {
+        "weighted_sum": {
+          "rank": 3.0,
+          "native_score": 0.8288629881698901
+        },
+        "topsis": {
+          "rank": 3.0,
+          "native_score": 0.7476639502606302
+        },
+        "vikor": {
+          "rank": 3.0,
+          "native_score": 0.09203494755171135
+        },
+        "promethee_ii": {
+          "rank": 3.0,
+          "native_score": 0.4312105162776216
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 1.0,
+      "scenario_rank_max": 7.0,
+      "balanced_top_k_support": {
+        "3": 0.796360544217687,
+        "5": 0.9967857142857143,
+        "10": 1.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.07346936902031302,
+        "AMES": 0.36761474013328554,
+        "DILI": 0.48206758201122285
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.07346936902031302,
+        "admet.AMES": 0.36761474013328554,
+        "admet.DILI": 0.48206758201122285,
+        "structure.sascore": 1.6792793313173604,
+        "repo.logs": -1.968,
+        "admet.Solubility_AqSolDB": -0.9174237988113843
+      },
+      "structural_complete": true,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.10294784788663189,
+        "admet.AMES": 0.07026502887407939,
+        "admet.DILI": 0.05754804644319746,
+        "structure.sascore": 0.30817483958083847,
+        "repo.logs": 0.13294211010897003,
+        "admet.Solubility_AqSolDB": 0.1569851152761727
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank16",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank17",
+      "smiles": "COc1ccc(C(=O)N2CCOCC2)cc1OC",
+      "canonical_smiles": "COc1ccc(C(=O)N2CCOCC2)cc1OC",
+      "consensus_rank": 4,
+      "consensus_score": 0.8888888888888888,
+      "methods": {
+        "weighted_sum": {
+          "rank": 4.0,
+          "native_score": 0.8284362953650585
+        },
+        "topsis": {
+          "rank": 4.0,
+          "native_score": 0.7200590145534244
+        },
+        "vikor": {
+          "rank": 4.0,
+          "native_score": 0.10872708512491269
+        },
+        "promethee_ii": {
+          "rank": 4.0,
+          "native_score": 0.4293317807647498
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 1.0,
+      "scenario_rank_max": 7.0,
+      "balanced_top_k_support": {
+        "3": 0.21165532879818594,
+        "5": 0.9707142857142858,
+        "10": 1.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.0751407727599144,
+        "AMES": 0.26351592093706133,
+        "DILI": 0.5811212480068206
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.0751407727599144,
+        "admet.AMES": 0.26351592093706133,
+        "admet.DILI": 0.5811212480068206,
+        "structure.sascore": 1.6375873716932716,
+        "repo.logs": -2.188,
+        "admet.Solubility_AqSolDB": -0.7999208499297521
+      },
+      "structural_complete": true,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.10276213636000951,
+        "admet.AMES": 0.08183156434032651,
+        "admet.DILI": 0.046542083554797706,
+        "structure.sascore": 0.3097189862335825,
+        "repo.logs": 0.12790729099656284,
+        "admet.Solubility_AqSolDB": 0.15967423387977928
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank17",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank10",
+      "smiles": "COc1ccc(C(=O)NC2CCCC2)cc1OC",
+      "canonical_smiles": "COc1ccc(C(=O)NC2CCCC2)cc1OC",
+      "consensus_rank": 5,
+      "consensus_score": 0.8518518518518519,
+      "methods": {
+        "weighted_sum": {
+          "rank": 5.0,
+          "native_score": 0.7625716391285232
+        },
+        "topsis": {
+          "rank": 5.0,
+          "native_score": 0.6424141667238685
+        },
+        "vikor": {
+          "rank": 5.0,
+          "native_score": 0.2096157582041448
+        },
+        "promethee_ii": {
+          "rank": 5.0,
+          "native_score": 0.22275620216712327
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 4.0,
+      "scenario_rank_max": 12.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.793469387755102,
+        "10": 0.9714285714285714
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.0960476629436016,
+        "AMES": 0.24317073523998262,
+        "DILI": 0.614302909374237
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.0960476629436016,
+        "admet.AMES": 0.24317073523998262,
+        "admet.DILI": 0.614302909374237,
+        "structure.sascore": 1.5661656522362577,
+        "repo.logs": -2.865,
+        "admet.Solubility_AqSolDB": -2.9526831458724785
+      },
+      "structural_complete": true,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.10043914856182204,
+        "admet.AMES": 0.08409214052889082,
+        "admet.DILI": 0.042855232291751436,
+        "structure.sascore": 0.3123642351023608,
+        "repo.logs": 0.11241377945520067,
+        "admet.Solubility_AqSolDB": 0.11040710318849734
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank10",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank03",
+      "smiles": "CNC(=O)c1c(C(F)(F)F)ccc(OC)c1OC",
+      "canonical_smiles": "CNC(=O)c1c(C(F)(F)F)ccc(OC)c1OC",
+      "consensus_rank": 6,
+      "consensus_score": 0.8024691358024691,
+      "methods": {
+        "weighted_sum": {
+          "rank": 8.0,
+          "native_score": 0.739113608551791
+        },
+        "topsis": {
+          "rank": 6.0,
+          "native_score": 0.6378048885440972
+        },
+        "vikor": {
+          "rank": 6.0,
+          "native_score": 0.23407661271467373
+        },
+        "promethee_ii": {
+          "rank": 6.0,
+          "native_score": 0.20119499957799206
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 5.0,
+      "scenario_rank_max": 12.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.14048563869992442,
+        "10": 0.9225680272108844
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.30241199135780333,
+        "AMES": 0.27746317237615586,
+        "DILI": 0.5719612956047058
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.30241199135780333,
+        "admet.AMES": 0.27746317237615586,
+        "admet.DILI": 0.5719612956047058,
+        "structure.sascore": 2.179309043013191,
+        "repo.logs": -2.832,
+        "admet.Solubility_AqSolDB": -2.0555762119638463
+      },
+      "structural_complete": true,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.07750977873802184,
+        "admet.AMES": 0.08028186973598268,
+        "admet.DILI": 0.04755985604392158,
+        "structure.sascore": 0.28965522062914106,
+        "repo.logs": 0.11316900232206178,
+        "admet.Solubility_AqSolDB": 0.13093788108266186
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank03",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank25",
+      "smiles": "COc1ccc(C(=O)NC2CCCCC2)cc1OC",
+      "canonical_smiles": "COc1ccc(C(=O)NC2CCCCC2)cc1OC",
+      "consensus_rank": 7,
+      "consensus_score": 0.7716049382716049,
+      "methods": {
+        "weighted_sum": {
+          "rank": 7.0,
+          "native_score": 0.7464168194180172
+        },
+        "topsis": {
+          "rank": 8.0,
+          "native_score": 0.617240080017338
+        },
+        "vikor": {
+          "rank": 7.0,
+          "native_score": 0.2461547225248309
+        },
+        "promethee_ii": {
+          "rank": 7.0,
+          "native_score": 0.18707234246820242
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 3.0,
+      "scenario_rank_max": 14.0,
+      "balanced_top_k_support": {
+        "3": 0.028571428571428574,
+        "5": 0.03321428571428572,
+        "10": 0.9567857142857142
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.13540993332862855,
+        "AMES": 0.17896800339221955,
+        "DILI": 0.6218066692352295
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.13540993332862855,
+        "admet.AMES": 0.17896800339221955,
+        "admet.DILI": 0.6218066692352295,
+        "structure.sascore": 1.593589969165544,
+        "repo.logs": -3.185,
+        "admet.Solubility_AqSolDB": -3.37836812371242
+      },
+      "structural_complete": false,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.09606556296348571,
+        "admet.AMES": 0.09122577740086449,
+        "admet.DILI": 0.042021481196085606,
+        "structure.sascore": 0.3113485196605354,
+        "repo.logs": 0.10509040620079024,
+        "admet.Solubility_AqSolDB": 0.10066507199625563
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank25",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank09",
+      "smiles": "COc1ccccc1CNC(=O)c1c(Cl)cnn1C",
+      "canonical_smiles": "COc1ccccc1CNC(=O)c1c(Cl)cnn1C",
+      "consensus_rank": 8,
+      "consensus_score": 0.7037037037037037,
+      "methods": {
+        "weighted_sum": {
+          "rank": 9.0,
+          "native_score": 0.7301233763775229
+        },
+        "topsis": {
+          "rank": 11.0,
+          "native_score": 0.589843352474885
+        },
+        "vikor": {
+          "rank": 8.0,
+          "native_score": 0.28561976924885035
+        },
+        "promethee_ii": {
+          "rank": 9.0,
+          "native_score": 0.16224270147283737
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 6.0,
+      "scenario_rank_max": 18.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.9382142857142857
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.10503690093755721,
+        "AMES": 0.2505519390106201,
+        "DILI": 0.7310930371284485
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.10503690093755721,
+        "admet.AMES": 0.2505519390106201,
+        "admet.DILI": 0.7310930371284485,
+        "structure.sascore": 2.0070829057886694,
+        "repo.logs": -3.006,
+        "admet.Solubility_AqSolDB": -2.8694652730775028
+      },
+      "structural_complete": true,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.09944034434027141,
+        "admet.AMES": 0.08327200677659775,
+        "admet.DILI": 0.029878551430172384,
+        "structure.sascore": 0.2960339664522715,
+        "repo.logs": 0.10918691811497608,
+        "admet.Solubility_AqSolDB": 0.11231158926323373
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank09",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank01",
+      "smiles": "O=C(CC1CC(O)C2OCOCC2O1)NCc1ccco1",
+      "canonical_smiles": "O=C(CC1CC(O)C2OCOCC2O1)NCc1ccco1",
+      "consensus_rank": 9,
+      "consensus_score": 0.6851851851851851,
+      "methods": {
+        "weighted_sum": {
+          "rank": 6.0,
+          "native_score": 0.7471612047296065
+        },
+        "topsis": {
+          "rank": 7.0,
+          "native_score": 0.6187511810638961
+        },
+        "vikor": {
+          "rank": 14.0,
+          "native_score": 0.41915762175698146
+        },
+        "promethee_ii": {
+          "rank": 8.0,
+          "native_score": 0.17925837325379718
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 4.0,
+      "scenario_rank_max": 18.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.05892857142857143,
+        "10": 0.7171088435374149
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.0538430041866377,
+        "AMES": 0.4551261246204376,
+        "DILI": 0.386946339905262
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.0538430041866377,
+        "admet.AMES": 0.4551261246204376,
+        "admet.DILI": 0.386946339905262,
+        "structure.sascore": 3.8659738408116757,
+        "repo.logs": -1.707,
+        "admet.Solubility_AqSolDB": -1.3418171297355441
+      },
+      "structural_complete": true,
+      "flags": [
+        "unspecified_potential_stereochemistry: chemical identity review",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.10512855509037358,
+        "admet.AMES": 0.060541541708840255,
+        "admet.DILI": 0.06811707334385977,
+        "structure.sascore": 0.22718615404401202,
+        "repo.logs": 0.13891523641959858,
+        "admet.Solubility_AqSolDB": 0.1472726441229222
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank01",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank15",
+      "smiles": "COc1ccc(C(=O)NCc2ccco2)cc1OC",
+      "canonical_smiles": "COc1ccc(C(=O)NCc2ccco2)cc1OC",
+      "consensus_rank": 10,
+      "consensus_score": 0.6728395061728395,
+      "methods": {
+        "weighted_sum": {
+          "rank": 10.0,
+          "native_score": 0.7277261535653674
+        },
+        "topsis": {
+          "rank": 9.0,
+          "native_score": 0.5942892996697274
+        },
+        "vikor": {
+          "rank": 9.0,
+          "native_score": 0.2870465553439622
+        },
+        "promethee_ii": {
+          "rank": 11.0,
+          "native_score": 0.1202634374124335
+        }
+      },
+      "pareto_layer": 3,
+      "scenario_rank_min": 6.0,
+      "scenario_rank_max": 18.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.8949999999999999
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.12400743365287781,
+        "AMES": 0.32665143311023714,
+        "DILI": 0.7240359663963318
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.12400743365287781,
+        "admet.AMES": 0.32665143311023714,
+        "admet.DILI": 0.7240359663963318,
+        "structure.sascore": 1.6715104819860578,
+        "repo.logs": -2.961,
+        "admet.Solubility_AqSolDB": -3.134980648527085
+      },
+      "structural_complete": true,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.09733250737190247,
+        "admet.AMES": 0.07481650743219587,
+        "admet.DILI": 0.03066267040040757,
+        "structure.sascore": 0.3084625747412571,
+        "repo.logs": 0.11021676747887756,
+        "admet.Solubility_AqSolDB": 0.10623512614072679
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank15",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank11",
+      "smiles": "COc1ccc(CNC(=O)c2ccco2)cc1OC",
+      "canonical_smiles": "COc1ccc(CNC(=O)c2ccco2)cc1OC",
+      "consensus_rank": 11,
+      "consensus_score": 0.6296296296296295,
+      "methods": {
+        "weighted_sum": {
+          "rank": 12.0,
+          "native_score": 0.7216569664141984
+        },
+        "topsis": {
+          "rank": 10.0,
+          "native_score": 0.5917146468239882
+        },
+        "vikor": {
+          "rank": 10.0,
+          "native_score": 0.29448889464731776
+        },
+        "promethee_ii": {
+          "rank": 12.0,
+          "native_score": 0.10355653770281206
+        }
+      },
+      "pareto_layer": 3,
+      "scenario_rank_min": 7.0,
+      "scenario_rank_max": 20.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.2933012093726379
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.15536969229578973,
+        "AMES": 0.3515670418739319,
+        "DILI": 0.7171263694763184
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.15536969229578973,
+        "admet.AMES": 0.3515670418739319,
+        "admet.DILI": 0.7171263694763184,
+        "structure.sascore": 1.7018515076270795,
+        "repo.logs": -2.961,
+        "admet.Solubility_AqSolDB": -3.1113885509345893
+      },
+      "structural_complete": true,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.09384781196713447,
+        "admet.AMES": 0.07204810645845201,
+        "admet.DILI": 0.03143040339152018,
+        "structure.sascore": 0.30733883305084886,
+        "repo.logs": 0.11021676747887756,
+        "admet.Solubility_AqSolDB": 0.1067750440673653
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank11",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank31",
+      "smiles": "O=C(NCc1ccco1)c1cccc(C(F)(F)F)c1",
+      "canonical_smiles": "O=C(NCc1ccco1)c1cccc(C(F)(F)F)c1",
+      "consensus_rank": 12,
+      "consensus_score": 0.5679012345679012,
+      "methods": {
+        "weighted_sum": {
+          "rank": 13.0,
+          "native_score": 0.7065740940534193
+        },
+        "topsis": {
+          "rank": 13.0,
+          "native_score": 0.5794060003259757
+        },
+        "vikor": {
+          "rank": 11.0,
+          "native_score": 0.3415516231042237
+        },
+        "promethee_ii": {
+          "rank": 14.0,
+          "native_score": 0.0529831794811352
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 7.0,
+      "scenario_rank_max": 19.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.08290816326530612
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.3320877343416214,
+        "AMES": 0.18593783155083657,
+        "DILI": 0.6511801362037659
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.3320877343416214,
+        "admet.AMES": 0.18593783155083657,
+        "admet.DILI": 0.6511801362037659,
+        "structure.sascore": 1.831923834671107,
+        "repo.logs": -3.773,
+        "admet.Solubility_AqSolDB": -3.014278590245755
+      },
+      "structural_complete": false,
+      "flags": [
+        "3/75 lipophilicity/polarity context flag",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.07421247396204206,
+        "admet.AMES": 0.09045135204990705,
+        "admet.DILI": 0.03875776264402601,
+        "structure.sascore": 0.3025213394566256,
+        "repo.logs": 0.09163370784581099,
+        "admet.Solubility_AqSolDB": 0.10899745809500738
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank31",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank23",
+      "smiles": "O=C(NCc1cccc(C(F)(F)F)c1)c1ccco1",
+      "canonical_smiles": "O=C(NCc1cccc(C(F)(F)F)c1)c1ccco1",
+      "consensus_rank": 13,
+      "consensus_score": 0.537037037037037,
+      "methods": {
+        "weighted_sum": {
+          "rank": 15.0,
+          "native_score": 0.6957517057894629
+        },
+        "topsis": {
+          "rank": 12.0,
+          "native_score": 0.5804380517687785
+        },
+        "vikor": {
+          "rank": 12.0,
+          "native_score": 0.3560018488005944
+        },
+        "promethee_ii": {
+          "rank": 15.0,
+          "native_score": 0.04064354011473593
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 7.0,
+      "scenario_rank_max": 20.5,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.045
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.4722647488117218,
+        "AMES": 0.20020596086978912,
+        "DILI": 0.5625909745693207
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.4722647488117218,
+        "admet.AMES": 0.20020596086978912,
+        "admet.DILI": 0.5625909745693207,
+        "structure.sascore": 1.8503784065143574,
+        "repo.logs": -3.773,
+        "admet.Solubility_AqSolDB": -3.137568408948209
+      },
+      "structural_complete": false,
+      "flags": [
+        "3/75 lipophilicity/polarity context flag",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.058637250132030916,
+        "admet.AMES": 0.0888660043478012,
+        "admet.DILI": 0.048601002825631026,
+        "structure.sascore": 0.30183783679576454,
+        "repo.logs": 0.09163370784581099,
+        "admet.Solubility_AqSolDB": 0.10617590384242404
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank23",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank43",
+      "smiles": "Cc1ncncc1CC(=O)C1C2CC3CC(C2)CC1(O)C3",
+      "canonical_smiles": "Cc1ncncc1CC(=O)C1C2CC3CC(C2)CC1(O)C3",
+      "consensus_rank": 13,
+      "consensus_score": 0.537037037037037,
+      "methods": {
+        "weighted_sum": {
+          "rank": 11.0,
+          "native_score": 0.7276945839027439
+        },
+        "topsis": {
+          "rank": 14.0,
+          "native_score": 0.5498377559284154
+        },
+        "vikor": {
+          "rank": 18.0,
+          "native_score": 0.6183200989655061
+        },
+        "promethee_ii": {
+          "rank": 10.0,
+          "native_score": 0.14229057608389967
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 2.0,
+      "scenario_rank_max": 19.5,
+      "balanced_top_k_support": {
+        "3": 0.030000000000000002,
+        "5": 0.032857142857142856,
+        "10": 0.11309523809523811
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.045634417701512574,
+        "AMES": 0.09736616108566523,
+        "DILI": 0.1606229893863201
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.045634417701512574,
+        "admet.AMES": 0.09736616108566523,
+        "admet.DILI": 0.1606229893863201,
+        "structure.sascore": 5.118574383659221,
+        "repo.logs": -2.942,
+        "admet.Solubility_AqSolDB": -1.8058907319772843
+      },
+      "structural_complete": false,
+      "flags": [
+        "unspecified_potential_stereochemistry: chemical identity review",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.10604062025538749,
+        "admet.AMES": 0.10029264876825941,
+        "admet.DILI": 0.09326411229040887,
+        "structure.sascore": 0.18079354134595477,
+        "repo.logs": 0.11065159276585818,
+        "admet.Solubility_AqSolDB": 0.13665206847687505
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank43",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank32",
+      "smiles": "O=C(N1CCOCC1)C1(c2nnco2)C2CC3CC(C2)CC1C3",
+      "canonical_smiles": "O=C(N1CCOCC1)C1(c2nnco2)C2CC3CC(C2)CC1C3",
+      "consensus_rank": 15,
+      "consensus_score": 0.4691358024691358,
+      "methods": {
+        "weighted_sum": {
+          "rank": 14.0,
+          "native_score": 0.6972032217896111
+        },
+        "topsis": {
+          "rank": 18.0,
+          "native_score": 0.5090253280529274
+        },
+        "vikor": {
+          "rank": 17.0,
+          "native_score": 0.546407247620905
+        },
+        "promethee_ii": {
+          "rank": 13.0,
+          "native_score": 0.058643807752756634
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 7.0,
+      "scenario_rank_max": 19.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.04321428571428571
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.03941479721106589,
+        "AMES": 0.1474728301167488,
+        "DILI": 0.5717852294445038
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.03941479721106589,
+        "admet.AMES": 0.1474728301167488,
+        "admet.DILI": 0.5717852294445038,
+        "structure.sascore": 4.362217697529587,
+        "repo.logs": -2.859,
+        "admet.Solubility_AqSolDB": -2.2359893868964806
+      },
+      "structural_complete": false,
+      "flags": [
+        "unspecified_potential_stereochemistry: chemical identity review",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.10673168919877045,
+        "admet.AMES": 0.09472524109813901,
+        "admet.DILI": 0.047579418950610686,
+        "structure.sascore": 0.20880675194334858,
+        "repo.logs": 0.11255109270372089,
+        "admet.Solubility_AqSolDB": 0.12680902789502146
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank32",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank44",
+      "smiles": "COc1cccc(C(=O)NCc2ccccc2Cl)c1",
+      "canonical_smiles": "COc1cccc(C(=O)NCc2ccccc2Cl)c1",
+      "consensus_rank": 16,
+      "consensus_score": 0.4506172839506173,
+      "methods": {
+        "weighted_sum": {
+          "rank": 17.0,
+          "native_score": 0.6598713545056677
+        },
+        "topsis": {
+          "rank": 16.0,
+          "native_score": 0.5264847040458323
+        },
+        "vikor": {
+          "rank": 13.0,
+          "native_score": 0.4183939019965336
+        },
+        "promethee_ii": {
+          "rank": 18.0,
+          "native_score": -0.14015898513331312
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 13.0,
+      "scenario_rank_max": 26.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.37085674703121185,
+        "AMES": 0.3248300671577454,
+        "DILI": 0.7600694537162781
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.37085674703121185,
+        "admet.AMES": 0.3248300671577454,
+        "admet.DILI": 0.7600694537162781,
+        "structure.sascore": 1.4845720204475938,
+        "repo.logs": -3.818,
+        "admet.Solubility_AqSolDB": -4.180902527409891
+      },
+      "structural_complete": false,
+      "flags": [
+        "3/75 lipophilicity/polarity context flag",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.0699048058854209,
+        "admet.AMES": 0.07501888142691718,
+        "admet.DILI": 0.02665894958708021,
+        "structure.sascore": 0.3153862214649039,
+        "repo.logs": 0.09060385848190951,
+        "admet.Solubility_AqSolDB": 0.08229863765943589
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank44",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank29",
+      "smiles": "COc1ccc(CC23CN4CN(CC(C)(C4)C2=O)C3)cc1O",
+      "canonical_smiles": "COc1ccc(CC23CN4CN(CC(C)(C4)C2=O)C3)cc1O",
+      "consensus_rank": 17,
+      "consensus_score": 0.41358024691358025,
+      "methods": {
+        "weighted_sum": {
+          "rank": 16.0,
+          "native_score": 0.6754121623034349
+        },
+        "topsis": {
+          "rank": 15.0,
+          "native_score": 0.5302496459014816
+        },
+        "vikor": {
+          "rank": 19.0,
+          "native_score": 0.642725763830226
+        },
+        "promethee_ii": {
+          "rank": 16.0,
+          "native_score": -0.03920337967694195
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 6.0,
+      "scenario_rank_max": 22.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.04357142857142857
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.5465488195419311,
+        "AMES": 0.27282270342111586,
+        "DILI": 0.032405101135373114
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.5465488195419311,
+        "admet.AMES": 0.27282270342111586,
+        "admet.DILI": 0.032405101135373114,
+        "structure.sascore": 4.833841279154673,
+        "repo.logs": -2.416,
+        "admet.Solubility_AqSolDB": -2.4158824977155695
+      },
+      "structural_complete": false,
+      "flags": [
+        "unspecified_potential_stereochemistry: chemical identity review",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.05038346449534098,
+        "admet.AMES": 0.08079747739765378,
+        "admet.DILI": 0.10751054431829188,
+        "structure.sascore": 0.19133921188316028,
+        "repo.logs": 0.12268938755279538,
+        "admet.Solubility_AqSolDB": 0.12269207665619267
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank29",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank37",
+      "smiles": "O=C(NCc1ccco1)c1cccc(OC(F)(F)F)c1",
+      "canonical_smiles": "O=C(NCc1ccco1)c1cccc(OC(F)(F)F)c1",
+      "consensus_rank": 18,
+      "consensus_score": 0.4012345679012346,
+      "methods": {
+        "weighted_sum": {
+          "rank": 18.0,
+          "native_score": 0.6431413403885113
+        },
+        "topsis": {
+          "rank": 17.0,
+          "native_score": 0.5130221524645533
+        },
+        "vikor": {
+          "rank": 15.0,
+          "native_score": 0.43775577957031364
+        },
+        "promethee_ii": {
+          "rank": 19.0,
+          "native_score": -0.14115607355301
+        }
+      },
+      "pareto_layer": 4,
+      "scenario_rank_min": 13.0,
+      "scenario_rank_max": 28.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.2636512041091919,
+        "AMES": 0.5433010160923004,
+        "DILI": 0.7965096831321716
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.2636512041091919,
+        "admet.AMES": 0.5433010160923004,
+        "admet.DILI": 0.7965096831321716,
+        "structure.sascore": 1.9363243118749534,
+        "repo.logs": -3.71,
+        "admet.Solubility_AqSolDB": -3.5717121756245795
+      },
+      "structural_complete": false,
+      "flags": [
+        "3/75 lipophilicity/polarity context flag",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.08181653287675646,
+        "admet.AMES": 0.05074433154529995,
+        "admet.DILI": 0.022610035207536485,
+        "structure.sascore": 0.29865465511574246,
+        "repo.logs": 0.09307549695527303,
+        "admet.Solubility_AqSolDB": 0.09624028868790294
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank37",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "control:nolasiban",
+      "smiles": "CC1=CC=CC=C1C2=CC=C(C=C2)C(=O)N3C/C(=N\\OC)/C[C@H]3CO",
+      "canonical_smiles": "CO/N=C1/C[C@@H](CO)N(C(=O)c2ccc(-c3ccccc3C)cc2)C1",
+      "consensus_rank": 19,
+      "consensus_score": 0.3333333333333333,
+      "methods": {
+        "weighted_sum": {
+          "rank": 21.0,
+          "native_score": 0.6077267385561381
+        },
+        "topsis": {
+          "rank": 19.0,
+          "native_score": 0.4678111178034873
+        },
+        "vikor": {
+          "rank": 16.0,
+          "native_score": 0.49286553140542555
+        },
+        "promethee_ii": {
+          "rank": 21.0,
+          "native_score": -0.21396358192861592
+        }
+      },
+      "pareto_layer": 3,
+      "scenario_rank_min": 15.5,
+      "scenario_rank_max": 25.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.6831269204616547,
+        "AMES": 0.3733115017414093,
+        "DILI": 0.587224131822586
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.6831269204616547,
+        "admet.AMES": 0.3733115017414093,
+        "admet.DILI": 0.587224131822586,
+        "structure.sascore": 2.8172444479410714,
+        "repo.logs": -3.838,
+        "admet.Solubility_AqSolDB": -3.3703554300382224
+      },
+      "structural_complete": false,
+      "flags": [
+        "reference_only: not a new synthesis candidate",
+        "ADMET applicability unknown",
+        "No measured endpoint-matched ADMET safety labels supplied",
+        "Pharmacology role is source metadata, not a ranking feature"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.035208119948705034,
+        "admet.AMES": 0.06963205536206564,
+        "admet.DILI": 0.04586398535304599,
+        "structure.sascore": 0.26602798340958994,
+        "repo.logs": 0.09014614765350887,
+        "admet.Solubility_AqSolDB": 0.1008484468292225
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "control",
+      "display_name": "nolasiban",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "control:vasopressin",
+      "smiles": "C1C[C@H](N(C1)C(=O)[C@@H]2CSSC[C@@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@H](C(=O)N2)CC(=O)N)CCC(=O)N)CC3=CC=CC=C3)CC4=CC=C(C=C4)O)N)C(=O)N[C@@H](CCCN=C(N)N)C(=O)NCC(=O)N",
+      "canonical_smiles": "NC(=O)CC[C@@H]1NC(=O)[C@H](Cc2ccccc2)NC(=O)[C@H](Cc2ccc(O)cc2)NC(=O)[C@@H](N)CSSC[C@@H](C(=O)N2CCC[C@H]2C(=O)N[C@@H](CCCN=C(N)N)C(=O)NCC(N)=O)NC(=O)[C@H](CC(N)=O)NC1=O",
+      "consensus_rank": 20,
+      "consensus_score": 0.30246913580246915,
+      "methods": {
+        "weighted_sum": {
+          "rank": 19.0,
+          "native_score": 0.6287395383195671
+        },
+        "topsis": {
+          "rank": 20.0,
+          "native_score": 0.43550407981775435
+        },
+        "vikor": {
+          "rank": 23.0,
+          "native_score": 0.8652090900605922
+        },
+        "promethee_ii": {
+          "rank": 17.0,
+          "native_score": -0.13281357800435423
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 9.0,
+      "scenario_rank_max": 26.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.03071428571428572
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.2206711307168007,
+        "AMES": 0.29050435721874235,
+        "DILI": 0.17238449677824974
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.2206711307168007,
+        "admet.AMES": 0.29050435721874235,
+        "admet.DILI": 0.17238449677824974,
+        "structure.sascore": 6.04008666611952,
+        "repo.logs": -2.022,
+        "admet.Solubility_AqSolDB": -3.7138421742994074
+      },
+      "structural_complete": false,
+      "flags": [
+        "reference_only: not a new synthesis candidate",
+        "ADMET applicability unknown",
+        "No measured endpoint-matched ADMET safety labels supplied",
+        "Pharmacology role is source metadata, not a ranking feature",
+        "Peptide: small-molecule ADMET/ESOL/SA transferability unestablished; joint placement can reflect modality differences",
+        "Co-crystal ligand or related scaffold: not an independent docking validation"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.08659209658702215,
+        "admet.AMES": 0.07883284919791751,
+        "admet.DILI": 0.09195727813575003,
+        "structure.sascore": 0.14666345681038812,
+        "repo.logs": 0.13170629087228827,
+        "admet.Solubility_AqSolDB": 0.09298756671620097
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "control",
+      "display_name": "vasopressin",
+      "modality": "peptide",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "control:atosiban",
+      "smiles": "CC[C@H](C)[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@@H](CSSCCC(=O)N[C@@H](C(=O)N1)CC2=CC=C(C=C2)OCC)C(=O)N3CCC[C@H]3C(=O)N[C@@H](CCCN)C(=O)NCC(=O)N)CC(=O)N)[C@@H](C)O",
+      "canonical_smiles": "CCOc1ccc(C[C@H]2NC(=O)CCSSC[C@@H](C(=O)N3CCC[C@H]3C(=O)N[C@@H](CCCN)C(=O)NCC(N)=O)NC(=O)[C@H](CC(N)=O)NC(=O)[C@H]([C@@H](C)O)NC(=O)[C@H]([C@@H](C)CC)NC2=O)cc1",
+      "consensus_rank": 21,
+      "consensus_score": 0.24074074074074073,
+      "methods": {
+        "weighted_sum": {
+          "rank": 20.0,
+          "native_score": 0.610875978782165
+        },
+        "topsis": {
+          "rank": 21.0,
+          "native_score": 0.3823012925258864
+        },
+        "vikor": {
+          "rank": 24.0,
+          "native_score": 0.8671425483152583
+        },
+        "promethee_ii": {
+          "rank": 20.0,
+          "native_score": -0.14969284277933795
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 11.0,
+      "scenario_rank_max": 25.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.17429251819849015,
+        "AMES": 0.10208317860960961,
+        "DILI": 0.4350389659404755
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.17429251819849015,
+        "admet.AMES": 0.10208317860960961,
+        "admet.DILI": 0.4350389659404755,
+        "structure.sascore": 5.901486585420213,
+        "repo.logs": -2.963,
+        "admet.Solubility_AqSolDB": -3.6424712238481605
+      },
+      "structural_complete": false,
+      "flags": [
+        "reference_only: not a new synthesis candidate",
+        "ADMET applicability unknown",
+        "No measured endpoint-matched ADMET safety labels supplied",
+        "Pharmacology role is source metadata, not a ranking feature",
+        "Peptide: small-molecule ADMET/ESOL/SA transferability unestablished; joint placement can reflect modality differences",
+        "Co-crystal ligand or related scaffold: not an independent docking validation"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.09174527575572332,
+        "admet.AMES": 0.09976853571004338,
+        "admet.DILI": 0.06277344822883606,
+        "structure.sascore": 0.15179679313258468,
+        "repo.logs": 0.11017099639603747,
+        "admet.Solubility_AqSolDB": 0.09462092955894008
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "control",
+      "display_name": "atosiban",
+      "modality": "peptide",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "control:epelsiban",
+      "smiles": "CC[C@H](C)[C@@H]1C(=O)N[C@@H](C(=O)N1[C@H](C2=C(N=C(C=C2)C)C)C(=O)N3CCOCC3)C4CC5=CC=CC=C5C4",
+      "canonical_smiles": "CC[C@H](C)[C@@H]1C(=O)N[C@H](C2Cc3ccccc3C2)C(=O)N1[C@@H](C(=O)N1CCOCC1)c1ccc(C)nc1C",
+      "consensus_rank": 22,
+      "consensus_score": 0.19753086419753085,
+      "methods": {
+        "weighted_sum": {
+          "rank": 24.0,
+          "native_score": 0.5737550999288067
+        },
+        "topsis": {
+          "rank": 24.0,
+          "native_score": 0.36858873843065226
+        },
+        "vikor": {
+          "rank": 20.0,
+          "native_score": 0.6823094184054165
+        },
+        "promethee_ii": {
+          "rank": 24.0,
+          "native_score": -0.3276215974037837
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 18.0,
+      "scenario_rank_max": 27.5,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.5849912941455842,
+        "AMES": 0.14855576157569886,
+        "DILI": 0.7276927351951599
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.5849912941455842,
+        "admet.AMES": 0.14855576157569886,
+        "admet.DILI": 0.7276927351951599,
+        "structure.sascore": 4.094057770158695,
+        "repo.logs": -4.629,
+        "admet.Solubility_AqSolDB": -2.8831040762429874
+      },
+      "structural_complete": false,
+      "flags": [
+        "reference_only: not a new synthesis candidate",
+        "ADMET applicability unknown",
+        "No measured endpoint-matched ADMET safety labels supplied",
+        "Pharmacology role is source metadata, not a ranking feature",
+        "Co-crystal ligand or related scaffold: not an independent docking validation"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.04611207842826843,
+        "admet.AMES": 0.0946049153804779,
+        "admet.DILI": 0.030256362756093346,
+        "structure.sascore": 0.2187386011052335,
+        "repo.logs": 0.07204368439026299,
+        "admet.Solubility_AqSolDB": 0.11199945786847038
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "control",
+      "display_name": "epelsiban",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "control:oxytocin",
+      "smiles": "CC[C@H](C)[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@@H](CSSC[C@@H](C(=O)N[C@H](C(=O)N1)CC2=CC=C(C=C2)O)N)C(=O)N3CCC[C@H]3C(=O)N[C@@H](CC(C)C)C(=O)NCC(=O)N)CC(=O)N)CCC(=O)N",
+      "canonical_smiles": "CC[C@H](C)[C@@H]1NC(=O)[C@H](Cc2ccc(O)cc2)NC(=O)[C@@H](N)CSSC[C@@H](C(=O)N2CCC[C@H]2C(=O)N[C@@H](CC(C)C)C(=O)NCC(N)=O)NC(=O)[C@H](CC(N)=O)NC(=O)[C@H](CCC(N)=O)NC1=O",
+      "consensus_rank": 23,
+      "consensus_score": 0.1728395061728395,
+      "methods": {
+        "weighted_sum": {
+          "rank": 22.0,
+          "native_score": 0.5931686252480262
+        },
+        "topsis": {
+          "rank": 22.0,
+          "native_score": 0.37899162367365596
+        },
+        "vikor": {
+          "rank": 26.0,
+          "native_score": 0.9080947471185821
+        },
+        "promethee_ii": {
+          "rank": 22.0,
+          "native_score": -0.2316754279215386
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 14.0,
+      "scenario_rank_max": 28.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.13288577944040297,
+        "AMES": 0.25065145194530486,
+        "DILI": 0.32097594141960145
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.13288577944040297,
+        "admet.AMES": 0.25065145194530486,
+        "admet.DILI": 0.32097594141960145,
+        "structure.sascore": 5.965801396485568,
+        "repo.logs": -2.754,
+        "admet.Solubility_AqSolDB": -4.554629406355199
+      },
+      "structural_complete": false,
+      "flags": [
+        "reference_only: not a new synthesis candidate",
+        "ADMET applicability unknown",
+        "No measured endpoint-matched ADMET safety labels supplied",
+        "Pharmacology role is source metadata, not a ranking feature",
+        "Peptide: small-molecule ADMET/ESOL/SA transferability unestablished; joint placement can reflect modality differences",
+        "Co-crystal ligand or related scaffold: not an independent docking validation"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.09634602450662189,
+        "admet.AMES": 0.08326094978385501,
+        "admet.DILI": 0.07544711762004429,
+        "structure.sascore": 0.1494147630931271,
+        "repo.logs": 0.11495407455282432,
+        "admet.Solubility_AqSolDB": 0.07374569569155351
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "control",
+      "display_name": "oxytocin",
+      "modality": "peptide",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "control:carbetocin",
+      "smiles": "CC[C@H](C)[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@@H](CSCCCC(=O)N[C@H](C(=O)N1)CC2=CC=C(C=C2)OC)C(=O)N3CCC[C@H]3C(=O)N[C@@H](CC(C)C)C(=O)NCC(=O)N)CC(=O)N)CCC(=O)N",
+      "canonical_smiles": "CC[C@H](C)[C@@H]1NC(=O)[C@H](Cc2ccc(OC)cc2)NC(=O)CCCSC[C@@H](C(=O)N2CCC[C@H]2C(=O)N[C@@H](CC(C)C)C(=O)NCC(N)=O)NC(=O)[C@H](CC(N)=O)NC(=O)[C@H](CCC(N)=O)NC1=O",
+      "consensus_rank": 24,
+      "consensus_score": 0.13580246913580252,
+      "methods": {
+        "weighted_sum": {
+          "rank": 23.0,
+          "native_score": 0.5759155827995971
+        },
+        "topsis": {
+          "rank": 27.0,
+          "native_score": 0.33233718688902353
+        },
+        "vikor": {
+          "rank": 25.0,
+          "native_score": 0.9018474628617807
+        },
+        "promethee_ii": {
+          "rank": 23.0,
+          "native_score": -0.2809813779334832
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 18.0,
+      "scenario_rank_max": 28.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.16920726746320724,
+        "AMES": 0.14601146578788757,
+        "DILI": 0.5467514097690582
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.16920726746320724,
+        "admet.AMES": 0.14601146578788757,
+        "admet.DILI": 0.5467514097690582,
+        "structure.sascore": 5.790103064464948,
+        "repo.logs": -3.267,
+        "admet.Solubility_AqSolDB": -4.315390426515193
+      },
+      "structural_complete": false,
+      "flags": [
+        "reference_only: not a new synthesis candidate",
+        "ADMET applicability unknown",
+        "No measured endpoint-matched ADMET safety labels supplied",
+        "Pharmacology role is source metadata, not a ranking feature",
+        "Peptide: small-molecule ADMET/ESOL/SA transferability unestablished; joint placement can reflect modality differences",
+        "Co-crystal ligand or related scaffold: not an independent docking validation"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.0923103036151992,
+        "admet.AMES": 0.09488761491245692,
+        "admet.DILI": 0.050360954470104635,
+        "structure.sascore": 0.15592210872352044,
+        "repo.logs": 0.10321379180434753,
+        "admet.Solubility_AqSolDB": 0.07922080927396832
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "control",
+      "display_name": "carbetocin",
+      "modality": "peptide",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank21",
+      "smiles": "O=C(NCc1ccccc1)C1C2CC3CC1CC(C(F)(F)F)(C3)C2",
+      "canonical_smiles": "O=C(NCc1ccccc1)C1C2CC3CC1CC(C(F)(F)F)(C3)C2",
+      "consensus_rank": 25,
+      "consensus_score": 0.12345679012345681,
+      "methods": {
+        "weighted_sum": {
+          "rank": 27.0,
+          "native_score": 0.5357768410328985
+        },
+        "topsis": {
+          "rank": 23.0,
+          "native_score": 0.3716961462348869
+        },
+        "vikor": {
+          "rank": 22.0,
+          "native_score": 0.8091831603170838
+        },
+        "promethee_ii": {
+          "rank": 27.0,
+          "native_score": -0.44937154023488046
+        }
+      },
+      "pareto_layer": 1,
+      "scenario_rank_min": 13.5,
+      "scenario_rank_max": 28.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.701107132434845,
+        "AMES": 0.2792237177491188,
+        "DILI": 0.15966193452477456
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.701107132434845,
+        "admet.AMES": 0.2792237177491188,
+        "admet.DILI": 0.15966193452477456,
+        "structure.sascore": 4.521149660420057,
+        "repo.logs": -4.633,
+        "admet.Solubility_AqSolDB": -5.407082395702527
+      },
+      "structural_complete": false,
+      "flags": [
+        "unspecified_potential_stereochemistry: chemical identity review",
+        "3/75 lipophilicity/polarity context flag",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain",
+        "replicated structural evidence unavailable/incomplete"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.033210318618350554,
+        "admet.AMES": 0.08008625358343124,
+        "admet.DILI": 0.09337089616391393,
+        "structure.sascore": 0.20292038294740533,
+        "repo.logs": 0.07195214222458285,
+        "admet.Solubility_AqSolDB": 0.05423684749521453
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank21",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank08",
+      "smiles": "CC1(C)CC(NC(=O)c2noc(-c3ccccc3)n2)(C(F)(F)F)CC(C)(C)N1",
+      "canonical_smiles": "CC1(C)CC(NC(=O)c2noc(-c3ccccc3)n2)(C(F)(F)F)CC(C)(C)N1",
+      "consensus_rank": 26,
+      "consensus_score": 0.10493827160493828,
+      "methods": {
+        "weighted_sum": {
+          "rank": 28.0,
+          "native_score": 0.5261228562328666
+        },
+        "topsis": {
+          "rank": 25.0,
+          "native_score": 0.36263280423417155
+        },
+        "vikor": {
+          "rank": 21.0,
+          "native_score": 0.7008154004900322
+        },
+        "promethee_ii": {
+          "rank": 28.0,
+          "native_score": -0.4762562063144981
+        }
+      },
+      "pareto_layer": 4,
+      "scenario_rank_min": 18.0,
+      "scenario_rank_max": 28.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.7731171488761902,
+        "AMES": 0.41777955293655394,
+        "DILI": 0.6744887411594391
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.7731171488761902,
+        "admet.AMES": 0.41777955293655394,
+        "admet.DILI": 0.6744887411594391,
+        "structure.sascore": 3.1687585568084113,
+        "repo.logs": -4.727,
+        "admet.Solubility_AqSolDB": -4.401736682894465
+      },
+      "structural_complete": true,
+      "flags": [
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.02520920568042331,
+        "admet.AMES": 0.06469116078482733,
+        "admet.DILI": 0.036167917648951206,
+        "structure.sascore": 0.2530089423404292,
+        "repo.logs": 0.06980090133109977,
+        "admet.Solubility_AqSolDB": 0.07724472844713573
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank08",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank02",
+      "smiles": "COC(=O)c1ccc(OCC(=O)OCC2(C)CC(CC34CN5CN(CC(C)(C5)C3=O)C4)CCO2)cc1",
+      "canonical_smiles": "COC(=O)c1ccc(OCC(=O)OCC2(C)CC(CC34CN5CN(CC(C)(C5)C3=O)C4)CCO2)cc1",
+      "consensus_rank": 27,
+      "consensus_score": 0.06172839506172841,
+      "methods": {
+        "weighted_sum": {
+          "rank": 26.0,
+          "native_score": 0.54462453510341
+        },
+        "topsis": {
+          "rank": 26.0,
+          "native_score": 0.3498347948026344
+        },
+        "vikor": {
+          "rank": 27.0,
+          "native_score": 0.9150627331547299
+        },
+        "promethee_ii": {
+          "rank": 26.0,
+          "native_score": -0.38224898448707917
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 20.0,
+      "scenario_rank_max": 28.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.7282485604286194,
+        "AMES": 0.29739340096712114,
+        "DILI": 0.25858078598976136
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.7282485604286194,
+        "admet.AMES": 0.29739340096712114,
+        "admet.DILI": 0.25858078598976136,
+        "structure.sascore": 5.481971782104224,
+        "repo.logs": -3.884,
+        "admet.Solubility_AqSolDB": -3.5142724915269907
+      },
+      "structural_complete": true,
+      "flags": [
+        "unspecified_potential_stereochemistry: chemical identity review",
+        "ADMET applicability unknown",
+        "experimental safety unknown",
+        "functional OXTR activity unknown",
+        "historical affinity outside supplied reference domain"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.030194604396820063,
+        "admet.AMES": 0.07806739989254209,
+        "admet.DILI": 0.0823799126678043,
+        "structure.sascore": 0.1673343784405843,
+        "repo.logs": 0.08909341274818736,
+        "admet.Solubility_AqSolDB": 0.09755482695747189
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "designed_candidate",
+      "display_name": "rank02",
+      "modality": "small_molecule",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "control:barusiban",
+      "smiles": "CC[C@H](C)[C@H]1C(=O)N[C@H](C(=O)N[C@H](C(=O)N[C@@H](CCSCCC(=O)N[C@@H](C(=O)N1)CC2=CNC3=CC=CC=C32)C(=O)N(C)[C@@H](CCCN)CO)CC(=O)N)[C@H](C)CC",
+      "canonical_smiles": "CC[C@@H](C)[C@@H]1NC(=O)[C@H]([C@@H](C)CC)NC(=O)[C@@H](Cc2c[nH]c3ccccc23)NC(=O)CCSCC[C@@H](C(=O)N(C)[C@H](CO)CCCN)NC(=O)[C@H](CC(N)=O)NC1=O",
+      "consensus_rank": 28,
+      "consensus_score": 0.05555555555555557,
+      "methods": {
+        "weighted_sum": {
+          "rank": 25.0,
+          "native_score": 0.5526634209283098
+        },
+        "topsis": {
+          "rank": 28.0,
+          "native_score": 0.3099351597597681
+        },
+        "vikor": {
+          "rank": 28.0,
+          "native_score": 0.9241304849748704
+        },
+        "promethee_ii": {
+          "rank": 25.0,
+          "native_score": -0.37605218160055087
+        }
+      },
+      "pareto_layer": 2,
+      "scenario_rank_min": 21.0,
+      "scenario_rank_max": 28.0,
+      "balanced_top_k_support": {
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "core_toxicity_mean": {
+        "hERG": 0.4164568305015564,
+        "AMES": 0.11297679729759694,
+        "DILI": 0.6521755933761597
+      },
+      "ranking_raw_values": {
+        "admet.hERG": 0.4164568305015564,
+        "admet.AMES": 0.11297679729759694,
+        "admet.DILI": 0.6521755933761597,
+        "structure.sascore": 5.68543551202265,
+        "repo.logs": -4.295,
+        "admet.Solubility_AqSolDB": -2.920926942573268
+      },
+      "structural_complete": false,
+      "flags": [
+        "reference_only: not a new synthesis candidate",
+        "ADMET applicability unknown",
+        "No measured endpoint-matched ADMET safety labels supplied",
+        "Pharmacology role is source metadata, not a ranking feature",
+        "Peptide: small-molecule ADMET/ESOL/SA transferability unestablished; joint placement can reflect modality differences"
+      ],
+      "weighted_sum_contributions": {
+        "admet.hERG": 0.06483812994427152,
+        "admet.AMES": 0.09855813363360033,
+        "admet.DILI": 0.03864715629153781,
+        "structure.sascore": 0.15979868473990183,
+        "repo.logs": 0.07968745522455391,
+        "admet.Solubility_AqSolDB": 0.11113386109444437
+      },
+      "experimental_safety": "unknown",
+      "rat_readiness": "not established",
+      "row_type": "control",
+      "display_name": "barusiban",
+      "modality": "peptide",
+      "screening_status": "eligible_with_unresolved_safety"
+    },
+    {
+      "candidate_id": "rank04",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9929621815681458,
+          "minimum_member": 0.987113356590271
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank04",
+      "modality": "small_molecule",
+      "smiles": "COc1ccc(S(=O)(=O)Nc2nncs2)cc1",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank05",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8332067608833313,
+          "minimum_member": 0.7222741842269897
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "hERG"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank05",
+      "modality": "small_molecule",
+      "smiles": "COC(=O)N1CCN(c2ncncc2OC)CC1C(F)(F)F",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank06",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8558052539825439,
+          "minimum_member": 0.8057243227958679
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank06",
+      "modality": "small_molecule",
+      "smiles": "O=C(COC(=O)C12CC3CC(CC(C3)C1)C2)Nc1nncs1",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank07",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "AMES",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9412955641746521,
+          "minimum_member": 0.8988995552062988
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "hERG"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank07",
+      "modality": "small_molecule",
+      "smiles": "CC1(C)OC(NC(=O)c2ccc(F)cc2)CC2CCCN21",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank12",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9812802791595459,
+          "minimum_member": 0.9681460857391357
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "AMES"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank12",
+      "modality": "small_molecule",
+      "smiles": "COc1ccc(C(=O)Nc2nccs2)cc1F",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank13",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9679444551467895,
+          "minimum_member": 0.9425212740898132
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "hERG",
+        "AMES"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank13",
+      "modality": "small_molecule",
+      "smiles": "O=C(Nc1nccs1)c1ccc2c(c1)OCCO2",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank14",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8284991145133972,
+          "minimum_member": 0.769425094127655
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "AMES"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank14",
+      "modality": "small_molecule",
+      "smiles": "COc1ccc(C(=O)NCc2cccs2)cc1OC",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank18",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9724104523658752,
+          "minimum_member": 0.9545779824256897
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "AMES"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank18",
+      "modality": "small_molecule",
+      "smiles": "COc1ccc(C(=O)Nc2nncs2)cc1",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank19",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8245983004570008,
+          "minimum_member": 0.7322375178337097
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "hERG",
+        "AMES"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank19",
+      "modality": "small_molecule",
+      "smiles": "COc1ccc(F)cc1CNC(=O)c1cccs1",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank20",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "hERG",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8698973298072815,
+          "minimum_member": 0.7369253635406494
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "AMES"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank20",
+      "modality": "small_molecule",
+      "smiles": "O=C(c1ccccc1)N1CCN2C(CCC2C(F)(F)F)C1",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank22",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9167360901832581,
+          "minimum_member": 0.8854472041130066
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "AMES"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank22",
+      "modality": "small_molecule",
+      "smiles": "O=C(COc1nc(C(F)(F)F)c2ccccc2n1)NC1CC1",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank24",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8215139389038086,
+          "minimum_member": 0.6110246181488037
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "AMES"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank24",
+      "modality": "small_molecule",
+      "smiles": "COc1ccc(C(=O)NCc2ccco2)cc1Cl",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank26",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9452217817306519,
+          "minimum_member": 0.9165775179862976
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank26",
+      "modality": "small_molecule",
+      "smiles": "CSCC(=O)NC(=O)c1ccc2c(c1)OCO2",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank27",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.961297607421875,
+          "minimum_member": 0.9257736206054688
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "AMES"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank27",
+      "modality": "small_molecule",
+      "smiles": "O=C(Nc1ncccn1)c1cccs1",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank28",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8587500333786011,
+          "minimum_member": 0.7078619003295898
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank28",
+      "modality": "small_molecule",
+      "smiles": "O=C(NCc1ccco1)c1c(F)cccc1Cl",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank30",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8372899055480957,
+          "minimum_member": 0.7329084873199463
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "hERG",
+        "AMES"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank30",
+      "modality": "small_molecule",
+      "smiles": "O=C(NCc1ccccc1)C1COc2ccc(F)cc2O1",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank33",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8666413187980652,
+          "minimum_member": 0.829384446144104
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank33",
+      "modality": "small_molecule",
+      "smiles": "O=C(NCc1cccs1)c1ccc2c(c1)OCO2",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank34",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8075309276580811,
+          "minimum_member": 0.6825538873672485
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "hERG",
+        "AMES"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank34",
+      "modality": "small_molecule",
+      "smiles": "COc1ccc(C(=O)NCc2ccccc2F)cc1OC",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank35",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8876394629478455,
+          "minimum_member": 0.8540319204330444
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank35",
+      "modality": "small_molecule",
+      "smiles": "COc1ccc(C(=O)NCc2scnc2C)cc1OC",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank36",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9700412392616272,
+          "minimum_member": 0.9488860368728638
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "hERG"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank36",
+      "modality": "small_molecule",
+      "smiles": "COc1cccc(C(=O)NC(=O)COc2ccc(F)cc2F)c1",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank38",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8613087177276612,
+          "minimum_member": 0.8097107410430908
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank38",
+      "modality": "small_molecule",
+      "smiles": "COc1ccc(C(=O)Nn2c(C)ccc2C)cc1OC",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank39",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9527358174324035,
+          "minimum_member": 0.9198446869850159
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "hERG",
+        "AMES"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank39",
+      "modality": "small_molecule",
+      "smiles": "COc1ccc(C(=O)Nc2nc(C)cc(C)n2)cc1OC",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank40",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8237648725509643,
+          "minimum_member": 0.6059654951095581
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank40",
+      "modality": "small_molecule",
+      "smiles": "O=C(NCc1ccco1)c1ccc(Cl)c(Cl)c1",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank42",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8122987389564514,
+          "minimum_member": 0.611051082611084
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "hERG",
+        "AMES"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank42",
+      "modality": "small_molecule",
+      "smiles": "COc1ccc(CNC(=O)c2ccc3c(c2)OCO3)cc1",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank45",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9949129104614258,
+          "minimum_member": 0.9919753670692444
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank45",
+      "modality": "small_molecule",
+      "smiles": "O=C1CSCN1S(=O)(=O)c1ccc(-c2nncs2)cc1",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank47",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8515899419784546,
+          "minimum_member": 0.7391288876533508
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "hERG"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank47",
+      "modality": "small_molecule",
+      "smiles": "O=C(NCc1ccc(Br)cc1)c1ccc2c(c1)OCO2",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank48",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8679041385650634,
+          "minimum_member": 0.814961850643158
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "AMES"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank48",
+      "modality": "small_molecule",
+      "smiles": "COc1ccc(-c2cccc(Cl)c2C(N)=O)cc1",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank49",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8571809649467468,
+          "minimum_member": 0.664552628993988
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "hERG",
+        "AMES"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank49",
+      "modality": "small_molecule",
+      "smiles": "O=C(NCc1ccc(Cl)cc1)c1ccc2c(c1)OCCO2",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "rank50",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8083867788314819,
+          "minimum_member": 0.557512104511261
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "hERG",
+        "AMES"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "designed_candidate",
+      "display_name": "rank50",
+      "modality": "small_molecule",
+      "smiles": "O=C(NCc1ccccc1)c1ccc2c(c1)OCCO2",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "control:retosiban",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8746642708778382,
+          "minimum_member": 0.7905407547950745
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "hERG"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "control",
+      "display_name": "retosiban",
+      "modality": "small_molecule",
+      "smiles": "CC[C@H](C)[C@@H]1C(=O)N[C@@H](C(=O)N1[C@H](C2=COC(=N2)C)C(=O)N3CCOCC3)C4CC5=CC=CC=C5C4",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "control:cligosiban",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9633396983146667,
+          "minimum_member": 0.9365173578262329
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "hERG"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "control",
+      "display_name": "cligosiban",
+      "modality": "small_molecule",
+      "smiles": "COCC1=NN=C(N1C2=CN=C(C=C2)OC)N3CC(C3)OC4=C(C=C(C=C4)F)Cl",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "control:L-368,899",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "hERG",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9102627038955688,
+          "minimum_member": 0.7614156603813171
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "AMES",
+        "DILI"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "control",
+      "display_name": "L-368,899",
+      "modality": "small_molecule",
+      "smiles": "CC1=CC=CC=C1N2CCN(CC2)S(=O)(=O)C[C@@]34CC[C@@H](C3(C)C)C[C@@H]4NC(=O)[C@H](CCS(=O)(=O)C)N",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "control:L-367,773",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "hERG",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9219073534011841,
+          "minimum_member": 0.8634161949157715
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "control",
+      "display_name": "L-367,773",
+      "modality": "small_molecule",
+      "smiles": "CC1([C@@H]2CC[C@]1([C@H](C2)NC(=O)CC3=CN=CN3)CS(=O)(=O)N4CCC5(CCC6=CC=CC=C65)CC4)C",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "control:SSR-126768A",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "hERG",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9108185648918152,
+          "minimum_member": 0.8325748443603516
+        },
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8649701714515686,
+          "minimum_member": 0.799126923084259
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "control",
+      "display_name": "SSR-126768A",
+      "modality": "small_molecule",
+      "smiles": "CCN(CC1=CN=CC=C1)C(=O)C2=CC(=C(C=C2)Cl)[C@]3(C4=C(C=CC(=C4)Cl)N(C3=O)CC5=C(C=C(C=C5)OC)OC)C",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "control:L-371,257",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8582895636558533,
+          "minimum_member": 0.7802867889404297
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [
+        "hERG"
+      ],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "control",
+      "display_name": "L-371,257",
+      "modality": "small_molecule",
+      "smiles": "CC(=O)N1CCC(CC1)OC2=CC(=C(C=C2)C(=O)N3CCC(CC3)N4C5=CC=CC=C5COC4=O)OC",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "control:WAY-267464",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "hERG",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9391494870185852,
+          "minimum_member": 0.8623306751251221
+        },
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9257318377494812,
+          "minimum_member": 0.8467810153961182
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "control",
+      "display_name": "WAY-267464",
+      "modality": "small_molecule",
+      "smiles": "CC1=C(C=CC(=C1)C(=O)N2CC3=C(NC4=CC=CC=C42)N(N=C3)C)CNC(=O)N5CCN(CC5)CC6=CC(=CC(=C6)O)O",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "control:TC OT 39",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "hERG",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9076549172401428,
+          "minimum_member": 0.8143531680107117
+        },
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8531540751457214,
+          "minimum_member": 0.8027353882789612
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "control",
+      "display_name": "TC OT 39",
+      "modality": "small_molecule",
+      "smiles": "CC1=C(C=CC(=C1)C(=O)N2CC3=C(NC4=CC=CC=C42)N(N=C3)C)CNC(=O)N5CCC[C@H]5C(=S)N6CCCN(CC6)C",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    },
+    {
+      "candidate_id": "control:LIT-001",
+      "eligible_for_exploratory_ranking": false,
+      "status": "held_for_model_concern_or_missing_prediction",
+      "hold_reasons": [
+        {
+          "endpoint": "hERG",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.8770276308059692,
+          "minimum_member": 0.7919310927391052
+        },
+        {
+          "endpoint": "DILI",
+          "reason": "persistent_high_model_signal",
+          "mean": 0.9303311228752136,
+          "minimum_member": 0.8984402418136597
+        }
+      ],
+      "discordant_or_positive_endpoints_for_review": [],
+      "threshold": 0.8,
+      "human_safety": "unknown",
+      "ADMET_applicability": "unknown",
+      "row_type": "control",
+      "display_name": "LIT-001",
+      "modality": "small_molecule",
+      "smiles": "CC1=C(C=CC(=C1)C(=O)N2CC3=C(NC4=CC=CC=C42)N(N=C3)C)CNC(=O)N5CCC[C@H]5C(=S)N(C)C",
+      "consensus_rank": null,
+      "consensus_score": null,
+      "screening_status": "held_for_model_concern_or_missing_prediction"
+    }
+  ],
+  "note": "Held rows follow ranked rows with rank=null; reference controls are labelled and not forced into or out of the order."
+}

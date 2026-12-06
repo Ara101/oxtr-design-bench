@@ -7,7 +7,9 @@ dist/
 .pytest_cache/
 .ruff_cache/
 .venv/
+.venv-admet/
 venv/
+.mpl-cache/
 
 # Run outputs. Everything under out/ carries a run id and is reproducible from
 # the manifest; none of it belongs in git.

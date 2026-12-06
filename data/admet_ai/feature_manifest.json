@@ -1,0 +1,39 @@
+{
+  "schema": "oxtr-admet-manifest-v1",
+  "kind": "admet-feature-matrix",
+  "input_sha256": {
+    "data/shortlist/candidates.csv": "3433c5bf1954339ce78c6237e9208f1c56849747b9bbb8ba5fd7300524c122fc",
+    "data/shortlist/predicted.csv": "da0586c232417c6efaecda99616c9575fc7b83c227d6932d0266823efc2a346c",
+    "data/shortlist/dualstate_replicates.csv": "6395246fe35ec8743252ce35fdbadf9e93e244fada3d01a3a90cfc6189b7a9f3",
+    "data/shortlist/genotype.csv": "fe4caf735943b8bc94d24790699816cfd776b7d844a1e4eaac9670f5dbf4daea",
+    "data/shortlist/controls.csv": "3377a2fdaad2f133df66e03154796ebfc16b536e6ce444ccd0d71ff0b8070fa0",
+    "data/shortlist/train_oxtr.csv": "ea5ba2de1727f0c1b0946fa085e1aa35b40df0bd2a924ac3b7f5868b8500f385",
+    "data/control/controls_reference.csv": "0a5b83ce534f222368641d06538cf8ac86ef759e5c6e4fab833be1e7dd960125",
+    "oxtr_design_bench/data/controls_oxtr.json": "0a4921b8882898ba0d2daa198fbb34a98985e4134bf45af80e3c93c53e90f2fa",
+    "data/admet_ai/candidate_measures.json": "806283a531dc590f523e1f334090c38dacb5c4843ae79b05acadd7b7bcc914ca",
+    "data/admet_ai/reference_measures.json": "57d2604871ad3271852224f38c9b5fdf70e50bbc8e1049d279b44146c550e414",
+    "data/admet_ai/endpoint_metadata.json": "1026447a3a642b88456e86eac19ea30ac7fba9afc62b1ed2eac42676b77a90ef",
+    "data/admet_ai/inputs/reference16.csv": "9f585c6810dc3f2ca203ea73c0a28b4032880a77b6ea0f135db2eb3ebd1ab12b",
+    "analyses/admet_ai/policy.json": "5d3d59cd8d5a9d3848dd383a27a4a9dbed1f4be924e25207c21a6fc2669f5b33"
+  },
+  "source_code_sha256": {
+    "analyses/admet_ai/recompute_measures.py": "2c7ddb78327e5b7a712215e5eb2c1c2c5fe899f7b6b394b4b37cc4adb4ec2d53",
+    "analyses/admet_ai/run_admet.py": "b09fb353445202470a27c2725fb32be8a5055c596c272edbf01e11f7294d3635",
+    "analyses/admet_ai/feature_matrix.py": "2a37b6b2f37de8b85b97df33c79a844a06783aeffcceff0e4c0e8e1117c00618",
+    "analyses/admet_ai/assemble.py": "8a0165396052036daaeba92759208b12d03b68d6541dd39a047d55c1fcdeb1fa",
+    "analyses/admet_ai/reference_helpers.py": "4466ddabc5875fcd7a68fe3400a7457af756261bc4c40d7e46ddce666d43fa55",
+    "analyses/admet_ai/provenance.py": "7c658c6b9f22eaa222ace795221b323e28bcd1eb53f590de4999893c3765d12b"
+  },
+  "output_sha256": {
+    "feature_matrix.json": "97fd6415277ea1f54a192f0e7c7aa3d19b9412d7b61bf6eabcf93ba0b61870f2"
+  },
+  "python": "3.11.3",
+  "versions": {
+    "numpy": "1.25.2",
+    "scipy": "1.13.1",
+    "rdkit": "2023.3.3"
+  },
+  "candidate_uploads": false,
+  "applicability_domain_established": false,
+  "interpretation": "Unsigned reproducibility record; does not validate experimental safety or OXTR activity."
+}

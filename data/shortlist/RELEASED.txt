@@ -99,3 +99,45 @@ data/control/README.md
 # rank16 because predictions P5 and P6 were pre-registered about those two
 # specific candidates; the names are part of the pre-registration, not a leak.
 oxtr_design_bench/compare.py
+
+# Add local ADMET-AI predictions and the joint 66-molecule feature matrix — derived artifacts of the already released 50 and public controls.
+# No additional generated structures or source-campaign material are released.
+.gitignore
+environment/admet-ai-analysis.txt
+environment/admet-ai-prediction.txt
+analyses/admet_ai/recompute_measures.py
+analyses/admet_ai/run_admet.py
+analyses/admet_ai/assemble.py
+analyses/admet_ai/reference_helpers.py
+analyses/admet_ai/feature_matrix.py
+analyses/admet_ai/provenance.py
+analyses/admet_ai/policy.json
+analyses/admet_ai/source_inventory.json
+data/admet_ai/candidate_measures.json
+data/admet_ai/reference_measures.json
+data/admet_ai/endpoint_metadata.json
+data/admet_ai/inputs/reference16.csv
+data/admet_ai/feature_matrix.json
+data/admet_ai/feature_manifest.json
+AGENTS.md
+
+# Add experimental consensus ranking and sensitivity analysis — derived artifacts of the already released 50 and public controls.
+# No additional generated structures or source-campaign material are released.
+analyses/admet_ai/analysis.py
+analyses/admet_ai/mcda.py
+analyses/admet_ai/joint_runner.py
+analyses/admet_ai/verify_joint.py
+analyses/admet_ai/tests/test_methods.py
+analyses/admet_ai/tests/test_joint.py
+results/admet_ai/joint66/analysis.json
+results/admet_ai/joint66/ranked_molecules.json
+results/admet_ai/joint66/run_manifest.json
+
+# Offline ADMET-AI report and documentation for the same released cohort.
+# No additional generated structures or source-campaign material are released.
+analyses/admet_ai/README.txt
+analyses/admet_ai/build_joint_report.py
+analyses/admet_ai/pipeline_block.py
+results/admet_ai/joint66/review.html
+results/admet_ai/joint66/joint_consensus.png
+results/admet_ai/joint66/validation.json

@@ -1,0 +1,37 @@
+{
+  "source_commit": "1f34b4e9293920735d4b5edf15d3583ce1e1265e",
+  "selected_candidate_table": "data/shortlist/candidates.csv",
+  "candidate_table_and_scoring_inputs_identical_to_previous": {
+    "controls.csv": true,
+    "train_oxtr.csv": true,
+    "dualstate_replicates.csv": true,
+    "genotype.csv": true,
+    "candidates.csv": true,
+    "predicted.csv": true
+  },
+  "available_candidate_rows": 50,
+  "current_reference_rows": 16,
+  "comparison_draws": [
+    {
+      "path": "data/control/generated_random50.csv",
+      "rows": 50,
+      "used_for_rerun": false
+    },
+    {
+      "path": "data/control/pool_random50.csv",
+      "rows": 50,
+      "used_for_rerun": false
+    },
+    {
+      "path": "data/control/selective229_random50.csv",
+      "rows": 50,
+      "used_for_rerun": false
+    }
+  ],
+  "selection_note": "New files are random draws from generated 25000, filtered pool 7498 and ranked 229; no verified V1aR-filtered/unfiltered interpretation is assigned.",
+  "selected_reference_count": 16,
+  "joint_cohort_size": 66,
+  "selected_reference_table": "data/control/controls_reference.csv",
+  "current_controls_all_included": true,
+  "current_reference_header_corrected": true
+}
