@@ -103,11 +103,18 @@ it says so instead of guessing.
 Every number has to earn the right to count. Each prediction goes into one of
 three levels, and the level decides what it is allowed to do.
 
-| Level | What it is | What it may do |
-|---|---|---|
-| **A** | calculated directly from the molecule, or measured, with a known error | **decides the ranking** |
-| **B** | a model's guess that comes with error bars, about chemistry the model has actually seen | **counts, with the error bars shown** |
-| **C** | about chemistry the model has never seen, never checked, or not repeatable | may **veto** a molecule, never score one |
+| Level | What it is | Methods it covers here | What it may do |
+|---|---|---|---|
+| **A** | calculated directly from the molecule, or measured, with a known error | drug-likeness (QED, Bickerton 2012), ease of synthesis (SAScore, Ertl 2009), solubility (ESOL, Delaney 2004), absorption shape (Veber 2002), structural toxicity alerts (RDKit PAINS and Brenk), the applicability-domain test itself (Morgan fingerprint, Tanimoto) | **decides the ranking** |
+| **B** | a model's guess that comes with error bars, about chemistry the model has actually seen | binding affinity (random forest on the public Papyrus OXTR set, test R² = 0.459, RMSE 0.73 log units) | **counts, with the error bars shown** |
+| **C** | about chemistry the model has never seen, never checked, or not repeatable | pathway bias (BiasNet 2021), selectivity against the three competing receptors (random forests on public V1aR, V1bR and V2R sets), predicted toxicity endpoints (ADMET-AI hERG, AMES, DILI), docking scores (GNINA) | may **veto** a molecule, never score one |
+
+Affinity is the one to watch. The profile declares it level B, because the model
+does ship with a measured error. Every single one of the 50 candidates then fell
+outside the chemistry that model was trained on, so all 50 were demoted to level
+C molecule by molecule and the whole objective dropped out of the ranking. That
+demotion is the headline result, and it happened without anyone deciding it
+should.
 
 The level belongs to the prediction, not to the property. The same model is
 level B for a molecule it recognises and level C for one it does not, so it gets
