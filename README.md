@@ -32,8 +32,6 @@ Bioengineering.
 
 ## Background
 
-**We need a better drug for labor, and the shelf is close to empty.**
-
 Oxytocin, sold as Pitocin, is the drug used to start and strengthen labor. There
 were **3,628,934 births in the United States in 2024** (CDC/NCHS). The dose each
 patient needs varies several times over, and nobody can predict it in advance. So clinicians start low and work upward. Going too far is where the
