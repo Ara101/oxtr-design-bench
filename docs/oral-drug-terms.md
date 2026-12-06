@@ -49,7 +49,7 @@ decision.
   borrowed threshold. A molecule with nothing applicable abstains and says why.
 - `hard: false` plus `ranking.soft_floor` (0.05) stops one poor soft term from
   eliminating a molecule. The floor is a judgement, not a measurement.
-- Reproduce on the 14 named controls:
+- Reproduce on every named control (16 in the controls file: 5 peptides and 11 small molecules):
   `python3 -m oxtr_design_bench.triage.control_check --tpp tpps/labor_induction.yaml`
 
 ## What happens to peptides
