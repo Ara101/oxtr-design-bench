@@ -1,10 +1,11 @@
-# Exact difference between this repo's files and the ALTERNATIVE overlay in ./overlay.
-# Read-only reference; apply with `patch -p1` from the repo root only on a scratch copy.
-# Regenerate with: python alternatives/category_rules/run_alt.py patch
+# ALTERNATIVE IMPLEMENTATION (category rules, soft floor, SAscore-only profile).
+# Not this repo's pipeline. This patch is the whole alternative: the exact change to eight
+# of main's files (see "patched" in BASE.json) plus two new files. Each file it changes or
+# adds starts with a five-line ALTERNATIVE banner, except compare.py, which carries a
+# one-line label at the change.
+# Apply only to a scratch copy:  python alternatives/category_rules/run_alt.py scratch
+# Rewrite from an edited copy:   python alternatives/category_rules/run_alt.py save-patch DIR
 #
-# Each overlay file also carries a five-line ALTERNATIVE banner at its top, which appears
-# below as added lines. compare.py is not copied into the overlay: it is edited in place by
-# edits.json, so its hunks below carry a one-line label instead of the banner.
 
 --- a/oxtr_design_bench/tpp.py
 +++ b/oxtr_design_bench/tpp.py

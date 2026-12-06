@@ -19,8 +19,11 @@ table does not depend on the molecules:
 
 Two things are written:
 
-  1. One row per candidate (identifier only, no structure): every ADMET-AI endpoint,
-     its DrugBank-approved percentile, and a domain check.
+  1. One row per candidate (identifier only, no structure): every ADMET-AI endpoint
+     and a domain check. Columns that repeat what the repo already holds are dropped
+     (see slim_columns): the descriptors and alerts that main's candidate and control
+     tables already carry, and every DrugBank percentile except the one the ranking
+     reads, since each percentile is a transform of the raw column beside it.
   2. The endpoint metadata ADMET-AI ships (task type, reported AUROC / AUPRC / R^2 /
      MAE on its own test split), so the reported error travels with the predictions.
 
@@ -42,10 +45,30 @@ from pathlib import Path
 
 import numpy as np
 
+# Descriptor and alert columns ADMET-AI adds that main's data/shortlist/candidates.csv and
+# data/control/*_random50.csv already carry under other names (mw, clogp, hba, hbd, qed,
+# tpsa, pains_pass). Main's values are the authoritative ones; ADMET-AI's PAINS_alert
+# even disagrees with main's pains_pass for some molecules. Lipinski is a function of
+# four of them.
+MAIN_HAS = ("molecular_weight", "logP", "hydrogen_bond_acceptors",
+            "hydrogen_bond_donors", "Lipinski", "QED", "tpsa", "PAINS_alert")
+# ADMET-AI also writes "<endpoint>_drugbank_approved_percentile" for every endpoint. Each
+# is a transform of the raw column kept beside it; only this one is read (combos.CTRL).
+PERCENTILE_SUFFIX = "_drugbank_approved_percentile"
+KEEP_PERCENTILE = ("Clearance_Hepatocyte_AZ" + PERCENTILE_SUFFIX,)
+
 K = 3
 RADIUS = 2
 NBITS = 1024
 ALPHA = 0.05
+
+
+def slim_columns(columns):
+    """The columns to write: everything except what main already holds and the
+    percentile columns that only restate a raw column."""
+    return [c for c in columns
+            if c not in MAIN_HAS
+            and not (c.endswith(PERCENTILE_SUFFIX) and c not in KEEP_PERCENTILE)]
 
 
 def _read_rows(path: str) -> list[dict[str, str]]:
@@ -109,12 +132,13 @@ def main(argv: list[str] | None = None) -> int:
 
     assert "smiles" not in {c.lower() for c in preds.columns}, "structures must not be written"
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    preds.to_csv(args.out, index=False)
+    preds[slim_columns(preds.columns)].to_csv(args.out, index=False)
 
     if args.error_out:
         # Reported error, copied from the package, plus how the check was calibrated.
         with open(res / "admet.csv", newline="", encoding="utf-8") as fh:
             meta = list(csv.DictReader(fh))
+        meta = [r for r in meta if r["id"] not in MAIN_HAS]
         for r in meta:
             r["admet_ai_version"] = md.version("admet-ai")
         meta.append({"category": "Domain check", "id": "drugbank_knn3_distance",

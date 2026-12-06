@@ -41,6 +41,43 @@ def test_a_dominant_molecule_is_always_first():
     assert list(np.round(r["expected_rank"], 6)) == [1.0, 2.0, 3.0]
 
 
+def _admet_tool():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "admet_predictions", ROOT / "tools" / "admet_predictions.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_admet_tables_carry_nothing_main_already_holds():
+    """Main's candidate and control tables already carry these descriptors under other
+    names (mw, clogp, hba, hbd, qed, tpsa, pains_pass); the ADMET tables must not
+    repeat them, and must keep only the one percentile column the ranking reads."""
+    tool = _admet_tool()
+    from oxtr_design_bench.triage import combos as cb
+    assert tool.KEEP_PERCENTILE == (cb.CTRL_TERM + tool.PERCENTILE_SUFFIX,)
+    files = sorted((ROOT / "data" / "control").glob("admet_ai_v2_*_random50.csv"))
+    assert len(files) == 3
+    for f in files:
+        with open(f, newline="", encoding="utf-8") as fh:
+            header = next(csv.reader(ln for ln in fh if not ln.startswith("#")))
+        assert not set(header) & set(tool.MAIN_HAS), f.name
+        assert [c for c in header if c.endswith(tool.PERCENTILE_SUFFIX)] == list(
+            tool.KEEP_PERCENTILE), f.name
+        assert tool.slim_columns(header) == header, f.name       # already slim
+        for need in (*cb.SAFETY_TERMS, "drugbank_in_domain", "candidate_id"):
+            assert need in header, (f.name, need)
+
+
+def test_endpoint_error_table_has_no_row_for_a_dropped_column():
+    tool = _admet_tool()
+    with open(ERRORS, newline="", encoding="utf-8") as fh:
+        ids = {r["id"] for r in csv.DictReader(fh)}
+    assert not ids & set(tool.MAIN_HAS)
+    assert "drugbank_knn3_distance" in ids
+
+
 def test_acceptability_rows_and_columns_sum_to_one():
     rng = np.random.default_rng(0)
     r = combos.smaa(rng.uniform(0.1, 1, size=(8, 4)), draws=600, seed=2)

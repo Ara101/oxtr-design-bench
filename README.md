@@ -379,16 +379,22 @@ drug-like small molecules and does not apply to peptides. Details and sources ar
 ### Ranked 14 ways: the released 50 and three control sets of 50
 
 Where a set of 50 was drawn from decides what its rankings can show, so each figure
-title names its source. The control sets are 50 molecules each, drawn uniformly at random
-(seed 20261205) after the released 50 were removed ([data/control/](data/control/));
-they are not candidates and nothing was selected, docked or assayed for them.
+title names its source. The control draws are documented in
+[data/control/README.md](data/control/README.md) and [control_verdict.md](control_verdict.md):
+the cascade from the 25,000 generated molecules through the 7,498 filtered pool to the 229
+that were ranked, the seed, the uniform draw with the released 50 excluded first, and how
+many molecules each draw had available. None of that is repeated here. The control sets are
+not candidates; nothing was selected, docked or assayed for them.
 
-| Set of 50 | Drawn from | Already selected on | Legacy order used for C01 and the correlation |
-|---|---|---|---|
-| The 50 released candidates | the 229 molecules that were ranked | the drug-likeness filter, then the affinity and RL-score cut, then ranking first by the legacy run | reconstructed from the six predicted terms |
-| Control: 229 draw | the 229 molecules that were ranked (179 left after removing the released 50) | the drug-likeness filter, then the affinity and RL-score cut | the recorded final rank of the run that ranked the 229 |
-| Control: pool draw | the 7,498 molecules that passed the drug-likeness filter (7,448 left) | the drug-likeness filter | the recorded final rank of a different run (five terms, no selectivity) |
-| Control: generated draw | the 25,000 generated molecules (24,950 left) | nothing | none exists, so C01 is not available and no correlation is shown |
+What this section adds is the legacy order that C01 and the correlation use for each set,
+because the sets come from runs with different orderings:
+
+| Set of 50 | Legacy order used for C01 and the correlation |
+|---|---|
+| The 50 released candidates | reconstructed from the six predicted terms |
+| Control: 229 draw | the recorded final rank of the run that ranked the 229 |
+| Control: pool draw | the recorded final rank of a different run (five terms, no selectivity) |
+| Control: generated draw | none exists, so C01 is not available and no correlation is shown |
 
 ![The 50 released candidates under 14 ranking procedures](docs/figures/ranking-combos.svg)
 
@@ -432,11 +438,8 @@ score, so a count measured on the released 50 does not carry over to the generat
 - SAscore alone ties 41 of 50 unselected molecules, all 50 of the pool draw, 45 of the 229
   draw and 39 of the released 50. It ranks nothing on the pool draw, and there C05 gives
   exactly C04's order, because a term that is the same for every molecule cannot reorder them.
-- The four-term main ranking (C02) ties 16, 21, 36 and 33 of 50. The first three equal the
-  "tied at d = 1.0000" counts in [control_verdict.md](control_verdict.md), which this
-  reproduces.
-- The 229 draw takes 50 of 179 available molecules (28%), the weakest of the three as a
-  random comparator, though the only one drawn after the affinity cut.
+- The C02 column reproduces the "tied at d = 1.0000" counts that
+  [control_verdict.md](control_verdict.md) reports for the three control sets.
 
 Tied at rank 1, with Spearman correlation against the legacy order in brackets:
 

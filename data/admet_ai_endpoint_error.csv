@@ -1,13 +1,5 @@
 category,id,name,size,task_type,units,minimum,maximum,species,AUPRC,AUROC,R^2,MAE,url,admet_ai_version
-Physicochemical,molecular_weight,Molecular Weight,,regression,Dalton,0.0,inf,-,,,,,https://www.rdkit.org/docs/source/rdkit.Chem.Descriptors.html#rdkit.Chem.Descriptors.MolWt,2.0.1
-Physicochemical,logP,LogP,,regression,log-ratio,-inf,inf,-,,,,,https://www.rdkit.org/docs/source/rdkit.Chem.Crippen.html#rdkit.Chem.Crippen.MolLogP,2.0.1
-Physicochemical,hydrogen_bond_acceptors,Hydrogen Bond Acceptors,,regression,#,0.0,inf,-,,,,,https://www.rdkit.org/docs/source/rdkit.Chem.rdMolDescriptors.html#rdkit.Chem.rdMolDescriptors.CalcNumHBA,2.0.1
-Physicochemical,hydrogen_bond_donors,Hydrogen Bond Donors,,regression,#,0.0,inf,-,,,,,https://www.rdkit.org/docs/source/rdkit.Chem.rdMolDescriptors.html#rdkit.Chem.rdMolDescriptors.CalcNumHBD,2.0.1
-Physicochemical,Lipinski,Lipinski Rule of 5,,regression,# of 4,0.0,4.0,-,,,,,https://en.wikipedia.org/wiki/Lipinski%27s_rule_of_five#Components_of_the_rule,2.0.1
-Physicochemical,QED,Quantitative Estimate of Druglikeness (QED),,regression,-,0.0,1.0,-,,,,,https://www.rdkit.org/docs/source/rdkit.Chem.QED.html#rdkit.Chem.QED.qed,2.0.1
 Physicochemical,stereo_centers,Stereo Centers,,regression,#,0.0,inf,-,,,,,https://www.rdkit.org/docs/source/rdkit.Chem.rdMolDescriptors.html#rdkit.Chem.rdMolDescriptors.CalcNumAtomStereoCenters,2.0.1
-Physicochemical,tpsa,Topological Polar Surface Area (TPSA),,regression,Å^2,0.0,inf,-,,,,,https://www.rdkit.org/docs/source/rdkit.Chem.rdMolDescriptors.html#rdkit.Chem.rdMolDescriptors.CalcTPSA,2.0.1
-Physicochemical,PAINS_alert,PAINS Alert,,regression,#,0.0,inf,-,,,,,https://www.rdkit.org/docs/GettingStartedInPython.html#filtering-unwanted-substructures,2.0.1
 Physicochemical,BRENK_alert,BRENK Alert,,regression,#,0.0,inf,-,,,,,https://www.rdkit.org/docs/GettingStartedInPython.html#filtering-unwanted-substructures,2.0.1
 Physicochemical,NIH_alert,NIH Alert,,regression,#,0.0,inf,-,,,,,https://www.rdkit.org/docs/GettingStartedInPython.html#filtering-unwanted-substructures,2.0.1
 Absorption,HIA_Hou,Human Intestinal Absorption,578,classification,-,0.0,1.0,human,0.9994842348250168,0.9940232101885412,,,https://tdcommons.ai/single_pred_tasks/adme/#hia-human-intestinal-absorption-hou-et-al,2.0.1
