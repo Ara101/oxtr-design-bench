@@ -4,7 +4,10 @@ Kept apart from the README on purpose. The project is not focused on oral drugs,
 three of the four terms in main's evidence-tiered ranking (C02 in the figures) were built
 on oral small-molecule data. The ranking on this branch is unchanged from main; these
 terms appear in the figures only in C02 (main's four-term ranking) and C11 (a what-if
-that adds them to SAscore plus ADMET safety).
+that adds them to SAscore plus ADMET safety). A separate, labelled alternative that turns
+them into zero-weight flags in the pipeline itself is in
+[alternatives/category_rules/](../alternatives/category_rules/README.md); it is not used by
+this repo's pipeline.
 
 ## The four terms in main's ranking
 

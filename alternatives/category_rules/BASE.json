@@ -1,0 +1,21 @@
+{
+ "_note": "ALTERNATIVE IMPLEMENTATION (category rules, soft floor, SAscore-only profile) -- not this repo's pipeline. Read alternatives/category_rules/README.md.",
+ "derived_from_commit": "a24b9b4",
+ "main_commit": "1f34b4e9293920735d4b5edf15d3583ce1e1265e",
+ "replaces": {
+  "oxtr_design_bench/tpp.py": "990664b405397c8c6effaf0c5e18eae5355f3701edc6bb08b453af468b7e344f",
+  "oxtr_design_bench/triage/evidence.py": "fee73dccfc1d76da6d5ee7cc1997f762a9f44d455a667650b955a4dc5e9107f2",
+  "tpps/labor_induction.yaml": "7e882d6f0b8c10e38c50f6a833879955eb596d9a4150ad05d9dcaef8c20eeffb",
+  "tpps/tocolytic.yaml": "09d9791971d6fb836ea40986dfa9102714919b44cd7842d31c4fec0611f0b90e",
+  "tpps/pph_heat_stable.yaml": "53f7508a5fff37f6dcd8e1545ea0b7cb4ac8c229df3e8ef005e621e339756e68",
+  "tests/test_tpp.py": "20208020a72f19ce4a024631e00a33a1146c722d76e1c85deeb7fcb7031c13ab",
+  "tests/test_evidence_ranking.py": "377fab4406ca24009c43e2485c441d9b78c0ade8f564dda1b636f2d37342d4e4"
+ },
+ "edits": {
+  "oxtr_design_bench/compare.py": "21519ad3871b60ce7e6e3783d681421741869c6e7ffe8b44098bd993738c6244"
+ },
+ "adds": [
+  "oxtr_design_bench/triage/control_check.py",
+  "tests/test_soft_floor.py"
+ ]
+}

@@ -342,6 +342,12 @@ documents the retrospective analysis and the exploratory change to top-10 ablati
 > `oxtr_design_bench/triage/combos.py` (row C03 of the 14 ways below). The ranking
 > in the pipeline is unchanged from main. No measured OXTR activity exists for the 50
 > candidates, so none of the three is shown to be better.
+>
+> **An alternative implementation is kept separately.** The same third procedure coded as a
+> pipeline change (category rules, soft floor, SAscore-only profile) lives in
+> [alternatives/category_rules/](alternatives/category_rules/README.md). It is not used by
+> the pipeline, the tests or the profiles in this repo, and every file in it is labelled as an
+> alternative. It gives the same numbers (39 tied, rho -0.267).
 
 ![The same 50 candidates under the legacy fixed-weight composite (50 distinct ranks), the evidence-tiered ranking (33 tied at rank 1), and the SAscore-only ranking (39 tied at rank 1)](docs/figures/ranking-comparison-three-way.svg)
 
