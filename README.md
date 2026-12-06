@@ -346,45 +346,108 @@ is not oral-specific, but it was fitted on drug-like small molecules and does no
 to peptides. Details, sources and the peptide result are in
 [docs/oral-drug-terms.md](docs/oral-drug-terms.md). Literature is in [notes.md](notes.md).
 
-### Same 50 candidates, ranked 14 ways
+### Ranked 14 ways: the released 50 and three control sets of 50
 
-![The same 50 candidates under 14 ranking procedures: the legacy composite, the main-branch evidence-tiered ranking, and 12 combinations of SAscore, ADMET-AI safety endpoints, a DrugBank domain gate, Pareto fronts, SMAA weight sampling and maximin aggregation](docs/figures/ranking-combos.svg)
+Where a set of 50 was drawn from decides what its rankings can show, so each figure
+title names its source. The control sets are 50 molecules each, drawn uniformly at random
+(seed 20261205) after the released 50 were removed ([data/control/](data/control/));
+they are not candidates and nothing was selected, docked or assayed for them.
 
-| | Ranks on | Aggregation | Tied at rank 1 | Spearman vs legacy |
+| Set of 50 | Drawn from | Already selected on | Legacy order used for C01 and the correlation |
+|---|---|---|---|
+| The 50 released candidates | the 229 molecules that were ranked | the drug-likeness filter, then the affinity and RL-score cut, then ranking first by the legacy run | reconstructed from the six predicted terms |
+| Control: 229 draw | the 229 molecules that were ranked (179 left after removing the released 50) | the drug-likeness filter, then the affinity and RL-score cut | the recorded final rank of the run that ranked the 229 |
+| Control: pool draw | the 7,498 molecules that passed the drug-likeness filter (7,448 left) | the drug-likeness filter | the recorded final rank of a different run (five terms, no selectivity) |
+| Control: generated draw | the 25,000 generated molecules (24,950 left) | nothing | none exists, so C01 is not available and no correlation is shown |
+
+![The 50 released candidates under 14 ranking procedures](docs/figures/ranking-combos.svg)
+
+![50 control molecules drawn from the 229-molecule ranking input, ranked 14 ways](docs/figures/ranking-combos-control-selective229.svg)
+
+![50 control molecules drawn from the 7,498-molecule filtered pool, ranked 14 ways](docs/figures/ranking-combos-control-pool.svg)
+
+![50 control molecules drawn from the 25,000 generated, ranked 14 ways](docs/figures/ranking-combos-control-generated.svg)
+
+| | Ranks on | Aggregation |
+|---|---|---|
+| C01 | Legacy six terms | Fixed-weight sum |
+| C02 | QED, SAscore, solubility, TPSA shape | Geometric mean (main) |
+| C03 | SAscore | Single term |
+| C04 | ADMET safety (hERG, DILI, AMES, CYP3A4/2D6/2C9) | Geometric mean |
+| C05 | SAscore + safety | Geometric mean |
+| C06 | SAscore + safety, out-of-domain molecules abstain | Geometric mean |
+| C07 | SAscore + safety | Pareto fronts |
+| C08 | SAscore + safety | SMAA, weights unknown |
+| C09 | Safety only | SMAA |
+| C10 | SAscore + safety, domain gate | SMAA |
+| C11 | SAscore + safety + QED, solubility, TPSA (what-if) | Geometric mean |
+| C12 | SAscore + safety + clearance (inference) | Geometric mean |
+| C13 | SAscore + safety | Worst term (maximin) |
+| C14 | SAscore + safety, domain gate | Pareto fronts |
+
+**Why the source of the 50 matters.** Each selection stage moves the inputs the rankings
+score, so a count measured on the released 50 does not carry over to the generator's output.
+
+| set of 50 | median MW | tied at rank 1 by SAscore alone (C03) | tied at rank 1, main (C02) | median predicted safety | vs generated draw (p) | inside DrugBank domain |
+|---|---|---|---|---|---|---|
+| 25,000 generated (draw) | 324 | 41/50 | 16/50 | 0.458 | reference | 49/50 |
+| 7,498 filtered pool (draw) | 297 | 50/50 | 21/50 | 0.539 | 0.104 | 49/50 |
+| 229 ranking input (draw) | 269 | 45/50 | 36/50 | 0.592 | <0.001 | 48/50 |
+| released 50 (top 50 of the 229) | 275 | 39/50 | 33/50 | 0.621 | <0.001 | 48/50 |
+
+- Median predicted safety rises at every stage (0.458, 0.539, 0.592, 0.621). Median molecular
+  weight falls from 324 to 269 over the first three sets and is 275 for the released 50. The
+  step from the generated draw to the pool draw is within sampling noise (p = 0.10); the
+  later two are not (p < 0.001).
+- SAscore alone ties 41 of 50 unselected molecules, all 50 of the pool draw, 45 of the 229
+  draw and 39 of the released 50. It ranks nothing on the pool draw, and there C05 gives
+  exactly C04's order, because a term that is the same for every molecule cannot reorder them.
+- The four-term main ranking (C02) ties 16, 21, 36 and 33 of 50. The first three equal the
+  "tied at d = 1.0000" counts in [control_verdict.md](control_verdict.md), which this
+  reproduces.
+- The 229 draw takes 50 of 179 available molecules (28%), the weakest of the three as a
+  random comparator, though the only one drawn after the affinity cut.
+
+Tied at rank 1, with Spearman correlation against the legacy order in brackets:
+
+| ranking | generated draw | pool draw | 229 draw | released 50 |
 |---|---|---|---|---|
-| C01 | Legacy six terms | Fixed-weight sum | 1 | n/a |
-| C02 | QED, SAscore, solubility, TPSA shape | Geometric mean (main) | 33 | -0.04 |
-| C03 | SAscore | Single term | 39 | -0.27 |
-| C04 | ADMET safety (hERG, DILI, AMES, CYP3A4/2D6/2C9) | Geometric mean | 1 | +0.17 |
-| C05 | SAscore + safety | Geometric mean | 1 | +0.10 |
-| C06 | SAscore + safety, 2 out-of-domain molecules abstain | Geometric mean | 1 | +0.06 |
-| C07 | SAscore + safety | Pareto fronts | 18 | +0.13 |
-| C08 | SAscore + safety | SMAA, weights unknown | 1 | +0.16 |
-| C09 | Safety only | SMAA | 1 | +0.18 |
-| C10 | SAscore + safety, domain gate | SMAA | 1 | +0.17 |
-| C11 | SAscore + safety + QED, solubility, TPSA (what-if) | Geometric mean | 1 | +0.18 |
-| C12 | SAscore + safety + clearance (inference) | Geometric mean | 1 | -0.09 |
-| C13 | SAscore + safety | Worst term (maximin) | 1 | -0.02 |
-| C14 | SAscore + safety, domain gate | Pareto fronts | 16 | +0.19 |
+| C01 Legacy fixed-weight composite | n/a | 1 (ref.) | 1 (ref.) | 1 (ref.) |
+| C02 Evidence-tiered ranking (main) | 16 (n/a) | 21 (+0.23) | 36 (−0.23) | 33 (−0.03) |
+| C03 SAscore only | 41 (n/a) | 50 (n/a) | 45 (−0.26) | 39 (−0.27) |
+| C04 ADMET safety only | 1 (n/a) | 1 (+0.33) | 1 (−0.01) | 1 (+0.17) |
+| C05 SAscore + ADMET safety | 1 (n/a) | 1 (+0.33) | 1 (−0.14) | 1 (+0.10) |
+| C06 SAscore + safety, domain gate | 1 (n/a) | 1 (+0.32) | 1 (−0.10) | 1 (+0.06) |
+| C07 SAscore + safety, Pareto fronts | 18 (n/a) | 13 (+0.13) | 17 (+0.05) | 18 (+0.13) |
+| C08 SAscore + safety, SMAA | 1 (n/a) | 1 (+0.33) | 1 (−0.06) | 1 (+0.16) |
+| C09 ADMET safety only, SMAA | 1 (n/a) | 1 (+0.33) | 1 (+0.02) | 1 (+0.18) |
+| C10 SAscore + safety, domain gate + SMAA | 1 (n/a) | 1 (+0.32) | 1 (−0.05) | 1 (+0.17) |
+| C11 SAscore + safety + oral terms (what-if) | 1 (n/a) | 1 (+0.39) | 1 (−0.15) | 1 (+0.18) |
+| C12 SAscore + safety + clearance (inference) | 1 (n/a) | 1 (+0.27) | 1 (−0.22) | 1 (−0.09) |
+| C13 SAscore + safety, worst-term (maximin) | 1 (n/a) | 1 (+0.31) | 1 (+0.02) | 1 (−0.02) |
+| C14 SAscore + safety, domain gate + Pareto | 18 (n/a) | 13 (+0.10) | 15 (+0.02) | 16 (+0.19) |
 
-What the 14 rankings show, all measured on these 50 candidates:
+What the rankings show, all measured on these four sets of 50:
 
-- **Which terms rank matters more than how they are combined.** The nine rankings that
-  use ADMET safety endpoints and have no ties agree with each other (pairwise Spearman
-  0.39 to 1.00). SMAA, which assumes no weights, agrees with fixed equal-group weights
-  (0.88 for C05 vs C08). The clearance term (C12) and worst-term aggregation (C13) are the
-  least similar to the rest.
-- **They all disagree with the legacy order.** Their top 10 shares 0 to 3 of the legacy top 10.
-- **The top 10 is stable across the nine:** six candidates are in the top 10 of at least
-  eight of the nine.
-- **Pareto fronts do not separate seven terms:** 4 fronts, with 16 to 18 candidates tied on
-  the first.
-- **Ties:** the ADMET-based orderings separate all 50; the oral-term ordering leaves 33 tied
-  and SAscore alone leaves 39.
+- **Safety-based rankings separate all 50 molecules in every set.** C02 and C03 do not (above),
+  and Pareto fronts leave 13 to 18 tied on the first front.
+- **Which terms rank matters more than how they are combined, in every set.** Among the nine
+  rankings that use ADMET safety and have no ties, pairwise Spearman ranges from 0.33 to 1.00
+  (released), 0.44 to 1.00 (generated), 0.60 to 1.00 (pool) and 0.37 to 1.00 (229). SMAA, which
+  assumes no weights, agrees with fixed equal-group weights (C05 against C08: 0.85, 0.99, 1.00
+  and 0.86).
+- **The top 10 is stable in part.** Molecules in the top 10 of at least 8 of the 9: 6
+  (released), 8 (generated), 8 (pool), 5 (229).
+- **Agreement with the legacy order is weak and depends on the set.** Top-10 overlap with it is
+  0 to 3 (released), 3 to 6 (pool) and 2 to 3 (229). With 50 molecules a correlation needs
+  |rho| of about 0.28 to differ from zero at the 5% level: only the pool draw shows a positive
+  link (+0.27 to +0.39 for the nine; C12 is the one just under the line), and a correlation
+  with the legacy order checks neither ranking.
 
-None of this shows a ranking is better. No measured OXTR activity exists for these
-candidates, and the OXTR affinity model stays a flag in every row (0 of 50 inside its
-domain). Choices made, all declared and none fitted:
+None of this shows a ranking is better. No measured OXTR activity exists for any of these
+molecules, and the OXTR affinity model stays a flag in every row (0 of the 50 released
+candidates are inside its domain; it was not evaluated for the controls, which have no
+predictions). Choices made, all declared and none fitted:
 
 - ADMET-AI v2 probabilities are not calibrated risks. The safety desirability is d = 1 - p,
   which preserves order and nothing more. Reported test AUROC for the six endpoints is 0.84
@@ -395,13 +458,30 @@ domain). Choices made, all declared and none fitted:
 - The domain check compares each molecule with the DrugBank-approved set shipped with ADMET-AI
   (mean distance to 3 nearest neighbours, 95th percentile of that set's own distances).
   This is weaker than comparing with each model's own training data, which was not available
-  offline. Two of 50 fall outside it.
+  offline. Outside it: 2 of the released 50, 1 of the generated draw, 1 of the pool draw, 2 of
+  the 229 draw.
 - Weights are equal per group (SAscore one group, safety one group, and so on) except in
   SMAA, which draws them uniformly.
+- C02 uses main's aggregator, with no soft floor, so a zero desirability still ends a molecule.
+  The other rows floor a zero at 0.05.
+- The legacy order for the control draws is the one the source run recorded, never recomputed:
+  no legacy terms exist for these molecules. The default is the recorded final rank;
+  `--legacy-basis composite` orders by the recorded composite score instead. On the pool draw
+  that changes each correlation by at most 0.08; on the 229 draw by up to 0.33, and some signs
+  flip.
 
-To reproduce (the prediction table carries the shortlist identifiers and is not on the
-release allow-list, so it is not committed; regenerate it, or add it to
-`data/shortlist/RELEASED.txt` with the owner's sign-off):
+**Open question for the data owner.** In both control draws the recorded final rank and the
+recorded composite score disagree on the order (Spearman -0.62 in the 229 draw, -0.79 in the
+pool draw), although they agree exactly for the released 50. In the 229 draw, 17 of 50
+molecules have a recorded composite above the lowest composite among the released 50 yet
+rank below all of them, so "the 50 best by composite" does not hold for the composite as
+recorded. This branch does not resolve it; `tests/test_combos.py` pins the fact so a
+regenerated control file is noticed.
+
+To reproduce (the released-50 prediction table carries the shortlist identifiers and is not on
+the release allow-list, so it is not committed; regenerate it, or add it to
+`data/shortlist/RELEASED.txt` with the owner's sign-off. The control tables carry control
+identifiers and predictions only, no structures, and are committed):
 
 ```bash
 pip install admet-ai    # only to regenerate predictions; pulls torch
@@ -409,6 +489,13 @@ python tools/admet_predictions.py --candidates data/shortlist/candidates.csv \
     --out data/shortlist/admet_ai_v2.csv --error-out data/admet_ai_endpoint_error.csv
 python -m oxtr_design_bench.triage.combos --out out/combos
 python tools/make_combos_figure.py out/combos/combos.json docs/figures/ranking-combos.svg
+
+# a control draw: generated | pool | selective229 (no ADMET-AI install needed)
+python -m oxtr_design_bench.triage.combos --pool pool --out out/combos_pool
+python tools/make_combos_figure.py out/combos_pool/combos.json \
+    docs/figures/ranking-combos-control-pool.svg
+
+python tools/pool_summary.py        # the two tables above
 ```
 
 ## Was the software even looking at the drug target?

@@ -180,3 +180,212 @@ def test_endpoints_with_negative_reported_r2_are_never_rankers():
         assert float(meta[n]["R^2"]) < 0
     assert "VDss_Lombardo" not in combos.SAFETY_TERMS
     assert "Half_Life_Obach" not in combos.SAFETY_TERMS
+
+
+# -- the three control draws (data/control/) --------------------------------
+# These use only committed files, so unlike the released-50 tests above they run
+# on a clean clone.
+CONTROL = ROOT / "data" / "control"
+POOL_KEYS = ("generated", "pool", "selective229")
+
+
+@pytest.fixture(scope="module")
+def pool_tables():
+    out = {}
+    for k in POOL_KEYS:
+        name = combos.POOLS[k]["csv"]
+        out[k] = combos.load_pool(CONTROL / name,
+                                  CONTROL / f"admet_ai_v2_{name}", k)
+    return out
+
+
+@pytest.fixture(scope="module")
+def pool_results(pool_tables):
+    tpp = load_tpp(TPP)
+    return {k: {r.key: r for r in combos.run_all(t, tpp)}
+            for k, t in pool_tables.items()}
+
+
+def test_every_control_draw_has_50_molecules_with_an_admet_row(pool_tables):
+    for k, t in pool_tables.items():
+        assert len(t.ids) == 50 == len(set(t.ids)), k
+        assert set(t.admet) == set(t.ids) == set(t.in_domain), k
+    assert [sum(t.in_domain.values()) for t in pool_tables.values()] == [49, 49, 48]
+
+
+def test_control_draws_do_not_overlap_the_released_50(pool_tables):
+    with open(SHORTLIST / "candidates.csv", newline="", encoding="utf-8") as fh:
+        released = {r["smiles"] for r in csv.DictReader(fh)}
+    for k, name in ((k, combos.POOLS[k]["csv"]) for k in POOL_KEYS):
+        drawn = {r["smiles"] for r in combos._read_commented(CONTROL / name)}
+        assert not (drawn & released), k
+
+
+def test_control_admet_tables_carry_no_structures_and_no_shortlist_ids():
+    for k in POOL_KEYS:
+        path = CONTROL / f"admet_ai_v2_{combos.POOLS[k]['csv']}"
+        text = path.read_text(encoding="utf-8")
+        header = text.splitlines()[0].lower().split(",")
+        assert "smiles" not in header, path.name
+        import re
+        # the patterns are assembled from pieces so this file does not itself
+        # contain a shortlist identifier literal (tools/leak_check.py)
+        forbidden = ["rank" + r"\d\d", "top50" + "_candidates",
+                     "ranked" + "_candidates_"]
+        assert not re.search("|".join(forbidden), text)
+
+
+def test_the_main_baseline_reproduces_the_published_control_counts(pool_results):
+    """control_verdict.md: tied at d = 1.0000 in 16/50, 21/50 and 36/50."""
+    got = [pool_results[k]["C02"].extra["n_desirability_1_0000"] for k in POOL_KEYS]
+    assert got == [16, 21, 36]
+    assert [pool_results[k]["C02"].n_tied_top for k in POOL_KEYS] == [16, 21, 36]
+
+
+def test_the_main_baseline_keeps_a_zero_as_a_zero():
+    """C02 is main's aggregator: no soft floor. The other combos floor at 0.05."""
+    d, w = {"a": 0.0, "b": 1.0}, {"a": 0.5, "b": 0.5}
+    assert combos.geometric(d, w, floor=None) == 0.0
+    assert combos.geometric(d, w) > 0.0
+
+
+def test_no_legacy_composite_is_invented_for_the_generated_draw(pool_tables,
+                                                                pool_results):
+    t, r = pool_tables["generated"], pool_results["generated"]
+    assert t.legacy_scores is None and not t.legacy_inputs
+    c1 = r["C01"]
+    assert all(v is None for v in c1.rank.values()) and c1.n_ranked == 0
+    assert "unavailable" in c1.extra
+    assert all(x.spearman_vs_legacy is None for x in r.values())
+
+
+def _recorded(pool, which):
+    """(id -> recorded final rank, id -> recorded composite) for a control draw."""
+    rows = combos._read_commented(CONTROL / combos.POOLS[pool]["csv"])
+    full = [c for c in rows[0] if all(r[c] != "" for r in rows)]   # populated columns
+    rk = next(c for c in full if c == "legacy_final_rank"
+              or c.startswith("alt_final_rank_"))
+    sc = next(c for c in full if c == "legacy_composite_score"
+              or c.startswith("alt_composite_"))
+    return ({r["candidate_id"]: float(r[rk]) for r in rows},
+            {r["candidate_id"]: float(r[sc]) for r in rows})
+
+
+def test_c01_follows_the_recorded_final_rank_by_default(pool_tables, pool_results):
+    for k in ("selective229", "pool"):
+        rank, _ = _recorded(k, "rank")
+        c1 = pool_results[k]["C01"]
+        assert c1.n_ranked == 50 and c1.n_distinct == 50
+        assert sorted(c1.rank, key=c1.rank.get) == sorted(rank, key=rank.get), k
+    assert "different run" in pool_tables["pool"].legacy_source
+    assert "selected the released 50" in pool_tables["selective229"].legacy_source
+    assert "final rank" in pool_tables["pool"].legacy_source
+
+
+def test_c01_can_follow_the_recorded_composite_instead():
+    for k in ("selective229", "pool"):
+        name = combos.POOLS[k]["csv"]
+        t = combos.load_pool(CONTROL / name, CONTROL / f"admet_ai_v2_{name}", k,
+                             legacy_basis="composite")
+        _, comp = _recorded(k, "composite")
+        r = combos.run_all(t, load_tpp(TPP), [combos.COMBOS[0]])[0]
+        assert sorted(r.rank, key=r.rank.get) == sorted(comp, key=comp.get,
+                                                        reverse=True), k
+        assert "composite score" in t.legacy_source
+
+
+def test_known_discrepancy_final_rank_is_not_composite_order_in_the_draws():
+    """In both control draws the recorded final rank and the recorded composite
+    score do not order the molecules the same way, although they do for the
+    released 50. This pins that fact so a regenerated control file is noticed; it is
+    why the default basis is declared and why --legacy-basis exists."""
+    from scipy import stats
+    for k in ("selective229", "pool"):
+        rank, comp = _recorded(k, "rank")
+        ids = list(rank)
+        rho = stats.spearmanr([rank[i] for i in ids], [comp[i] for i in ids]).statistic
+        assert -0.95 < rho < -0.3, (k, rho)           # related, but not monotone
+    with open(SHORTLIST / "candidates.csv", newline="", encoding="utf-8") as fh:
+        rel = list(csv.DictReader(fh))
+    rho = stats.spearmanr([float(r["legacy_final_rank"]) for r in rel],
+                          [float(r["legacy_composite_score"]) for r in rel]).statistic
+    assert rho == pytest.approx(-1.0)
+
+
+def test_oxtr_domain_is_not_claimed_for_the_control_draws(pool_tables):
+    assert all(t.oxtr_in_domain is None for t in pool_tables.values())
+
+
+def test_when_every_molecule_has_sa_desirability_one_sascore_alone_ranks_nothing(
+        pool_results):
+    r = pool_results["pool"]
+    assert r["C03"].n_tied_top == 50 and r["C03"].n_distinct == 1
+    assert r["C03"].spearman_vs_legacy is None            # undefined, not zero
+    # a constant term cannot reorder anything, so SAscore + safety orders like safety
+    assert r["C05"].rank == r["C04"].rank
+
+
+def test_the_writer_records_which_population_the_50_came_from(tmp_path, pool_tables,
+                                                              pool_results):
+    import json
+    for k, t in pool_tables.items():
+        combos.write(list(pool_results[k].values()), tmp_path / k, t)
+        doc = json.loads((tmp_path / k / "combos.json").read_text())
+        assert doc["pool"] == k and doc["title"] == t.title
+        assert doc["oxtr_affinity_in_domain"] is None
+    assert "25,000" in pool_tables["generated"].title
+    assert "7,498" in pool_tables["pool"].title
+    assert "229" in pool_tables["selective229"].title
+
+
+def test_each_figure_title_names_its_population(tmp_path, pool_tables, pool_results):
+    import subprocess, sys
+    import xml.dom.minidom
+    want = {"generated": "25,000 generated", "pool": "7,498-molecule filtered pool",
+            "selective229": "229-molecule ranking input"}
+    for k, t in pool_tables.items():
+        combos.write(list(pool_results[k].values()), tmp_path / k, t)
+        svg = tmp_path / f"{k}.svg"
+        subprocess.run([sys.executable, str(ROOT / "tools" / "make_combos_figure.py"),
+                        str(tmp_path / k / "combos.json"), str(svg)], check=True,
+                       capture_output=True)
+        xml.dom.minidom.parse(str(svg))                    # well-formed
+        text = svg.read_text(encoding="utf-8")
+        assert want[k] in text.split("</title>")[0], k
+        assert "ranked 14 ways" in text
+
+
+def test_agreement_block_matches_an_independent_calculation(pool_results):
+    import itertools
+    from scipy import stats
+    for k, r in pool_results.items():
+        a = combos.agreement(list(r.values()))
+        free = a["tie_free_combos"]
+        assert free == ["C04", "C05", "C06", "C08", "C09", "C10", "C11", "C12", "C13"]
+        vals = []
+        for p, q in itertools.combinations(free, 2):
+            sh = [i for i in r[p].rank if r[p].rank[i] is not None
+                  and r[q].rank[i] is not None]
+            vals.append(stats.spearmanr([r[p].rank[i] for i in sh],
+                                        [r[q].rank[i] for i in sh]).statistic)
+        assert a["pairwise_spearman_min"] == pytest.approx(min(vals))
+        assert a["pairwise_spearman_max"] == pytest.approx(max(vals))
+        assert (a["top10_overlap_with_legacy_min_max"] is None) == (k == "generated")
+
+
+def test_committed_control_figures_match_what_the_code_produces(tmp_path, pool_tables,
+                                                                pool_results):
+    """A figure that has drifted from the data is a stale claim."""
+    import subprocess, sys
+    names = {"generated": "ranking-combos-control-generated.svg",
+             "pool": "ranking-combos-control-pool.svg",
+             "selective229": "ranking-combos-control-selective229.svg"}
+    for k, t in pool_tables.items():
+        combos.write(list(pool_results[k].values()), tmp_path / k, t)
+        svg = tmp_path / names[k]
+        subprocess.run([sys.executable, str(ROOT / "tools" / "make_combos_figure.py"),
+                        str(tmp_path / k / "combos.json"), str(svg)], check=True,
+                       capture_output=True)
+        committed = ROOT / "docs" / "figures" / names[k]
+        assert svg.read_text(encoding="utf-8") == committed.read_text(
+            encoding="utf-8"), f"{names[k]} is stale: rerun tools/make_combos_figure.py"

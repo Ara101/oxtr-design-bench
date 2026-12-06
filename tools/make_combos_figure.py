@@ -1,19 +1,32 @@
-"""Build docs/figures/ranking-combos.svg from out/combos/combos.json.
+"""Build a "ranked 14 ways" figure from a combos.json.
 
     python -m oxtr_design_bench.triage.combos --out out/combos
     python tools/make_combos_figure.py out/combos/combos.json docs/figures/ranking-combos.svg
 
-Every number in the figure is read from combos.json. One row per ranking; each row
-is the same 50 candidates ordered by that ranking. Candidates a ranking cannot tell
-apart share one wide bar. Grey outlined cells abstained.
+    python -m oxtr_design_bench.triage.combos --pool generated --out out/combos_generated
+    python tools/make_combos_figure.py out/combos_generated/combos.json \
+        docs/figures/ranking-combos-generated.svg
+
+Every number and every word that names the set of 50 is read from combos.json, so
+the title always says which population the 50 came from. One row per ranking; each
+row is the same 50 molecules ordered by that ranking. Molecules a ranking cannot
+tell apart share one wide bar. Grey outlined cells abstained. A row whose procedure
+cannot be run on this population (the legacy composite, where none was ever
+computed) says so in words instead of showing bars.
 """
 import json
 import sys
+from xml.sax.saxutils import escape
 
 src, out = sys.argv[1:3]
 doc = json.load(open(src))
 combos = doc["combos"]
 n = doc["n_candidates"]
+is_released = doc.get("pool", "released50") == "released50"
+noun = "candidates" if is_released else "molecules"
+title = f'{doc.get("title", f"Same {n} candidates")}, ranked {len(combos)} ways'
+population = doc.get("population", "")
+legacy_source = doc.get("legacy_source", "reconstructed legacy composite")
 
 LEFT, STEP, W = 318.0, 8.3, 7.1
 ROW0, ROWH, CELLH = 118.0, 33.0, 17.0
@@ -47,6 +60,11 @@ for k, c in enumerate(combos):
         groups.append(cur)
     x = LEFT
     parts = []
+    unavailable = c.get("extra", {}).get("unavailable")
+    if unavailable:
+        parts.append(f'<text class="t2" x="{LEFT:.1f}" y="{y + 13:.1f}" '
+                     f'font-size="12" font-style="italic">not available: no legacy '
+                     f'composite was ever run on this population</text>')
     for g in groups:
         w = len(g) * STEP - (STEP - W)
         parts.append(f'<rect class="{klass(c)}" x="{x:.1f}" y="{y:.1f}" '
@@ -59,8 +77,8 @@ for k, c in enumerate(combos):
     rho = c["spearman_vs_legacy"]
     rho_t = "n/a" if rho is None else f"{rho:+.2f}".replace("-", "−")
     if c["key"] == "C01":
-        rho_t = "ref."
-    tied = c["n_tied_top"]
+        rho_t = "n/a" if unavailable else "ref."
+    tied = "n/a" if unavailable else c["n_tied_top"]
     label = f'{c["key"]}  {c["label"]}'
     weight = "650" if c["baseline"] else "500"
     rows.append(
@@ -72,9 +90,47 @@ for k, c in enumerate(combos):
         f'text-anchor="end">{rho_t}</text>')
 
 n_abst = len(doc["drugbank_domain_abstentions"])
+leg = combos[0]
+no_legacy = bool(leg.get("extra", {}).get("unavailable"))
+main_row = combos[1]
+if no_legacy:
+    leg_desc = ("No legacy composite exists for this population, so no row can be "
+                "compared with it. ")
+elif leg["n_distinct"] == n:
+    leg_desc = f"The legacy composite separates all {n}. "
+else:
+    leg_desc = ""
+if is_released:
+    pop_line = f"Selected as {population}."
+else:
+    pop_line = (f"Drawn uniformly at random (seed 20261205) from {population}, "
+                f"after the released 50 were removed.")
+if no_legacy:
+    rho_line = ("No legacy composite exists for this population, so the correlation "
+                "with it is not shown.")
+else:
+    leg_name = ("reconstructed legacy composite"
+                if legacy_source.startswith("reconstructed") else legacy_source)
+    rho_line = f"\u03c1 is the tie-aware Spearman correlation with C01, the {leg_name}."
+undefined = [] if no_legacy else [
+    c["key"] for c in combos[1:]
+    if c["spearman_vs_legacy"] is None and c["n_ranked"] > 0]
+foot = [f"No measured OXTR activity exists for these {noun}, so no row is shown to be "
+        f"better. {n_abst} {'sits' if n_abst == 1 else 'sit'} outside the DrugBank "
+        f"domain.",
+        rho_line]
+if undefined:
+    foot.append(f"n/a: {', '.join(undefined)} ties every molecule, so \u03c1 is "
+                f"undefined.")
+foot.append(pop_line)
+height += 16 * (len(foot) - 2)
+foot_svg = "\n".join(
+    f'<text class="t2" x="36" y="{height - 10 - 16 * (len(foot) - 1 - k)}" '
+    f'font-size="11.5">{escape(line)}</text>' for k, line in enumerate(foot))
+hair_y = height - 10 - 16 * (len(foot) - 1) - 20
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-labelledby="ttl desc">
-<title id="ttl">Same {n} candidates, ranked {len(combos)} ways</title>
-<desc id="desc">Fourteen ranking procedures applied to the same {n} candidates. Each row orders the candidates by one procedure; candidates a procedure cannot tell apart share one wide bar. The legacy composite separates all {n}; the main-branch evidence-tiered ranking leaves {combos[1]["n_tied_top"]} tied at rank 1. No measured OXTR activity exists for these candidates, so no row is shown to be better.</desc>
+<title id="ttl">{escape(title)}</title>
+<desc id="desc">{len(combos)} ranking procedures applied to the same {n} {noun}, which are {escape(population)}. Each row orders them by one procedure; {noun} a procedure cannot tell apart share one wide bar. {escape(leg_desc)}The main-branch evidence-tiered ranking leaves {main_row["n_tied_top"]} tied at rank 1. No measured OXTR activity exists for these {noun}, so no row is shown to be better.</desc>
 <style>
   .surface {{ fill: #ffffff; }}
   .ring    {{ fill: none; stroke: rgba(11,11,11,0.10); }}
@@ -99,8 +155,8 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}"
 </style>
 <rect class="surface" x="0" y="0" width="{width}" height="{height}" rx="10"/>
 <rect class="ring" x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="10"/>
-<text class="t1" x="36" y="44" font-size="19" font-weight="650">Same {n} candidates, ranked {len(combos)} ways</text>
-<text class="t2" x="36" y="66" font-size="13">Each row orders the same candidates by one procedure. A wide bar is a group it cannot tell apart.</text>
+<text class="t1" x="36" y="44" font-size="18.5" font-weight="650">{escape(title)}</text>
+<text class="t2" x="36" y="66" font-size="13">Each row orders the same {n} {noun} by one procedure. A wide bar is a group it cannot tell apart.</text>
 <rect class="legacy" x="36" y="80" width="11" height="11" rx="2.5"/>
 <text class="t2" x="53" y="90" font-size="12">Legacy composite</text>
 <rect class="main" x="170" y="80" width="11" height="11" rx="2.5"/>
@@ -116,9 +172,8 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}"
 <text class="t2" x="{LEFT:.1f}" y="{ROW0 - 8:.1f}" font-size="11">rank 1</text>
 <text class="t2" x="{LEFT + n * STEP:.1f}" y="{ROW0 - 8:.1f}" font-size="11" text-anchor="end">rank {n}</text>
 {chr(10).join(rows)}
-<line class="hair" x1="36" y1="{height - 46}" x2="{width - 36}" y2="{height - 46}" stroke-width="1"/>
-<text class="t2" x="36" y="{height - 26}" font-size="11.5">No measured OXTR activity exists for these candidates, so no row is shown to be better. {n_abst} candidates sit outside the DrugBank domain.</text>
-<text class="t2" x="36" y="{height - 10}" font-size="11.5">&#x3C1; is the tie-aware Spearman correlation with C01, the reconstructed legacy composite.</text>
+<line class="hair" x1="36" y1="{hair_y}" x2="{width - 36}" y2="{hair_y}" stroke-width="1"/>
+{foot_svg}
 </svg>
 '''
 open(out, "w", encoding="utf-8").write(svg)

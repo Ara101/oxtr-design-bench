@@ -9,6 +9,14 @@ torch nor a network.
         --out data/shortlist/admet_ai_v2.csv \
         --error-out data/admet_ai_endpoint_error.csv
 
+The same script runs on the three control draws in data/control/ (lines starting
+with "#" are skipped); --error-out is then left out, because the endpoint error
+table does not depend on the molecules:
+
+    python tools/admet_predictions.py \
+        --candidates data/control/pool_random50.csv \
+        --out data/control/admet_ai_v2_pool_random50.csv
+
 Two things are written:
 
   1. One row per candidate (identifier only, no structure): every ADMET-AI endpoint,
@@ -40,6 +48,13 @@ NBITS = 1024
 ALPHA = 0.05
 
 
+def _read_rows(path: str) -> list[dict[str, str]]:
+    """CSV rows, skipping the leading '#' comment lines the control draws carry."""
+    with open(path, newline="", encoding="utf-8") as fh:
+        lines = [ln for ln in fh if not ln.lstrip().startswith("#")]
+    return list(csv.DictReader(lines))
+
+
 def _fps(smiles: list[str]):
     from rdkit import Chem
     from rdkit.Chem import rdFingerprintGenerator
@@ -65,15 +80,15 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--candidates", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--error-out", required=True)
+    ap.add_argument("--error-out", default=None,
+                    help="also write the endpoint error table (shortlist run only)")
     args = ap.parse_args(argv)
 
     import admet_ai
     from admet_ai import ADMETModel
 
     res = Path(admet_ai.__file__).parent / "resources" / "data"
-    with open(args.candidates, newline="", encoding="utf-8") as fh:
-        cands = list(csv.DictReader(fh))
+    cands = _read_rows(args.candidates)
     ids = [c["candidate_id"] for c in cands]
     smiles = [c["smiles"] for c in cands]
 
@@ -92,25 +107,27 @@ def main(argv: list[str] | None = None) -> int:
     preds["drugbank_in_domain"] = dist <= cutoff
     preds.attrs["cutoff"] = cutoff
 
+    assert "smiles" not in {c.lower() for c in preds.columns}, "structures must not be written"
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     preds.to_csv(args.out, index=False)
 
-    # Reported error, copied from the package, plus how the check was calibrated.
-    with open(res / "admet.csv", newline="", encoding="utf-8") as fh:
-        meta = list(csv.DictReader(fh))
-    for r in meta:
-        r["admet_ai_version"] = md.version("admet-ai")
-    meta.append({"category": "Domain check", "id": "drugbank_knn3_distance",
-                 "name": f"DrugBank kNN domain cutoff (k={K}, Morgan r={RADIUS}, "
-                         f"{NBITS} bits, 95th percentile of reference LOO)",
-                 "task_type": "domain", "units": "Tanimoto distance",
-                 "minimum": "", "maximum": f"{cutoff:.4f}",
-                 "admet_ai_version": md.version("admet-ai")})
-    with open(args.error_out, "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(meta[0].keys()) +
-                           [k for k in meta[-1] if k not in meta[0]])
-        w.writeheader()
-        w.writerows(meta)
+    if args.error_out:
+        # Reported error, copied from the package, plus how the check was calibrated.
+        with open(res / "admet.csv", newline="", encoding="utf-8") as fh:
+            meta = list(csv.DictReader(fh))
+        for r in meta:
+            r["admet_ai_version"] = md.version("admet-ai")
+        meta.append({"category": "Domain check", "id": "drugbank_knn3_distance",
+                     "name": f"DrugBank kNN domain cutoff (k={K}, Morgan r={RADIUS}, "
+                             f"{NBITS} bits, 95th percentile of reference LOO)",
+                     "task_type": "domain", "units": "Tanimoto distance",
+                     "minimum": "", "maximum": f"{cutoff:.4f}",
+                     "admet_ai_version": md.version("admet-ai")})
+        with open(args.error_out, "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(meta[0].keys()) +
+                               [k for k in meta[-1] if k not in meta[0]])
+            w.writeheader()
+            w.writerows(meta)
 
     n_in = int(preds["drugbank_in_domain"].sum())
     print(f"{len(ids)} candidates; {n_in} inside the DrugBank domain "

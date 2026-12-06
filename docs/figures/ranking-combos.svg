@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 654" width="900" height="654" role="img" aria-labelledby="ttl desc">
-<title id="ttl">Same 50 candidates, ranked 14 ways</title>
-<desc id="desc">Fourteen ranking procedures applied to the same 50 candidates. Each row orders the candidates by one procedure; candidates a procedure cannot tell apart share one wide bar. The legacy composite separates all 50; the main-branch evidence-tiered ranking leaves 33 tied at rank 1. No measured OXTR activity exists for these candidates, so no row is shown to be better.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 670" width="900" height="670" role="img" aria-labelledby="ttl desc">
+<title id="ttl">The 50 released candidates (top 50 of the 229 ranked), ranked 14 ways</title>
+<desc id="desc">14 ranking procedures applied to the same 50 candidates, which are the top 50, by legacy composite, of the 229 molecules that were ranked. Each row orders them by one procedure; candidates a procedure cannot tell apart share one wide bar. The legacy composite separates all 50. The main-branch evidence-tiered ranking leaves 33 tied at rank 1. No measured OXTR activity exists for these candidates, so no row is shown to be better.</desc>
 <style>
   .surface { fill: #ffffff; }
   .ring    { fill: none; stroke: rgba(11,11,11,0.10); }
@@ -23,10 +23,10 @@
     .hair    { stroke: #303030; }
   }
 </style>
-<rect class="surface" x="0" y="0" width="900" height="654" rx="10"/>
-<rect class="ring" x="0.5" y="0.5" width="899" height="653" rx="10"/>
-<text class="t1" x="36" y="44" font-size="19" font-weight="650">Same 50 candidates, ranked 14 ways</text>
-<text class="t2" x="36" y="66" font-size="13">Each row orders the same candidates by one procedure. A wide bar is a group it cannot tell apart.</text>
+<rect class="surface" x="0" y="0" width="900" height="670" rx="10"/>
+<rect class="ring" x="0.5" y="0.5" width="899" height="669" rx="10"/>
+<text class="t1" x="36" y="44" font-size="18.5" font-weight="650">The 50 released candidates (top 50 of the 229 ranked), ranked 14 ways</text>
+<text class="t2" x="36" y="66" font-size="13">Each row orders the same 50 candidates by one procedure. A wide bar is a group it cannot tell apart.</text>
 <rect class="legacy" x="36" y="80" width="11" height="11" rx="2.5"/>
 <text class="t2" x="53" y="90" font-size="12">Legacy composite</text>
 <rect class="main" x="170" y="80" width="11" height="11" rx="2.5"/>
@@ -623,6 +623,7 @@
 <text class="t1" x="795.0" y="560.0" font-size="12.5" text-anchor="end">16</text>
 <text class="t1" x="857.0" y="560.0" font-size="12.5" text-anchor="end">+0.19</text>
 <line class="hair" x1="36" y1="608" x2="864" y2="608" stroke-width="1"/>
-<text class="t2" x="36" y="628" font-size="11.5">No measured OXTR activity exists for these candidates, so no row is shown to be better. 2 candidates sit outside the DrugBank domain.</text>
-<text class="t2" x="36" y="644" font-size="11.5">&#x3C1; is the tie-aware Spearman correlation with C01, the reconstructed legacy composite.</text>
+<text class="t2" x="36" y="628" font-size="11.5">No measured OXTR activity exists for these candidates, so no row is shown to be better. 2 sit outside the DrugBank domain.</text>
+<text class="t2" x="36" y="644" font-size="11.5">ρ is the tie-aware Spearman correlation with C01, the reconstructed legacy composite.</text>
+<text class="t2" x="36" y="660" font-size="11.5">Selected as the top 50, by legacy composite, of the 229 molecules that were ranked.</text>
 </svg>
