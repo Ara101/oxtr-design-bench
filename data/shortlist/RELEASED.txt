@@ -155,3 +155,12 @@ results/admet_ai/joint66/validation.json
 data/control/admet_ai_v2_generated_random50.csv
 data/control/admet_ai_v2_pool_random50.csv
 data/control/admet_ai_v2_selective229_random50.csv
+
+# Results summary and molecule figures, 2026-12-06.
+# results/README.md collects the already-published results in one page and names
+# three shortlist identifiers in its property table. Those identifiers and their
+# structures were released under the first sign-off above and are already public
+# in data/shortlist/candidates.csv; listing the file records the restatement
+# rather than making a new disclosure. The SVG figures under
+# docs/figures/molecules/ are drawn from the same already-released tables.
+results/README.md

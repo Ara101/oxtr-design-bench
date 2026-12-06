@@ -126,14 +126,17 @@ it downloads the structures. See
 
 ### Where to find each thing judges are scoring
 
-| Criterion | Where |
-|---|---|
-| Women's health need | [The clinical problem](#the-clinical-problem), [The bottleneck this repo addresses](#the-bottleneck-this-repo-addresses) |
-| MVP and approach | [What this does](#what-this-does), [examples/oxtr/README.md](examples/oxtr/README.md), [Claude's role](#claudes-role) |
-| Validation and learning | [verdict.md](verdict.md) and its [plan](VALIDATION_PLAN.md); then the control that tests this repo's own headline — [control_verdict.md](control_verdict.md) and its [pre-registration](VALIDATION_PLAN_control.md), committed before any molecule was drawn, 2 of 4 predictions failed; [What the audit could not reach](#what-the-audit-could-not-reach) |
-| Failure analysis | [The faults this is built around](#the-faults-this-is-built-around) — eleven, each with the check that catches it; [the alignment gate](#was-the-software-even-looking-at-the-drug-target) shown failing and passing |
-| Translation | [Translation and next step](#translation-and-next-step) |
-| Limits and responsibility | [What the benchmark cannot validate](#what-the-benchmark-cannot-validate), [Scope of the repository](#scope-of-the-repository) |
+Every result below is also collected in one place, with its figure, in
+[results/README.md](results/README.md).
+
+| Criterion | Weight | Where |
+|---|---|---|
+| Women's health need | 20 | [The clinical problem](#the-clinical-problem), [The bottleneck this repo addresses](#the-bottleneck-this-repo-addresses) |
+| MVP and approach | 25 | [What this does](#what-this-does), [examples/oxtr/README.md](examples/oxtr/README.md), [Claude's role](#claudes-role) |
+| Validation and learning | 25 | [results/README.md](results/README.md) for all of it at once. In detail: [verdict.md](verdict.md) and its [plan](VALIDATION_PLAN.md); the control that tests this repo's own headline — [control_verdict.md](control_verdict.md) and its [pre-registration](VALIDATION_PLAN_control.md), committed before any molecule was drawn, **3 of 4 predictions did not hold as stated**; failure analysis in [The faults this is built around](#the-faults-this-is-built-around) — eleven, each with the check that catches it — and [the alignment gate](#was-the-software-even-looking-at-the-drug-target) shown failing and passing; limits in [What the benchmark cannot validate](#what-the-benchmark-cannot-validate) and [What the audit could not reach](#what-the-audit-could-not-reach) |
+| Translation potential | 10 | [Translation and next step](#translation-and-next-step) — who adopts it, how it integrates, the next validation step |
+| Translation pathway | 10 | [Translation and next step](#translation-and-next-step) — market assumptions, competition, regulatory exposure |
+| 3-minute pitch | 10 | the submitted deck |
 
 ---
 
