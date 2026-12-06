@@ -24,7 +24,7 @@ Bioengineering.
 | Submission component | Link |
 |---|---|
 | MVP / workflow | this repository |
-| Project writeup | `<LINK PENDING>` |
+| Project writeup | [submission/project-writeup.pdf](submission/project-writeup.pdf) |
 | Recorded demonstration | `<LINK PENDING>` |
 | Pitch deck | `<LINK PENDING>` |
 
@@ -97,6 +97,12 @@ or just model noise?
 
 Then it re-ranks the candidates. Where the evidence will not support a ranking,
 it says so instead of guessing.
+
+![Where our check fits: between designing molecules and testing them. The company's ML pipeline narrows 25,000 molecules to 50; our check adds 16 public reference compounds for 66 total, ranks them 15 ways, and returns a shortlist with flags; the lab then validates experimentally](docs/figures/where-our-check-fits.png)
+
+It prioritizes, it does not prove. No measured activity exists for these
+molecules yet, so the lab still makes the call. What changes is which molecules
+reach the lab, and how much is known about why.
 
 ## How we built it
 
