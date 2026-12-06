@@ -7,7 +7,26 @@
 - The corrected result is **0 of 50 candidates inside the affinity applicability domain** and **33 tied at the highest drug-likeness desirability**. The tie-aware Spearman correlation with the reconstructed legacy composite is **−0.035**.
 - This is a retrospective evaluation. The original ranking and docking run remains unverified, and the released tables contain no measured OXTR activity for these candidates.
 - **The 33-way tie is about half method and half input set**, and the 50 are the end of a three-stage selection cascade rather than the top 50 of the 7,498-molecule pool. See [the control](#the-selection-effect-control-2026-12-05) before quoting the tie or the provenance chain.
+- **Three of the four pre-registered control predictions did not hold as stated. One held in full.** Do not repeat the earlier "2 of 4 failed": the table in [control_verdict.md](control_verdict.md) reads C1 partly, C2 partly, C3 yes, C4 partly.
 - The judge workflow starts in the [README](README.md#how-to-run-it). The [verdict](verdict.md) records the results, deviations from the original plan, and a reproducible failure case.
+
+### Where the prose lives
+
+The README is a short guide (about 290 lines) and no longer holds the detail.
+
+| File | Holds |
+| --- | --- |
+| [README.md](README.md) | background, what was built, how it was validated, how to run it, the figures, the headline results |
+| [results/README.md](results/README.md) | every result with its figure, the eleven faults, the tier table, the full limits |
+| [docs/usage.md](docs/usage.md) | install, every command, the optional analyses, the publication guard, a map of the tree |
+| [data/README.md](data/README.md) | every committed table, its rows, what each column means and which tier it carries |
+| [docs/ranking-comparisons.md](docs/ranking-comparisons.md) | three procedures on the same 50; four populations under fourteen; the 15-way control figures |
+| [notes.md](notes.md) | working notes and literature. Scratch, not results. The files above win on any disagreement |
+
+`tools/molecule_figures.py` draws the structures. Its reference panel shows the
+three non-peptide **agonists** (LIT-001, TC OT 39, WAY-267464), not the
+best-scoring controls: every other small-molecule reference is a blocker, which
+is the wrong comparison for a campaign trying to switch the receptor on.
 
 ## What changed
 
@@ -33,7 +52,7 @@ oxtr-bench compare --out out/compare
 oxtr-bench manifest verify out/compare --strict
 ```
 
-- The handoff run passed **183 offline tests** and deselected one network test. It used the available local environment, which differs from the pinned spec.
+- The suite stands at **211 passing, 13 skipped** (12 need a prediction table that is not committed because it carries shortlist identifiers; one is a network check against PubChem). Runs used the available local environment, which differs from the pinned spec.
 - In a clean disposable checkout, the comparison and audit manifests passed strict verification. Separate edits to `out/compare/verdict.md` and `data/shortlist/predicted.csv` each caused verification to fail.
 - The offline scientific audit reported `FAIL` for applicability and the size confound, `PARTIAL` for replicates, `WARN` for the genotype null, and `NOT_RUN` for alignment and controls. Those are scientific check outcomes. The manifest checks file integrity.
 - The optional GNINA installer still needs a Linux or cluster test.
@@ -148,8 +167,21 @@ python tools/build_denylist.py --source /path/to/oxtr_biased_agonists \
 python tools/leak_check.py --denylist /path/outside/both/oxtr_denylist.txt --deep
 ```
 
-Last run: 25,125 generated molecules on the deny-list; **PASS**, 0 hits across 75
-working-tree files and all 32 commits of history.
+`tools/build_denylist.py` harvests every structure under the source tree,
+canonicalizes it, and **subtracts the molecules this repo has already released**,
+read from the tables named in `RELEASED.txt`. Without that subtraction the
+released 50 sit on their own deny-list, every committed table trips the scan,
+and the guard gets switched off as noise. The header records the subtraction and
+`leak_check` warns when it is missing.
+
+Last run, 2026-12-06: **PASS**, 0 hits across 132 working-tree text files and all
+68 commits of history, against 53 released paths.
+
+If the history scan fails on `molecule-ids`, `molecule-ids-clean` or
+`licence-and-public-scrub`, those are abandoned local branches that were never
+pushed. Delete them (`git branch -D`) and re-run. `--deep` walks
+`git log -p --all`, so an unpushed local branch fails a check about what is
+public.
 
 ## Scope of this repository
 
