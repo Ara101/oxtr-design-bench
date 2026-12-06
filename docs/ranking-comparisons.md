@@ -9,6 +9,9 @@ committed tables, and both are summarised with their headline numbers in
   the evidence-tiered ranking and an SAscore-only ranking, on the same 50.
 - **Ranked 14 ways** — the released 50 against three random draws of 50, each
   under fourteen ranking procedures, with the agreement statistics.
+- **Ranked 15 ways: the 16 reference controls** — the same 14 procedures plus the
+  four-method consensus from `analyses/admet_ai`, showing where each of the 16 public
+  reference controls lands among each draw of 50.
 
 ---
 
@@ -216,3 +219,42 @@ python tools/make_combos_figure.py out/combos_pool/combos.json \
 python tools/pool_summary.py        # the two tables above
 ```
 
+---
+
+### Ranked 15 ways: where the 16 reference controls land
+
+The 14 ways above plus a fifteenth: the four-method consensus (weighted sum, TOPSIS, VIKOR
+and PROMETHEE II, averaged) from [analyses/admet_ai](../analyses/admet_ai/README.txt). Each
+figure ranks one control draw of 50 together with the 16 public reference controls (66
+molecules) and shows one mark per method for every control. The methods are grouped by how
+they combine criteria: merged into one weighted score (C01 to C06, C11, C12, C13), Pareto
+fronts with no weights (C07, C14), and many weightings or methods with ranks combined (C08,
+C09, C10 and the consensus). This is a robustness view, not a nomination list, and no
+measured OXTR activity exists for any of these molecules, so no method is shown to be better.
+
+![Reference controls under 15 ranking methods, 25,000 generated draw](figures/ranking-15ways-controls-generated.svg)
+
+![Reference controls under 15 ranking methods, 7,498 filtered pool draw](figures/ranking-15ways-controls-pool.svg)
+
+![Reference controls under 15 ranking methods, 229 ranked draw](figures/ranking-15ways-controls-selective229.svg)
+
+Every rank behind the figures is in [data/control/ranks_66_15ways.csv](../data/control/ranks_66_15ways.csv)
+(ids and ranks only, no structures). Hover a mark in the SVG for its value, or for the reason it has no rank.
+
+- **C01 ranks no control.** It needs OXTR affinity, Gq-bias and selectivity values that the
+  controls do not have. The other 14 methods rank all or some of them.
+- **Controls' logS** (used by C02, C11 and the consensus) is main's Delaney ESOL value from
+  `data/admet_ai/feature_matrix.json`. The `logs` column of `controls_reference.csv` stays blank.
+- **Domain gate.** Cligosiban is outside the DrugBank domain, so C06, C10 and C14 give it no rank.
+- **Consensus.** Main's policy, hERG/AMES/DILI hold screen and code, run on each draw's 66
+  molecules with ADMET-AI v2 ensemble means (main's cached predictions are v1.4.0 and cover only
+  the released 50). The draws store means only, so the five members of each endpoint are set to
+  the mean; on main's own data that gives the same 28 ranked molecules in the same order.
+  The screen holds all 11 small-molecule controls, so only the 5 peptides are ranked; it ranks 24, 31
+  and 41 of the 66 molecules in the three draws.
+- **Peptide positions are not meaningful.** No method has a modality rule, and SAscore, ESOL and
+  ADMET-AI are not built for peptides.
+- **Pareto methods** (C07, C14) report a front number (1 to 5), so they sit near the top by construction.
+- **How these were produced.** The 14 ways come from `oxtr_design_bench/triage/combos.py` unchanged; the
+  66-molecule driver, the consensus call and the figure layout were scratch scripts that are not in this
+  repository, so the CSV and figures are committed as outputs.

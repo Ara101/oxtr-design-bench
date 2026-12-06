@@ -1,0 +1,399 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2220 1772" width="2220" height="1772" role="img" aria-labelledby="ttl desc" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="ttl">Rank of each reference control under 15 ranking methods, Draw 3: 229 ranked</title>
+<desc id="desc">Dot plot in two panels, peptides and small molecules. x: the 16 reference controls. y: rank among 50 random molecules plus the 16 controls (the 229 molecules that were ranked); 1 is top. One mark per ranking method, 15 methods in three categories. A row under each panel marks methods that gave a control no rank.</desc>
+<style>
+.bg { fill:#ffffff; } .bnd { fill:#f6f6f6; } .rg { stroke:#ffffff; }
+.axl { stroke:#c2c2c2; } .grl { stroke:#e7e7e7; }
+.t1 { fill:#191919; } .t2 { fill:#666666; }
+.s1 { fill:#257de0; } .s2 { fill:#f47230; } .s3 { fill:#00b894; }
+.k1 { stroke:#257de0; } .k2 { stroke:#f47230; } .k3 { stroke:#00b894; }
+@media (prefers-color-scheme: dark) {
+.bg { fill:#191919; } .bnd { fill:#202020; } .rg { stroke:#191919; }
+.axl { stroke:#474747; } .grl { stroke:#303030; }
+.t1 { fill:#efefef; } .t2 { fill:#9c9c9c; }
+.s1 { fill:#338ced; } .s2 { fill:#e76624; } .s3 { fill:#00a888; }
+.k1 { stroke:#338ced; } .k2 { stroke:#e76624; } .k3 { stroke:#00a888; }
+}
+</style>
+<rect width="100%" height="100%" class="bg"/>
+<text class="t1" x="36" y="34" font-size="26.6" font-weight="600">Where each reference control lands under 15 ranking methods — Draw 3: 229 ranked</text>
+<text class="t2" x="36" y="58" font-size="18.2">One mark per method, 16 controls on x, rank on y (1 = top). Ranked among 50 random molecules drawn from the 229 molecules that were ranked, plus the 16 controls.</text>
+<text class="t1" x="92" y="102" font-size="19.6" font-weight="600">Peptides</text>
+<text class="t2" x="208" y="102" font-size="16.8">positions are not meaningful: no method has a modality rule</text>
+<rect x="92.0" y="120.0" width="142.0" height="578.0" class="bnd"/>
+<rect x="376.0" y="120.0" width="142.0" height="578.0" class="bnd"/>
+<rect x="660.0" y="120.0" width="142.0" height="578.0" class="bnd"/>
+<line x1="92" x2="802" y1="132.0" y2="132.0" class="grl" stroke-width="1"/>
+<text class="t2" x="84" y="136.0" font-size="16.8" text-anchor="end">1</text>
+<line x1="92" x2="802" y1="204.0" y2="204.0" class="grl" stroke-width="1"/>
+<text class="t2" x="84" y="208.0" font-size="16.8" text-anchor="end">10</text>
+<line x1="92" x2="802" y1="284.0" y2="284.0" class="grl" stroke-width="1"/>
+<text class="t2" x="84" y="288.0" font-size="16.8" text-anchor="end">20</text>
+<line x1="92" x2="802" y1="364.0" y2="364.0" class="grl" stroke-width="1"/>
+<text class="t2" x="84" y="368.0" font-size="16.8" text-anchor="end">30</text>
+<line x1="92" x2="802" y1="444.0" y2="444.0" class="grl" stroke-width="1"/>
+<text class="t2" x="84" y="448.0" font-size="16.8" text-anchor="end">40</text>
+<line x1="92" x2="802" y1="524.0" y2="524.0" class="grl" stroke-width="1"/>
+<text class="t2" x="84" y="528.0" font-size="16.8" text-anchor="end">50</text>
+<line x1="92" x2="802" y1="604.0" y2="604.0" class="grl" stroke-width="1"/>
+<text class="t2" x="84" y="608.0" font-size="16.8" text-anchor="end">60</text>
+<line x1="92" x2="802" y1="652.0" y2="652.0" class="grl" stroke-width="1"/>
+<text class="t2" x="84" y="656.0" font-size="16.8" text-anchor="end">66</text>
+<text class="t2" transform="translate(18 392) rotate(-90)" font-size="17.5" text-anchor="middle">Rank (1 = top)</text>
+<line x1="92" x2="802" y1="665.0" y2="665.0" class="axl" stroke-width="1"/>
+<text class="t2" x="84" y="682.0" font-size="16.8" text-anchor="end">No rank</text>
+<line x1="92" x2="802" y1="692.0" y2="692.0" class="axl" stroke-width="1"/>
+<text class="t1" x="163.0" y="716.0" font-size="18.2" text-anchor="middle">oxytocin</text>
+<g><title>oxytocin · C01 Legacy fixed-weight composite · no rank: no legacy composite for a reference control (no affinity, bias or selectivity value)</title><circle cx="102.0" cy="678.0" r="5.18" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>oxytocin · C02 Evidence-tiered ranking (main) · rank 61 of 66</title><rect x="105.4" y="607.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>oxytocin · C03 SAscore only · rank 63 of 66</title><circle cx="118.0" cy="628.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>oxytocin · C04 ADMET safety only · rank 11 of 66</title><rect x="122.7" y="208.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>oxytocin · C05 SAscore + ADMET safety · rank 60 of 66</title><polygon points="134.0,599.3 138.3,607.5 129.7,607.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>oxytocin · C06 SAscore + safety, domain gate · rank 58 of 63</title><polygon points="142.0,592.7 146.3,584.5 137.7,584.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>oxytocin · C11 SAscore + safety + oral terms (what-if) · rank 64 of 66</title><polygon points="150.0,631.2 154.8,636.0 150.0,640.8 145.2,636.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>oxytocin · C12 SAscore + safety + clearance (inference) · rank 60 of 66</title><path d="M154.6,604.0L161.4,604.0M158.0,600.6L158.0,607.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M154.6,604.0L161.4,604.0M158.0,600.6L158.0,607.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>oxytocin · C13 SAscore + safety, worst-term (maximin) · rank 31 of 66</title><path d="M162.9,368.9L169.1,375.1M162.9,375.1L169.1,368.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M162.9,368.9L169.1,375.1M162.9,375.1L169.1,368.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>oxytocin · C07 SAscore + safety, Pareto fronts · Pareto front 1</title><circle cx="179.0" cy="132.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>oxytocin · C14 SAscore + safety, domain gate + Pareto · Pareto front 1</title><rect x="183.7" y="128.7" width="6.6" height="6.6" rx="1" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>oxytocin · C08 SAscore + safety, SMAA · rank 25 of 66</title><circle cx="200.0" cy="324.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>oxytocin · C09 ADMET safety only, SMAA · rank 14 of 66</title><rect x="204.7" y="232.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>oxytocin · C10 SAscore + safety, domain gate + SMAA · rank 24 of 63</title><polygon points="216.0,311.3 220.3,319.5 211.7,319.5" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>oxytocin · MCDA Four-method consensus · rank 37 of 41</title><polygon points="224.0,415.2 228.8,420.0 224.0,424.8 219.2,420.0" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="305.0" y="716.0" font-size="18.2" text-anchor="middle">carbetocin</text>
+<g><title>carbetocin · C01 Legacy fixed-weight composite · no rank: no legacy composite for a reference control (no affinity, bias or selectivity value)</title><circle cx="244.0" cy="678.0" r="5.18" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>carbetocin · C02 Evidence-tiered ranking (main) · rank 61 of 66</title><rect x="247.4" y="607.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>carbetocin · C03 SAscore only · rank 61 of 66</title><circle cx="260.0" cy="612.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>carbetocin · C04 ADMET safety only · rank 13 of 66</title><rect x="264.7" y="224.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>carbetocin · C05 SAscore + ADMET safety · rank 54 of 66</title><polygon points="276.0,551.3 280.3,559.5 271.7,559.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>carbetocin · C06 SAscore + safety, domain gate · rank 52 of 63</title><polygon points="284.0,544.7 288.3,536.5 279.7,536.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>carbetocin · C11 SAscore + safety + oral terms (what-if) · rank 61 of 66</title><polygon points="292.0,607.2 296.8,612.0 292.0,616.8 287.2,612.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>carbetocin · C12 SAscore + safety + clearance (inference) · rank 58 of 66</title><path d="M296.6,588.0L303.4,588.0M300.0,584.6L300.0,591.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M296.6,588.0L303.4,588.0M300.0,584.6L300.0,591.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>carbetocin · C13 SAscore + safety, worst-term (maximin) · rank 21 of 66</title><path d="M304.9,288.9L311.1,295.1M304.9,295.1L311.1,288.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M304.9,288.9L311.1,295.1M304.9,295.1L311.1,288.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>carbetocin · C07 SAscore + safety, Pareto fronts · Pareto front 1</title><circle cx="321.0" cy="132.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>carbetocin · C14 SAscore + safety, domain gate + Pareto · Pareto front 1</title><rect x="325.7" y="128.7" width="6.6" height="6.6" rx="1" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>carbetocin · C08 SAscore + safety, SMAA · rank 23 of 66</title><circle cx="342.0" cy="308.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>carbetocin · C09 ADMET safety only, SMAA · rank 15 of 66</title><rect x="346.7" y="240.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>carbetocin · C10 SAscore + safety, domain gate + SMAA · rank 22 of 63</title><polygon points="358.0,295.3 362.3,303.5 353.7,303.5" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>carbetocin · MCDA Four-method consensus · rank 39 of 41</title><polygon points="366.0,431.2 370.8,436.0 366.0,440.8 361.2,436.0" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="447.0" y="716.0" font-size="18.2" text-anchor="middle">atosiban</text>
+<g><title>atosiban · C01 Legacy fixed-weight composite · no rank: no legacy composite for a reference control (no affinity, bias or selectivity value)</title><circle cx="386.0" cy="678.0" r="5.18" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>atosiban · C02 Evidence-tiered ranking (main) · rank 61 of 66</title><rect x="389.4" y="607.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>atosiban · C03 SAscore only · rank 62 of 66</title><circle cx="402.0" cy="620.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>atosiban · C04 ADMET safety only · rank 18 of 66</title><rect x="406.7" y="264.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>atosiban · C05 SAscore + ADMET safety · rank 58 of 66</title><polygon points="418.0,583.3 422.3,591.5 413.7,591.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>atosiban · C06 SAscore + safety, domain gate · rank 56 of 63</title><polygon points="426.0,576.7 430.3,568.5 421.7,568.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>atosiban · C11 SAscore + safety + oral terms (what-if) · rank 63 of 66</title><polygon points="434.0,623.2 438.8,628.0 434.0,632.8 429.2,628.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>atosiban · C12 SAscore + safety + clearance (inference) · rank 65 of 66</title><path d="M438.6,644.0L445.4,644.0M442.0,640.6L442.0,647.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M438.6,644.0L445.4,644.0M442.0,640.6L442.0,647.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>atosiban · C13 SAscore + safety, worst-term (maximin) · rank 27 of 66</title><path d="M446.9,336.9L453.1,343.1M446.9,343.1L453.1,336.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M446.9,336.9L453.1,343.1M446.9,343.1L453.1,336.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>atosiban · C07 SAscore + safety, Pareto fronts · Pareto front 1</title><circle cx="463.0" cy="132.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>atosiban · C14 SAscore + safety, domain gate + Pareto · Pareto front 1</title><rect x="467.7" y="128.7" width="6.6" height="6.6" rx="1" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>atosiban · C08 SAscore + safety, SMAA · rank 30 of 66</title><circle cx="484.0" cy="364.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>atosiban · C09 ADMET safety only, SMAA · rank 20 of 66</title><rect x="488.7" y="280.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>atosiban · C10 SAscore + safety, domain gate + SMAA · rank 29 of 63</title><polygon points="500.0,351.3 504.3,359.5 495.7,359.5" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>atosiban · MCDA Four-method consensus · rank 38 of 41</title><polygon points="508.0,423.2 512.8,428.0 508.0,432.8 503.2,428.0" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="589.0" y="716.0" font-size="18.2" text-anchor="middle">barusiban</text>
+<g><title>barusiban · C01 Legacy fixed-weight composite · no rank: no legacy composite for a reference control (no affinity, bias or selectivity value)</title><circle cx="528.0" cy="678.0" r="5.18" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>barusiban · C02 Evidence-tiered ranking (main) · rank 61 of 66</title><rect x="531.4" y="607.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>barusiban · C03 SAscore only · rank 60 of 66</title><circle cx="544.0" cy="604.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>barusiban · C04 ADMET safety only · rank 22 of 66</title><rect x="548.7" y="296.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>barusiban · C05 SAscore + ADMET safety · rank 56 of 66</title><polygon points="560.0,567.3 564.3,575.5 555.7,575.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>barusiban · C06 SAscore + safety, domain gate · rank 54 of 63</title><polygon points="568.0,560.7 572.3,552.5 563.7,552.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>barusiban · C11 SAscore + safety + oral terms (what-if) · rank 62 of 66</title><polygon points="576.0,615.2 580.8,620.0 576.0,624.8 571.2,620.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>barusiban · C12 SAscore + safety + clearance (inference) · rank 64 of 66</title><path d="M580.6,636.0L587.4,636.0M584.0,632.6L584.0,639.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M580.6,636.0L587.4,636.0M584.0,632.6L584.0,639.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>barusiban · C13 SAscore + safety, worst-term (maximin) · rank 16 of 66</title><path d="M588.9,248.9L595.1,255.1M588.9,255.1L595.1,248.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M588.9,248.9L595.1,255.1M588.9,255.1L595.1,248.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>barusiban · C07 SAscore + safety, Pareto fronts · Pareto front 1</title><circle cx="605.0" cy="132.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>barusiban · C14 SAscore + safety, domain gate + Pareto · Pareto front 1</title><rect x="609.7" y="128.7" width="6.6" height="6.6" rx="1" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>barusiban · C08 SAscore + safety, SMAA · rank 39 of 66</title><circle cx="626.0" cy="436.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>barusiban · C09 ADMET safety only, SMAA · rank 22 of 66</title><rect x="630.7" y="296.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>barusiban · C10 SAscore + safety, domain gate + SMAA · rank 38 of 63</title><polygon points="642.0,423.3 646.3,431.5 637.7,431.5" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>barusiban · MCDA Four-method consensus · rank 41 of 41</title><polygon points="650.0,447.2 654.8,452.0 650.0,456.8 645.2,452.0" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="731.0" y="716.0" font-size="18.2" text-anchor="middle">vasopressin</text>
+<g><title>vasopressin · C01 Legacy fixed-weight composite · no rank: no legacy composite for a reference control (no affinity, bias or selectivity value)</title><circle cx="670.0" cy="678.0" r="5.18" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>vasopressin · C02 Evidence-tiered ranking (main) · rank 61 of 66</title><rect x="673.4" y="607.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>vasopressin · C03 SAscore only · rank 65 of 66</title><circle cx="686.0" cy="644.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>vasopressin · C04 ADMET safety only · rank 9 of 66</title><rect x="690.7" y="192.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>vasopressin · C05 SAscore + ADMET safety · rank 61 of 66</title><polygon points="702.0,607.3 706.3,615.5 697.7,615.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>vasopressin · C06 SAscore + safety, domain gate · rank 59 of 63</title><polygon points="710.0,600.7 714.3,592.5 705.7,592.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>vasopressin · C11 SAscore + safety + oral terms (what-if) · rank 66 of 66</title><polygon points="718.0,647.2 722.8,652.0 718.0,656.8 713.2,652.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>vasopressin · C12 SAscore + safety + clearance (inference) · rank 63 of 66</title><path d="M722.6,628.0L729.4,628.0M726.0,624.6L726.0,631.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M722.6,628.0L729.4,628.0M726.0,624.6L726.0,631.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>vasopressin · C13 SAscore + safety, worst-term (maximin) · rank 37 of 66</title><path d="M730.9,416.9L737.1,423.1M730.9,423.1L737.1,416.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M730.9,416.9L737.1,423.1M730.9,423.1L737.1,416.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>vasopressin · C07 SAscore + safety, Pareto fronts · Pareto front 1</title><circle cx="747.0" cy="132.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>vasopressin · C14 SAscore + safety, domain gate + Pareto · Pareto front 1</title><rect x="751.7" y="128.7" width="6.6" height="6.6" rx="1" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>vasopressin · C08 SAscore + safety, SMAA · rank 26 of 66</title><circle cx="768.0" cy="332.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>vasopressin · C09 ADMET safety only, SMAA · rank 16 of 66</title><rect x="772.7" y="248.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>vasopressin · C10 SAscore + safety, domain gate + SMAA · rank 25 of 63</title><polygon points="784.0,319.3 788.3,327.5 779.7,327.5" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>vasopressin · MCDA Four-method consensus · rank 34 of 41</title><polygon points="792.0,391.2 796.8,396.0 792.0,400.8 787.2,396.0" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="92" y="800" font-size="19.6" font-weight="600">Small molecules</text>
+<rect x="92.0" y="818.0" width="142.0" height="578.0" class="bnd"/>
+<rect x="376.0" y="818.0" width="142.0" height="578.0" class="bnd"/>
+<rect x="660.0" y="818.0" width="142.0" height="578.0" class="bnd"/>
+<rect x="944.0" y="818.0" width="142.0" height="578.0" class="bnd"/>
+<rect x="1228.0" y="818.0" width="142.0" height="578.0" class="bnd"/>
+<rect x="1512.0" y="818.0" width="142.0" height="578.0" class="bnd"/>
+<line x1="92" x2="1654" y1="830.0" y2="830.0" class="grl" stroke-width="1"/>
+<text class="t2" x="84" y="834.0" font-size="16.8" text-anchor="end">1</text>
+<line x1="92" x2="1654" y1="902.0" y2="902.0" class="grl" stroke-width="1"/>
+<text class="t2" x="84" y="906.0" font-size="16.8" text-anchor="end">10</text>
+<line x1="92" x2="1654" y1="982.0" y2="982.0" class="grl" stroke-width="1"/>
+<text class="t2" x="84" y="986.0" font-size="16.8" text-anchor="end">20</text>
+<line x1="92" x2="1654" y1="1062.0" y2="1062.0" class="grl" stroke-width="1"/>
+<text class="t2" x="84" y="1066.0" font-size="16.8" text-anchor="end">30</text>
+<line x1="92" x2="1654" y1="1142.0" y2="1142.0" class="grl" stroke-width="1"/>
+<text class="t2" x="84" y="1146.0" font-size="16.8" text-anchor="end">40</text>
+<line x1="92" x2="1654" y1="1222.0" y2="1222.0" class="grl" stroke-width="1"/>
+<text class="t2" x="84" y="1226.0" font-size="16.8" text-anchor="end">50</text>
+<line x1="92" x2="1654" y1="1302.0" y2="1302.0" class="grl" stroke-width="1"/>
+<text class="t2" x="84" y="1306.0" font-size="16.8" text-anchor="end">60</text>
+<line x1="92" x2="1654" y1="1350.0" y2="1350.0" class="grl" stroke-width="1"/>
+<text class="t2" x="84" y="1354.0" font-size="16.8" text-anchor="end">66</text>
+<text class="t2" transform="translate(18 1090) rotate(-90)" font-size="17.5" text-anchor="middle">Rank (1 = top)</text>
+<line x1="92" x2="1654" y1="1363.0" y2="1363.0" class="axl" stroke-width="1"/>
+<text class="t2" x="84" y="1380.0" font-size="16.8" text-anchor="end">No rank</text>
+<line x1="92" x2="1654" y1="1390.0" y2="1390.0" class="axl" stroke-width="1"/>
+<text class="t1" x="163.0" y="1414.0" font-size="18.2" text-anchor="middle">retosiban</text>
+<g><title>retosiban · C01 Legacy fixed-weight composite · no rank: no legacy composite for a reference control (no affinity, bias or selectivity value)</title><circle cx="102.0" cy="1376.0" r="5.18" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>retosiban · C02 Evidence-tiered ranking (main) · rank 50 of 66</title><rect x="105.4" y="1217.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>retosiban · C03 SAscore only · rank 55 of 66</title><circle cx="118.0" cy="1262.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>retosiban · C04 ADMET safety only · rank 45 of 66</title><rect x="122.7" y="1178.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>retosiban · C05 SAscore + ADMET safety · rank 49 of 66</title><polygon points="134.0,1209.3 138.3,1217.5 129.7,1217.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>retosiban · C06 SAscore + safety, domain gate · rank 48 of 63</title><polygon points="142.0,1210.7 146.3,1202.5 137.7,1202.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>retosiban · C11 SAscore + safety + oral terms (what-if) · rank 51 of 66</title><polygon points="150.0,1225.2 154.8,1230.0 150.0,1234.8 145.2,1230.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>retosiban · C12 SAscore + safety + clearance (inference) · rank 49 of 66</title><path d="M154.6,1214.0L161.4,1214.0M158.0,1210.6L158.0,1217.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M154.6,1214.0L161.4,1214.0M158.0,1210.6L158.0,1217.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>retosiban · C13 SAscore + safety, worst-term (maximin) · rank 49 of 66</title><path d="M162.9,1210.9L169.1,1217.1M162.9,1217.1L169.1,1210.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M162.9,1210.9L169.1,1217.1M162.9,1217.1L169.1,1210.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>retosiban · C07 SAscore + safety, Pareto fronts · Pareto front 2</title><circle cx="179.0" cy="838.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>retosiban · C14 SAscore + safety, domain gate + Pareto · Pareto front 2</title><rect x="183.7" y="834.7" width="6.6" height="6.6" rx="1" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>retosiban · C08 SAscore + safety, SMAA · rank 48 of 66</title><circle cx="200.0" cy="1206.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>retosiban · C09 ADMET safety only, SMAA · rank 46 of 66</title><rect x="204.7" y="1186.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>retosiban · C10 SAscore + safety, domain gate + SMAA · rank 46 of 63</title><polygon points="216.0,1185.3 220.3,1193.5 211.7,1193.5" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>retosiban · MCDA Four-method consensus · no rank: held by the hERG/AMES/DILI screen: DILI (persistent_high_model_signal)</title><polygon points="224.0,1371.2 228.8,1376.0 224.0,1380.8 219.2,1376.0" class="k3" fill="none" stroke-width="1.5"/></g>
+<text class="t1" x="305.0" y="1414.0" font-size="18.2" text-anchor="middle">epelsiban</text>
+<g><title>epelsiban · C01 Legacy fixed-weight composite · no rank: no legacy composite for a reference control (no affinity, bias or selectivity value)</title><circle cx="244.0" cy="1376.0" r="5.18" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>epelsiban · C02 Evidence-tiered ranking (main) · rank 45 of 66</title><rect x="247.4" y="1177.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>epelsiban · C03 SAscore only · rank 54 of 66</title><circle cx="260.0" cy="1254.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>epelsiban · C04 ADMET safety only · rank 59 of 66</title><rect x="264.7" y="1290.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>epelsiban · C05 SAscore + ADMET safety · rank 52 of 66</title><polygon points="276.0,1233.3 280.3,1241.5 271.7,1241.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>epelsiban · C06 SAscore + safety, domain gate · rank 50 of 63</title><polygon points="284.0,1226.7 288.3,1218.5 279.7,1218.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>epelsiban · C11 SAscore + safety + oral terms (what-if) · rank 52 of 66</title><polygon points="292.0,1233.2 296.8,1238.0 292.0,1242.8 287.2,1238.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>epelsiban · C12 SAscore + safety + clearance (inference) · rank 51 of 66</title><path d="M296.6,1230.0L303.4,1230.0M300.0,1226.6L300.0,1233.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M296.6,1230.0L303.4,1230.0M300.0,1226.6L300.0,1233.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>epelsiban · C13 SAscore + safety, worst-term (maximin) · rank 52 of 66</title><path d="M304.9,1234.9L311.1,1241.1M304.9,1241.1L311.1,1234.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M304.9,1234.9L311.1,1241.1M304.9,1241.1L311.1,1234.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>epelsiban · C07 SAscore + safety, Pareto fronts · Pareto front 2</title><circle cx="321.0" cy="838.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>epelsiban · C14 SAscore + safety, domain gate + Pareto · Pareto front 2</title><rect x="325.7" y="834.7" width="6.6" height="6.6" rx="1" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>epelsiban · C08 SAscore + safety, SMAA · rank 59 of 66</title><circle cx="342.0" cy="1294.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>epelsiban · C09 ADMET safety only, SMAA · rank 60 of 66</title><rect x="346.7" y="1298.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>epelsiban · C10 SAscore + safety, domain gate + SMAA · rank 56 of 63</title><polygon points="358.0,1265.3 362.3,1273.5 353.7,1273.5" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>epelsiban · MCDA Four-method consensus · no rank: held by the hERG/AMES/DILI screen: DILI (persistent_high_model_signal)</title><polygon points="366.0,1371.2 370.8,1376.0 366.0,1380.8 361.2,1376.0" class="k3" fill="none" stroke-width="1.5"/></g>
+<text class="t1" x="447.0" y="1414.0" font-size="18.2" text-anchor="middle">cligosiban</text>
+<g><title>cligosiban · C01 Legacy fixed-weight composite · no rank: no legacy composite for a reference control (no affinity, bias or selectivity value)</title><circle cx="386.0" cy="1376.0" r="5.18" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>cligosiban · C02 Evidence-tiered ranking (main) · rank 44 of 66</title><rect x="389.4" y="1169.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>cligosiban · C03 SAscore only · rank 1 of 66</title><circle cx="402.0" cy="830.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>cligosiban · C04 ADMET safety only · rank 57 of 66</title><rect x="406.7" y="1274.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>cligosiban · C05 SAscore + ADMET safety · rank 47 of 66</title><polygon points="418.0,1193.3 422.3,1201.5 413.7,1201.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>cligosiban · C06 SAscore + safety, domain gate · no rank: outside the DrugBank applicability domain, so the gate withholds a rank</title><polygon points="426.0,1380.7 430.3,1372.5 421.7,1372.5" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>cligosiban · C11 SAscore + safety + oral terms (what-if) · rank 46 of 66</title><polygon points="434.0,1185.2 438.8,1190.0 434.0,1194.8 429.2,1190.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>cligosiban · C12 SAscore + safety + clearance (inference) · rank 45 of 66</title><path d="M438.6,1182.0L445.4,1182.0M442.0,1178.6L442.0,1185.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M438.6,1182.0L445.4,1182.0M442.0,1178.6L442.0,1185.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>cligosiban · C13 SAscore + safety, worst-term (maximin) · rank 58 of 66</title><path d="M446.9,1282.9L453.1,1289.1M446.9,1289.1L453.1,1282.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M446.9,1282.9L453.1,1289.1M446.9,1289.1L453.1,1282.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>cligosiban · C07 SAscore + safety, Pareto fronts · Pareto front 3</title><circle cx="463.0" cy="846.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>cligosiban · C14 SAscore + safety, domain gate + Pareto · no rank: outside the DrugBank applicability domain, so the gate withholds a rank</title><rect x="467.7" y="1372.7" width="6.6" height="6.6" rx="1" class="k2" fill="none" stroke-width="1.5"/></g>
+<g><title>cligosiban · C08 SAscore + safety, SMAA · rank 57 of 66</title><circle cx="484.0" cy="1278.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>cligosiban · C09 ADMET safety only, SMAA · rank 57 of 66</title><rect x="488.7" y="1274.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>cligosiban · C10 SAscore + safety, domain gate + SMAA · no rank: outside the DrugBank applicability domain, so the gate withholds a rank</title><polygon points="500.0,1371.3 504.3,1379.5 495.7,1379.5" class="k3" fill="none" stroke-width="1.5"/></g>
+<g><title>cligosiban · MCDA Four-method consensus · no rank: held by the hERG/AMES/DILI screen: DILI (persistent_high_model_signal)</title><polygon points="508.0,1371.2 512.8,1376.0 508.0,1380.8 503.2,1376.0" class="k3" fill="none" stroke-width="1.5"/></g>
+<text class="t1" x="589.0" y="1414.0" font-size="18.2" text-anchor="middle">nolasiban</text>
+<g><title>nolasiban · C01 Legacy fixed-weight composite · no rank: no legacy composite for a reference control (no affinity, bias or selectivity value)</title><circle cx="528.0" cy="1376.0" r="5.18" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>nolasiban · C02 Evidence-tiered ranking (main) · rank 1 of 66</title><rect x="531.4" y="825.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>nolasiban · C03 SAscore only · rank 1 of 66</title><circle cx="544.0" cy="830.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>nolasiban · C04 ADMET safety only · rank 43 of 66</title><rect x="548.7" y="1162.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>nolasiban · C05 SAscore + ADMET safety · rank 33 of 66</title><polygon points="560.0,1081.3 564.3,1089.5 555.7,1089.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>nolasiban · C06 SAscore + safety, domain gate · rank 33 of 63</title><polygon points="568.0,1090.7 572.3,1082.5 563.7,1082.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>nolasiban · C11 SAscore + safety + oral terms (what-if) · rank 30 of 66</title><polygon points="576.0,1057.2 580.8,1062.0 576.0,1066.8 571.2,1062.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>nolasiban · C12 SAscore + safety + clearance (inference) · rank 43 of 66</title><path d="M580.6,1166.0L587.4,1166.0M584.0,1162.6L584.0,1169.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M580.6,1166.0L587.4,1166.0M584.0,1162.6L584.0,1169.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>nolasiban · C13 SAscore + safety, worst-term (maximin) · rank 43 of 66</title><path d="M588.9,1162.9L595.1,1169.1M588.9,1169.1L595.1,1162.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M588.9,1162.9L595.1,1169.1M588.9,1169.1L595.1,1162.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>nolasiban · C07 SAscore + safety, Pareto fronts · Pareto front 3</title><circle cx="605.0" cy="846.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>nolasiban · C14 SAscore + safety, domain gate + Pareto · Pareto front 3</title><rect x="609.7" y="842.7" width="6.6" height="6.6" rx="1" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>nolasiban · C08 SAscore + safety, SMAA · rank 43 of 66</title><circle cx="626.0" cy="1166.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>nolasiban · C09 ADMET safety only, SMAA · rank 45 of 66</title><rect x="630.7" y="1178.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>nolasiban · C10 SAscore + safety, domain gate + SMAA · rank 42 of 63</title><polygon points="642.0,1153.3 646.3,1161.5 637.7,1161.5" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>nolasiban · MCDA Four-method consensus · no rank: held by the hERG/AMES/DILI screen: DILI (persistent_high_model_signal)</title><polygon points="650.0,1371.2 654.8,1376.0 650.0,1380.8 645.2,1376.0" class="k3" fill="none" stroke-width="1.5"/></g>
+<text class="t1" x="731.0" y="1414.0" font-size="18.2" text-anchor="middle">L-368,899</text>
+<g><title>L-368,899 · C01 Legacy fixed-weight composite · no rank: no legacy composite for a reference control (no affinity, bias or selectivity value)</title><circle cx="670.0" cy="1376.0" r="5.18" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>L-368,899 · C02 Evidence-tiered ranking (main) · rank 57 of 66</title><rect x="673.4" y="1273.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-368,899 · C03 SAscore only · rank 56 of 66</title><circle cx="686.0" cy="1270.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-368,899 · C04 ADMET safety only · rank 60 of 66</title><rect x="690.7" y="1298.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-368,899 · C05 SAscore + ADMET safety · rank 62 of 66</title><polygon points="702.0,1313.3 706.3,1321.5 697.7,1321.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-368,899 · C06 SAscore + safety, domain gate · rank 60 of 63</title><polygon points="710.0,1306.7 714.3,1298.5 705.7,1298.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-368,899 · C11 SAscore + safety + oral terms (what-if) · rank 56 of 66</title><polygon points="718.0,1265.2 722.8,1270.0 718.0,1274.8 713.2,1270.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-368,899 · C12 SAscore + safety + clearance (inference) · rank 54 of 66</title><path d="M722.6,1254.0L729.4,1254.0M726.0,1250.6L726.0,1257.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M722.6,1254.0L729.4,1254.0M726.0,1250.6L726.0,1257.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>L-368,899 · C13 SAscore + safety, worst-term (maximin) · rank 50 of 66</title><path d="M730.9,1218.9L737.1,1225.1M730.9,1225.1L737.1,1218.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M730.9,1218.9L737.1,1225.1M730.9,1225.1L737.1,1218.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>L-368,899 · C07 SAscore + safety, Pareto fronts · Pareto front 2</title><circle cx="747.0" cy="838.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-368,899 · C14 SAscore + safety, domain gate + Pareto · Pareto front 2</title><rect x="751.7" y="834.7" width="6.6" height="6.6" rx="1" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-368,899 · C08 SAscore + safety, SMAA · rank 60 of 66</title><circle cx="768.0" cy="1302.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-368,899 · C09 ADMET safety only, SMAA · rank 58 of 66</title><rect x="772.7" y="1282.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-368,899 · C10 SAscore + safety, domain gate + SMAA · rank 57 of 63</title><polygon points="784.0,1273.3 788.3,1281.5 779.7,1281.5" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-368,899 · MCDA Four-method consensus · no rank: held by the hERG/AMES/DILI screen: hERG (persistent_high_model_signal), AMES (persistent_high_model_signal)</title><polygon points="792.0,1371.2 796.8,1376.0 792.0,1380.8 787.2,1376.0" class="k3" fill="none" stroke-width="1.5"/></g>
+<text class="t1" x="873.0" y="1414.0" font-size="18.2" text-anchor="middle">L-367,773</text>
+<g><title>L-367,773 · C01 Legacy fixed-weight composite · no rank: no legacy composite for a reference control (no affinity, bias or selectivity value)</title><circle cx="812.0" cy="1376.0" r="5.18" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>L-367,773 · C02 Evidence-tiered ranking (main) · rank 54 of 66</title><rect x="815.4" y="1249.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-367,773 · C03 SAscore only · rank 57 of 66</title><circle cx="828.0" cy="1278.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-367,773 · C04 ADMET safety only · rank 64 of 66</title><rect x="832.7" y="1330.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-367,773 · C05 SAscore + ADMET safety · rank 65 of 66</title><polygon points="844.0,1337.3 848.3,1345.5 839.7,1345.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-367,773 · C06 SAscore + safety, domain gate · rank 62 of 63</title><polygon points="852.0,1322.7 856.3,1314.5 847.7,1314.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-367,773 · C11 SAscore + safety + oral terms (what-if) · rank 58 of 66</title><polygon points="860.0,1281.2 864.8,1286.0 860.0,1290.8 855.2,1286.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-367,773 · C12 SAscore + safety + clearance (inference) · rank 59 of 66</title><path d="M864.6,1294.0L871.4,1294.0M868.0,1290.6L868.0,1297.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M864.6,1294.0L871.4,1294.0M868.0,1290.6L868.0,1297.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>L-367,773 · C13 SAscore + safety, worst-term (maximin) · rank 65 of 66</title><path d="M872.9,1338.9L879.1,1345.1M872.9,1345.1L879.1,1338.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M872.9,1338.9L879.1,1345.1M872.9,1345.1L879.1,1338.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>L-367,773 · C07 SAscore + safety, Pareto fronts · Pareto front 3</title><circle cx="889.0" cy="846.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-367,773 · C14 SAscore + safety, domain gate + Pareto · Pareto front 3</title><rect x="893.7" y="842.7" width="6.6" height="6.6" rx="1" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-367,773 · C08 SAscore + safety, SMAA · rank 65 of 66</title><circle cx="910.0" cy="1342.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-367,773 · C09 ADMET safety only, SMAA · rank 63 of 66</title><rect x="914.7" y="1322.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-367,773 · C10 SAscore + safety, domain gate + SMAA · rank 62 of 63</title><polygon points="926.0,1313.3 930.3,1321.5 921.7,1321.5" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-367,773 · MCDA Four-method consensus · no rank: held by the hERG/AMES/DILI screen: hERG (persistent_high_model_signal)</title><polygon points="934.0,1371.2 938.8,1376.0 934.0,1380.8 929.2,1376.0" class="k3" fill="none" stroke-width="1.5"/></g>
+<text class="t1" x="1015.0" y="1414.0" font-size="18.2" text-anchor="middle">SSR-126768A</text>
+<g><title>SSR-126768A · C01 Legacy fixed-weight composite · no rank: no legacy composite for a reference control (no affinity, bias or selectivity value)</title><circle cx="954.0" cy="1376.0" r="5.18" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>SSR-126768A · C02 Evidence-tiered ranking (main) · rank 61 of 66</title><rect x="957.4" y="1305.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>SSR-126768A · C03 SAscore only · rank 50 of 66</title><circle cx="970.0" cy="1222.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>SSR-126768A · C04 ADMET safety only · rank 66 of 66</title><rect x="974.7" y="1346.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>SSR-126768A · C05 SAscore + ADMET safety · rank 64 of 66</title><polygon points="986.0,1329.3 990.3,1337.5 981.7,1337.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>SSR-126768A · C06 SAscore + safety, domain gate · rank 61 of 63</title><polygon points="994.0,1314.7 998.3,1306.5 989.7,1306.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>SSR-126768A · C11 SAscore + safety + oral terms (what-if) · rank 65 of 66</title><polygon points="1002.0,1337.2 1006.8,1342.0 1002.0,1346.8 997.2,1342.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>SSR-126768A · C12 SAscore + safety + clearance (inference) · rank 56 of 66</title><path d="M1006.6,1270.0L1013.4,1270.0M1010.0,1266.6L1010.0,1273.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M1006.6,1270.0L1013.4,1270.0M1010.0,1266.6L1010.0,1273.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>SSR-126768A · C13 SAscore + safety, worst-term (maximin) · rank 66 of 66</title><path d="M1014.9,1346.9L1021.1,1353.1M1014.9,1353.1L1021.1,1346.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M1014.9,1346.9L1021.1,1353.1M1014.9,1353.1L1021.1,1346.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>SSR-126768A · C07 SAscore + safety, Pareto fronts · Pareto front 1</title><circle cx="1031.0" cy="830.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>SSR-126768A · C14 SAscore + safety, domain gate + Pareto · Pareto front 1</title><rect x="1035.7" y="826.7" width="6.6" height="6.6" rx="1" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>SSR-126768A · C08 SAscore + safety, SMAA · rank 66 of 66</title><circle cx="1052.0" cy="1350.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>SSR-126768A · C09 ADMET safety only, SMAA · rank 66 of 66</title><rect x="1056.7" y="1346.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>SSR-126768A · C10 SAscore + safety, domain gate + SMAA · rank 63 of 63</title><polygon points="1068.0,1321.3 1072.3,1329.5 1063.7,1329.5" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>SSR-126768A · MCDA Four-method consensus · no rank: held by the hERG/AMES/DILI screen: hERG (persistent_high_model_signal), DILI (persistent_high_model_signal)</title><polygon points="1076.0,1371.2 1080.8,1376.0 1076.0,1380.8 1071.2,1376.0" class="k3" fill="none" stroke-width="1.5"/></g>
+<text class="t1" x="1157.0" y="1414.0" font-size="18.2" text-anchor="middle">L-371,257</text>
+<g><title>L-371,257 · C01 Legacy fixed-weight composite · no rank: no legacy composite for a reference control (no affinity, bias or selectivity value)</title><circle cx="1096.0" cy="1376.0" r="5.18" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>L-371,257 · C02 Evidence-tiered ranking (main) · rank 49 of 66</title><rect x="1099.4" y="1209.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-371,257 · C03 SAscore only · rank 1 of 66</title><circle cx="1112.0" cy="830.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-371,257 · C04 ADMET safety only · rank 53 of 66</title><rect x="1116.7" y="1242.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-371,257 · C05 SAscore + ADMET safety · rank 43 of 66</title><polygon points="1128.0,1161.3 1132.3,1169.5 1123.7,1169.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-371,257 · C06 SAscore + safety, domain gate · rank 43 of 63</title><polygon points="1136.0,1170.7 1140.3,1162.5 1131.7,1162.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-371,257 · C11 SAscore + safety + oral terms (what-if) · rank 49 of 66</title><polygon points="1144.0,1209.2 1148.8,1214.0 1144.0,1218.8 1139.2,1214.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-371,257 · C12 SAscore + safety + clearance (inference) · rank 46 of 66</title><path d="M1148.6,1190.0L1155.4,1190.0M1152.0,1186.6L1152.0,1193.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M1148.6,1190.0L1155.4,1190.0M1152.0,1186.6L1152.0,1193.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>L-371,257 · C13 SAscore + safety, worst-term (maximin) · rank 45 of 66</title><path d="M1156.9,1178.9L1163.1,1185.1M1156.9,1185.1L1163.1,1178.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M1156.9,1178.9L1163.1,1185.1M1156.9,1185.1L1163.1,1178.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>L-371,257 · C07 SAscore + safety, Pareto fronts · Pareto front 2</title><circle cx="1173.0" cy="838.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-371,257 · C14 SAscore + safety, domain gate + Pareto · Pareto front 2</title><rect x="1177.7" y="834.7" width="6.6" height="6.6" rx="1" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-371,257 · C08 SAscore + safety, SMAA · rank 53 of 66</title><circle cx="1194.0" cy="1246.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-371,257 · C09 ADMET safety only, SMAA · rank 54 of 66</title><rect x="1198.7" y="1250.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-371,257 · C10 SAscore + safety, domain gate + SMAA · rank 51 of 63</title><polygon points="1210.0,1225.3 1214.3,1233.5 1205.7,1233.5" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>L-371,257 · MCDA Four-method consensus · no rank: held by the hERG/AMES/DILI screen: DILI (persistent_high_model_signal)</title><polygon points="1218.0,1371.2 1222.8,1376.0 1218.0,1380.8 1213.2,1376.0" class="k3" fill="none" stroke-width="1.5"/></g>
+<text class="t1" x="1299.0" y="1414.0" font-size="18.2" text-anchor="middle">WAY-267464</text>
+<g><title>WAY-267464 · C01 Legacy fixed-weight composite · no rank: no legacy composite for a reference control (no affinity, bias or selectivity value)</title><circle cx="1238.0" cy="1376.0" r="5.18" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>WAY-267464 · C02 Evidence-tiered ranking (main) · rank 60 of 66</title><rect x="1241.4" y="1297.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>WAY-267464 · C03 SAscore only · rank 49 of 66</title><circle cx="1254.0" cy="1214.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>WAY-267464 · C04 ADMET safety only · rank 62 of 66</title><rect x="1258.7" y="1314.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>WAY-267464 · C05 SAscore + ADMET safety · rank 53 of 66</title><polygon points="1270.0,1241.3 1274.3,1249.5 1265.7,1249.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>WAY-267464 · C06 SAscore + safety, domain gate · rank 51 of 63</title><polygon points="1278.0,1234.7 1282.3,1226.5 1273.7,1226.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>WAY-267464 · C11 SAscore + safety + oral terms (what-if) · rank 59 of 66</title><polygon points="1286.0,1289.2 1290.8,1294.0 1286.0,1298.8 1281.2,1294.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>WAY-267464 · C12 SAscore + safety + clearance (inference) · rank 50 of 66</title><path d="M1290.6,1222.0L1297.4,1222.0M1294.0,1218.6L1294.0,1225.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M1290.6,1222.0L1297.4,1222.0M1294.0,1218.6L1294.0,1225.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>WAY-267464 · C13 SAscore + safety, worst-term (maximin) · rank 62 of 66</title><path d="M1298.9,1314.9L1305.1,1321.1M1298.9,1321.1L1305.1,1314.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M1298.9,1314.9L1305.1,1321.1M1298.9,1321.1L1305.1,1314.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>WAY-267464 · C07 SAscore + safety, Pareto fronts · Pareto front 3</title><circle cx="1315.0" cy="846.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>WAY-267464 · C14 SAscore + safety, domain gate + Pareto · Pareto front 3</title><rect x="1319.7" y="842.7" width="6.6" height="6.6" rx="1" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>WAY-267464 · C08 SAscore + safety, SMAA · rank 62 of 66</title><circle cx="1336.0" cy="1318.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>WAY-267464 · C09 ADMET safety only, SMAA · rank 62 of 66</title><rect x="1340.7" y="1314.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>WAY-267464 · C10 SAscore + safety, domain gate + SMAA · rank 59 of 63</title><polygon points="1352.0,1289.3 1356.3,1297.5 1347.7,1297.5" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>WAY-267464 · MCDA Four-method consensus · no rank: held by the hERG/AMES/DILI screen: hERG (persistent_high_model_signal), DILI (persistent_high_model_signal)</title><polygon points="1360.0,1371.2 1364.8,1376.0 1360.0,1380.8 1355.2,1376.0" class="k3" fill="none" stroke-width="1.5"/></g>
+<text class="t1" x="1441.0" y="1414.0" font-size="18.2" text-anchor="middle">TC OT 39</text>
+<g><title>TC OT 39 · C01 Legacy fixed-weight composite · no rank: no legacy composite for a reference control (no affinity, bias or selectivity value)</title><circle cx="1380.0" cy="1376.0" r="5.18" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>TC OT 39 · C02 Evidence-tiered ranking (main) · rank 58 of 66</title><rect x="1383.4" y="1281.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>TC OT 39 · C03 SAscore only · rank 53 of 66</title><circle cx="1396.0" cy="1246.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>TC OT 39 · C04 ADMET safety only · rank 61 of 66</title><rect x="1400.7" y="1306.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>TC OT 39 · C05 SAscore + ADMET safety · rank 55 of 66</title><polygon points="1412.0,1257.3 1416.3,1265.5 1407.7,1265.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>TC OT 39 · C06 SAscore + safety, domain gate · rank 53 of 63</title><polygon points="1420.0,1250.7 1424.3,1242.5 1415.7,1242.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>TC OT 39 · C11 SAscore + safety + oral terms (what-if) · rank 57 of 66</title><polygon points="1428.0,1273.2 1432.8,1278.0 1428.0,1282.8 1423.2,1278.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>TC OT 39 · C12 SAscore + safety + clearance (inference) · rank 57 of 66</title><path d="M1432.6,1278.0L1439.4,1278.0M1436.0,1274.6L1436.0,1281.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M1432.6,1278.0L1439.4,1278.0M1436.0,1274.6L1436.0,1281.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>TC OT 39 · C13 SAscore + safety, worst-term (maximin) · rank 56 of 66</title><path d="M1440.9,1266.9L1447.1,1273.1M1440.9,1273.1L1447.1,1266.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M1440.9,1266.9L1447.1,1273.1M1440.9,1273.1L1447.1,1266.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>TC OT 39 · C07 SAscore + safety, Pareto fronts · Pareto front 4</title><circle cx="1457.0" cy="854.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>TC OT 39 · C14 SAscore + safety, domain gate + Pareto · Pareto front 4</title><rect x="1461.7" y="850.7" width="6.6" height="6.6" rx="1" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>TC OT 39 · C08 SAscore + safety, SMAA · rank 61 of 66</title><circle cx="1478.0" cy="1310.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>TC OT 39 · C09 ADMET safety only, SMAA · rank 61 of 66</title><rect x="1482.7" y="1306.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>TC OT 39 · C10 SAscore + safety, domain gate + SMAA · rank 58 of 63</title><polygon points="1494.0,1281.3 1498.3,1289.5 1489.7,1289.5" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>TC OT 39 · MCDA Four-method consensus · no rank: held by the hERG/AMES/DILI screen: hERG (persistent_high_model_signal), DILI (persistent_high_model_signal)</title><polygon points="1502.0,1371.2 1506.8,1376.0 1502.0,1380.8 1497.2,1376.0" class="k3" fill="none" stroke-width="1.5"/></g>
+<text class="t1" x="1583.0" y="1414.0" font-size="18.2" text-anchor="middle">LIT-001</text>
+<g><title>LIT-001 · C01 Legacy fixed-weight composite · no rank: no legacy composite for a reference control (no affinity, bias or selectivity value)</title><circle cx="1522.0" cy="1376.0" r="5.18" class="k1" fill="none" stroke-width="1.5"/></g>
+<g><title>LIT-001 · C02 Evidence-tiered ranking (main) · rank 56 of 66</title><rect x="1525.4" y="1265.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>LIT-001 · C03 SAscore only · rank 52 of 66</title><circle cx="1538.0" cy="1238.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>LIT-001 · C04 ADMET safety only · rank 63 of 66</title><rect x="1542.7" y="1322.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>LIT-001 · C05 SAscore + ADMET safety · rank 57 of 66</title><polygon points="1554.0,1273.3 1558.3,1281.5 1549.7,1281.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>LIT-001 · C06 SAscore + safety, domain gate · rank 55 of 63</title><polygon points="1562.0,1266.7 1566.3,1258.5 1557.7,1258.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>LIT-001 · C11 SAscore + safety + oral terms (what-if) · rank 55 of 66</title><polygon points="1570.0,1257.2 1574.8,1262.0 1570.0,1266.8 1565.2,1262.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>LIT-001 · C12 SAscore + safety + clearance (inference) · rank 55 of 66</title><path d="M1574.6,1262.0L1581.4,1262.0M1578.0,1258.6L1578.0,1265.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M1574.6,1262.0L1581.4,1262.0M1578.0,1258.6L1578.0,1265.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>LIT-001 · C13 SAscore + safety, worst-term (maximin) · rank 57 of 66</title><path d="M1582.9,1274.9L1589.1,1281.1M1582.9,1281.1L1589.1,1274.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M1582.9,1274.9L1589.1,1281.1M1582.9,1281.1L1589.1,1274.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<g><title>LIT-001 · C07 SAscore + safety, Pareto fronts · Pareto front 4</title><circle cx="1599.0" cy="854.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>LIT-001 · C14 SAscore + safety, domain gate + Pareto · Pareto front 4</title><rect x="1603.7" y="850.7" width="6.6" height="6.6" rx="1" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>LIT-001 · C08 SAscore + safety, SMAA · rank 63 of 66</title><circle cx="1620.0" cy="1326.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>LIT-001 · C09 ADMET safety only, SMAA · rank 64 of 66</title><rect x="1624.7" y="1330.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>LIT-001 · C10 SAscore + safety, domain gate + SMAA · rank 60 of 63</title><polygon points="1636.0,1297.3 1640.3,1305.5 1631.7,1305.5" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<g><title>LIT-001 · MCDA Four-method consensus · no rank: held by the hERG/AMES/DILI screen: hERG (persistent_high_model_signal), DILI (persistent_high_model_signal)</title><polygon points="1644.0,1371.2 1648.8,1376.0 1644.0,1380.8 1639.2,1376.0" class="k3" fill="none" stroke-width="1.5"/></g>
+<text class="t1" x="858" y="102" font-size="19.6" font-weight="600">The 15 ranking methods</text>
+<text class="t2" x="1123" y="102" font-size="16.8">Marks sit in this order, left to right, inside every control's column.</text>
+<circle cx="864" cy="129" r="5" class="s1"/>
+<text class="t1" x="878" y="133" font-size="18.2" font-weight="600">Merged into one weighted score</text>
+<text class="t2" x="878" y="156" font-size="16.1">Each molecule's criteria are merged into one number with fixed weights;</text>
+<text class="t2" x="878" y="179" font-size="16.1">molecules are ranked by that number.</text>
+<g><circle cx="864.0" cy="213.0" r="5.18" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="878" y="217" font-size="17.5"><tspan font-weight="600">C01</tspan>  Legacy fixed-weight composite</text>
+<text class="t2" x="878" y="238" font-size="15.5">six predicted terms, weighted sum</text>
+<g><rect x="859.4" y="256.4" width="9.2" height="9.2" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="878" y="265" font-size="17.5"><tspan font-weight="600">C02</tspan>  Evidence-tiered ranking (main)</text>
+<text class="t2" x="878" y="286" font-size="15.5">QED, SAscore, solubility, TPSA shape; geometric mean</text>
+<g><circle cx="864.0" cy="309.0" r="3.70" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="878" y="313" font-size="17.5"><tspan font-weight="600">C03</tspan>  SAscore only</text>
+<text class="t2" x="878" y="334" font-size="15.5">synthetic accessibility</text>
+<g><rect x="860.7" y="353.7" width="6.6" height="6.6" rx="1" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="878" y="361" font-size="17.5"><tspan font-weight="600">C04</tspan>  ADMET safety only</text>
+<text class="t2" x="878" y="382" font-size="15.5">hERG, DILI, AMES, CYP3A4/2D6/2C9</text>
+<g><polygon points="864.0,400.3 868.3,408.5 859.7,408.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="878" y="409" font-size="17.5"><tspan font-weight="600">C05</tspan>  SAscore + ADMET safety</text>
+<g><polygon points="864.0,436.7 868.3,428.5 859.7,428.5" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="878" y="436" font-size="17.5"><tspan font-weight="600">C06</tspan>  SAscore + safety, domain gate</text>
+<text class="t2" x="878" y="457" font-size="15.5">no rank outside the DrugBank domain</text>
+<g><polygon points="864.0,475.2 868.8,480.0 864.0,484.8 859.2,480.0" class="s1 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="878" y="484" font-size="17.5"><tspan font-weight="600">C11</tspan>  SAscore + safety + oral terms (what-if)</text>
+<text class="t2" x="878" y="505" font-size="15.5">adds QED, solubility, TPSA shape</text>
+<g><path d="M860.6,528.0L867.4,528.0M864.0,524.6L864.0,531.4" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M860.6,528.0L867.4,528.0M864.0,524.6L864.0,531.4" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<text class="t1" x="878" y="532" font-size="17.5"><tspan font-weight="600">C12</tspan>  SAscore + safety + clearance (inference)</text>
+<text class="t2" x="878" y="553" font-size="15.5">adds hepatocyte clearance percentile</text>
+<g><path d="M860.9,572.9L867.1,579.1M860.9,579.1L867.1,572.9" class="rg" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M860.9,572.9L867.1,579.1M860.9,579.1L867.1,572.9" class="k1" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>
+<text class="t1" x="878" y="580" font-size="17.5"><tspan font-weight="600">C13</tspan>  SAscore + safety, worst-term (maximin)</text>
+<text class="t2" x="878" y="601" font-size="15.5">ranked by the weakest criterion</text>
+<circle cx="1504" cy="129" r="5" class="s2"/>
+<text class="t1" x="1518" y="133" font-size="18.2" font-weight="600">Pareto fronts, no weights</text>
+<text class="t2" x="1518" y="156" font-size="16.1">No weights at all. Front 1 = molecules no other molecule beats on every criterion,</text>
+<text class="t2" x="1518" y="179" font-size="16.1">front 2 = the next layer, and so on. The rank shown is the front number.</text>
+<g><circle cx="1504.0" cy="213.0" r="3.70" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="1518" y="217" font-size="17.5"><tspan font-weight="600">C07</tspan>  SAscore + safety, Pareto fronts</text>
+<g><rect x="1500.7" y="236.7" width="6.6" height="6.6" rx="1" class="s2 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="1518" y="244" font-size="17.5"><tspan font-weight="600">C14</tspan>  SAscore + safety, domain gate + Pareto</text>
+<text class="t2" x="1518" y="265" font-size="15.5">no rank outside the DrugBank domain</text>
+<circle cx="1504" cy="305" r="5" class="s3"/>
+<text class="t1" x="1518" y="309" font-size="18.2" font-weight="600">Many weightings or methods, ranks combined</text>
+<text class="t2" x="1518" y="332" font-size="16.1">Several weightings or several methods are run and their ranks are combined,</text>
+<text class="t2" x="1518" y="355" font-size="16.1">so no single choice of weights decides the order.</text>
+<g><circle cx="1504.0" cy="389.0" r="3.70" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="1518" y="393" font-size="17.5"><tspan font-weight="600">C08</tspan>  SAscore + safety, SMAA</text>
+<text class="t2" x="1518" y="414" font-size="15.5">5,000 random weightings, ranked by expected rank</text>
+<g><rect x="1500.7" y="433.7" width="6.6" height="6.6" rx="1" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="1518" y="441" font-size="17.5"><tspan font-weight="600">C09</tspan>  ADMET safety only, SMAA</text>
+<g><polygon points="1504.0,459.3 1508.3,467.5 1499.7,467.5" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="1518" y="468" font-size="17.5"><tspan font-weight="600">C10</tspan>  SAscore + safety, domain gate + SMAA</text>
+<text class="t2" x="1518" y="489" font-size="15.5">no rank outside the DrugBank domain</text>
+<g><polygon points="1504.0,507.2 1508.8,512.0 1504.0,516.8 1499.2,512.0" class="s3 rg" stroke-width="1.2" paint-order="stroke"/></g>
+<text class="t1" x="1518" y="516" font-size="17.5"><tspan font-weight="600">MCDA</tspan>  Four-method consensus</text>
+<text class="t2" x="1518" y="537" font-size="15.5">weighted sum, TOPSIS, VIKOR, PROMETHEE II; hERG/AMES/DILI hold screen</text>
+<text class="t2" x="858" y="645" font-size="16.1">Larger marks (C01, C02): the two procedures the pipeline itself contains, the legacy composite and the evidence-tiered ranking.</text>
+<text class="t2" x="858" y="668" font-size="16.1">Hollow or thin marks in the "No rank" row: that method gave the control no rank (hover for the reason).</text>
+<text class="t2" x="36" y="1466" font-size="16.1">Rank 1 is top; tied molecules share a rank. Ranked together: 50 random molecules from the 229 molecules that were ranked plus the 16 controls (66). Domain-gated</text>
+<text class="t2" x="36" y="1490" font-size="16.1">   methods rank 63; the consensus ranks only the 41 molecules that pass its screen, so its ranks run 1 to 41.</text>
+<text class="t2" x="36" y="1514" font-size="16.1">SMAA = stochastic multicriteria acceptability analysis. MCDA = multi-criteria decision analysis. Pareto methods (C07, C14) report a front number (1 to 5), so</text>
+<text class="t2" x="36" y="1538" font-size="16.1">   they sit near the top by construction.</text>
+<text class="t2" x="36" y="1562" font-size="16.1">C01 ranks no control: it needs OXTR affinity, Gq-bias and selectivity values that the controls do not have. Its 50 random molecules are ranked in the CSV.</text>
+<text class="t2" x="36" y="1586" font-size="16.1">Controls' logS (used by C02, C11 and the consensus) is main's Delaney ESOL value from the joint-66 matrix; the controls table's own logs column is blank.</text>
+<text class="t2" x="36" y="1610" font-size="16.1">The consensus scores hERG, AMES, DILI, SAscore and two solubility estimates in three equal blocks, using main's policy, screen and code on ADMET-AI v2 ensemble</text>
+<text class="t2" x="36" y="1634" font-size="16.1">   means for this draw (main's cache is v1.4.0 and covers the released 50). On main's own data the means-only run gives the same 28 ranked molecules in the same</text>
+<text class="t2" x="36" y="1658" font-size="16.1">   order.</text>
+<text class="t2" x="36" y="1682" font-size="16.1">Peptide positions are not meaningful: no method has a modality rule, and SAscore, ESOL and ADMET-AI are not built for peptides. No measured OXTR activity</text>
+<text class="t2" x="36" y="1706" font-size="16.1">   exists, so no method is shown to be better.</text>
+<text class="t2" x="36" y="1730" font-size="16.1">Exact ranks: rankings_66_15ways.csv. Hover a mark in the SVG for its value or the reason it has no rank.</text>
+</svg>
