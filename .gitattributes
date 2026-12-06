@@ -18,3 +18,17 @@
 *.yaml    text eol=lf
 *.json    text eol=lf
 *.lock    text eol=lf
+
+# Language statistics. GitHub's language bar measures bytes, so one 1.8 MB
+# generated report outweighs all 69 Python files in the repository and labels
+# this an HTML project. These paths are machine-written outputs, not source:
+# marking them generated keeps them browsable and diffable while taking them
+# out of the language count.
+results/admet_ai/joint66/review.html   linguist-generated=true
+results/admet_ai/joint66/analysis.json linguist-generated=true
+data/admet_ai/feature_matrix.json      linguist-generated=true
+data/admet_ai/candidate_measures.json  linguist-generated=true
+data/admet_ai/reference_measures.json  linguist-generated=true
+
+# The figures are drawn by tools/ scripts from committed tables.
+docs/figures/*.svg                     linguist-generated=true
