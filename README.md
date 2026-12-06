@@ -4,11 +4,7 @@
 answers it. Run on our own shortlist of 50, the answer was none of them yet.
 
 Not one of the 50 molecules looked like chemistry the scoring models had ever
-been trained on, so every potency score was a guess. Strip those out and 33 of
-the 50 tie for first with nothing to tell them apart. We then pre-registered a
-control against our own headline and got three of four predictions wrong, which
-is how we found the real cause sat upstream of the ranking we built this to
-criticise.
+been trained on, so every potency score was a guess. 
 
 **Women's Health Research Acceleration Challenge.** Nucleate PNW, Creative
 Destruction Lab Seattle, and Anthropic's AI for Science program, December 4–6,
