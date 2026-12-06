@@ -97,7 +97,7 @@ oxtr-bench compare --out out/compare
 oxtr-bench manifest verify out/compare --strict
 ```
 
-Open `out/compare/verdict.md` for the regenerated report. Verify from the repo
+Open `out/compare/verdict.md` for the regenerated report. It is the tool's raw output and is laid out differently from the committed [verdict.md](verdict.md), which is the same run written up for a reader; every figure agrees (rho = -0.035, 33 tied, 0 of 50 in domain, 50 at the nominal cutoff and 2 at 2 sigma). Verify from the repo
 root so manifest paths resolve. The run ID includes the code revision and
 libraries. A clean commit and matching inputs support reproducing a specific run.
 
@@ -130,7 +130,7 @@ it downloads the structures. See
 |---|---|
 | Women's health need | [The clinical problem](#the-clinical-problem), [The bottleneck this repo addresses](#the-bottleneck-this-repo-addresses) |
 | MVP and approach | [What this does](#what-this-does), [examples/oxtr/README.md](examples/oxtr/README.md), [Claude's role](#claudes-role) |
-| Validation and learning | [verdict.md](verdict.md), [VALIDATION_PLAN.md](VALIDATION_PLAN.md), [What the audit still cannot validate](#what-the-audit-could-not-reach) |
+| Validation and learning | [verdict.md](verdict.md) and its [plan](VALIDATION_PLAN.md); then the control that tests this repo's own headline — [control_verdict.md](control_verdict.md) and its [pre-registration](VALIDATION_PLAN_control.md), committed before any molecule was drawn, 2 of 4 predictions failed; [What the audit could not reach](#what-the-audit-could-not-reach) |
 | Failure analysis | [The faults this is built around](#the-faults-this-is-built-around) — eleven, each with the check that catches it; [the alignment gate](#was-the-software-even-looking-at-the-drug-target) shown failing and passing |
 | Translation | [Translation and next step](#translation-and-next-step) |
 | Limits and responsibility | [What the benchmark cannot validate](#what-the-benchmark-cannot-validate), [Scope of the repository](#scope-of-the-repository) |
