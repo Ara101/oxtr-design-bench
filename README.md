@@ -336,6 +336,40 @@ oxtr-bench manifest verify out/compare
 The [original plan](VALIDATION_PLAN.md) is preserved. [The verdict](verdict.md)
 documents the retrospective analysis and the exploratory change to top-10 ablation.
 
+### Three ranking procedures side by side
+
+> **Branch note (`notes/ranking-redesign`).** The third column is computed by
+> `oxtr_design_bench/triage/combos.py` (row C03 of the 14 ways below). The ranking
+> in the pipeline is unchanged from main. No measured OXTR activity exists for the 50
+> candidates, so none of the three is shown to be better.
+
+![The same 50 candidates under the legacy fixed-weight composite (50 distinct ranks), the evidence-tiered ranking (33 tied at rank 1), and the SAscore-only ranking (39 tied at rank 1)](docs/figures/ranking-comparison-three-way.svg)
+
+| | **Legacy fixed-weight composite** | **Evidence-tiered ranking** (on main) | **SAscore-only ranking** (this branch, row C03) |
+|---|---|---|---|
+| Method | Fixed-weight sum | Evidence tiers, geometric-mean desirability, Pareto | Desirability on one term; molecules with equal desirability share a rank |
+| Ranks on | Affinity, bias, selectivity, QED, RL score, SAscore | QED, SAscore, solubility, TPSA shape | SAscore only |
+| Affinity, bias, selectivity | 5.5 of 8.0 of the weight | Flags, zero weight | Flags, zero weight |
+| Applicability domain | Not checked | Checked per molecule | Not checked (the DrugBank gate is C06) |
+| A score of 0 | Lowers the sum | Eliminates | Lifted to 0.05; none occurs on the 50 |
+| Result on the 50 | 50 distinct ranks | 33 tied at rank 1, 17 below | 39 tied at rank 1, 11 below |
+| Inside the affinity domain | n/a | 0 of 50 | 0 of 50 |
+| Spearman vs legacy | n/a | -0.035 | -0.267 |
+| Can claim | Nothing about reliability | Less dependent on unsupported numbers | Less dependent on oral-drug data, and no more evidence of being correct: SAscore is a proxy for ease of synthesis, not OXTR activity |
+
+To regenerate the figure, run `python -m oxtr_design_bench.triage.combos --out out/combos`
+and then `python tools/make_three_way_figure.py out/combos/combos.json
+docs/figures/ranking-comparison-three-way.svg` (see
+[tools/make_three_way_figure.py](tools/make_three_way_figure.py)); every number in it is read
+from `combos.json`. The combos run needs the released-50 ADMET table, which is local only
+(see "Ranked 14 ways" below).
+
+The third column ranks on one term because the project is not focused on oral drugs, so QED,
+solubility and TPSA shape (derived from oral small-molecule data) are left out of it. The cost
+is resolution: 39 of 50 tie. SAscore itself is not oral-specific, but it was fitted on
+drug-like small molecules and does not apply to peptides. Details and sources are in
+[docs/oral-drug-terms.md](docs/oral-drug-terms.md). Literature is in [notes.md](notes.md).
+
 ### Ranked 14 ways: the released 50 and three control sets of 50
 
 Where a set of 50 was drawn from decides what its rankings can show, so each figure

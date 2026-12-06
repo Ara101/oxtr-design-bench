@@ -389,3 +389,18 @@ def test_committed_control_figures_match_what_the_code_produces(tmp_path, pool_t
         committed = ROOT / "docs" / "figures" / names[k]
         assert svg.read_text(encoding="utf-8") == committed.read_text(
             encoding="utf-8"), f"{names[k]} is stale: rerun tools/make_combos_figure.py"
+
+
+def test_committed_three_way_figure_matches_what_the_code_produces(tmp_path, table,
+                                                                   results):
+    """The README's three-procedure figure must come from the combos run."""
+    import subprocess, sys
+    combos.write(list(results.values()), tmp_path / "rel", table)
+    svg = tmp_path / "three.svg"
+    subprocess.run([sys.executable, str(ROOT / "tools" / "make_three_way_figure.py"),
+                    str(tmp_path / "rel" / "combos.json"), str(svg)], check=True,
+                   capture_output=True)
+    committed = ROOT / "docs" / "figures" / "ranking-comparison-three-way.svg"
+    assert svg.read_text(encoding="utf-8") == committed.read_text(encoding="utf-8")
+    text = committed.read_text(encoding="utf-8")
+    assert "33 tied" in text and "39 tied" in text      # the README table's numbers
