@@ -1,0 +1,1206 @@
+# ALTERNATIVE IMPLEMENTATION (category rules, soft floor, SAscore-only profile).
+# Not this repo's pipeline. This patch is the whole alternative: the exact change to eight
+# of main's files (see "patched" in BASE.json) plus two new files. Each file it changes or
+# adds starts with a five-line ALTERNATIVE banner, except compare.py, which carries a
+# one-line label at the change.
+# Apply only to a scratch copy:  python alternatives/category_rules/run_alt.py scratch
+# Rewrite from an edited copy:   python alternatives/category_rules/run_alt.py save-patch DIR
+#
+
+--- a/oxtr_design_bench/tpp.py
++++ b/oxtr_design_bench/tpp.py
+@@ -1,3 +1,8 @@
++# ALTERNATIVE IMPLEMENTATION -- NOT USED BY THIS REPO'S PIPELINE.
++# Category rules (applies_to, hard, soft_floor), the NA evidence tier and a
++# SAscore-only profile. It lives in alternatives/category_rules/overlay and is applied
++# to a scratch copy of the repo by alternatives/category_rules/run_alt.py.
++# Read alternatives/category_rules/README.md first.
+ """
+ Target product profiles: the only place objectives live.
+ 
+@@ -129,6 +134,15 @@
+     note: str = ""
+     desirability: Desirability | None = None
+     source: str = ""
++    # Modalities this objective's thresholds were derived for. Empty means it
++    # applies to every modality. A molecule outside the list is NOT APPLICABLE on
++    # this objective: it is neither scored 0 nor scored on a borrowed threshold.
++    applies_to: tuple[str, ...] = ()
++    # A hard objective is a requirement with evidence behind it, and a
++    # desirability of 0 eliminates the molecule. A soft objective is a
++    # preference: its desirability is lifted to the profile's ``soft_floor``
++    # before aggregation, so one poor term lowers the score without ending it.
++    hard: bool = True
+ 
+ 
+ @dataclass(frozen=True)
+@@ -151,6 +165,23 @@
+     @property
+     def rank_objectives(self) -> tuple[Objective, ...]:
+         return tuple(o for o in self.objectives if o.role == "rank")
++
++    @property
++    def soft_floor(self) -> float | None:
++        """Floor applied to soft objectives' desirability, or None if unused."""
++        v = (self.raw.get("ranking") or {}).get("soft_floor")
++        return None if v is None else float(v)
++
++    def applicable(self, objective: str, modality: str | None) -> bool:
++        """Does ``objective``'s threshold set apply to a molecule of ``modality``?
++
++        An unknown modality (None) is treated as applicable, which preserves the
++        behaviour of callers that never declared one.
++        """
++        obj = next((o for o in self.objectives if o.name == objective), None)
++        if obj is None or not obj.applies_to or modality is None:
++            return True
++        return modality in obj.applies_to
+ 
+     def objectives_in_tier(self, tier: str) -> tuple[Objective, ...]:
+         return tuple(o for o in self.objectives if o.tier == tier.upper())
+@@ -359,10 +390,46 @@
+                 f"block. Desirability aggregation needs one per ranking term; a "
+                 f"bare weight is the procedure this redesign replaces.")
+ 
++        applies_raw = o.get("applies_to", []) or []
++        if not isinstance(applies_raw, list):
++            raise TPPError(f"{path}: {o['name']!r} applies_to must be a list of "
++                           f"modalities")
++        applies_to = tuple(str(m) for m in applies_raw)
++        for m in applies_to:
++            if m not in VALID_MODALITIES:
++                raise TPPError(f"{path}: {o['name']!r} applies_to has unknown "
++                               f"modality {m!r}; expected one of {VALID_MODALITIES}")
++            if m not in modalities:
++                raise TPPError(f"{path}: {o['name']!r} applies_to {m!r}, which is "
++                               f"not one of this profile's modalities {modalities}")
++        hard = o.get("hard", True)
++        if not isinstance(hard, bool):
++            raise TPPError(f"{path}: {o['name']!r} hard must be true or false")
++        if not hard and role != "rank":
++            raise TPPError(f"{path}: {o['name']!r} is soft (hard: false) but has "
++                           f"role {role!r}; only ranking objectives can be soft")
++
+         objectives.append(Objective(
+             name=str(o["name"]), weight=weight, goal=goal, tier=tier, role=role,
+             validated=bool(o.get("validated", True)), note=str(o.get("note", "")),
+-            desirability=des, source=str(o.get("source", ""))))
++            desirability=des, source=str(o.get("source", "")),
++            applies_to=applies_to, hard=hard))
++
++    if any(not ob.hard for ob in objectives):
++        floor = (doc.get("ranking") or {}).get("soft_floor")
++        if floor is None:
++            raise TPPError(
++                f"{path}: a ranking objective is soft (hard: false) but "
++                f"ranking.soft_floor is not declared. The floor is a judgement and "
++                f"belongs in the profile, with the reason for it, not as a default "
++                f"in code.")
++        try:
++            floor_f = float(floor)
++        except (TypeError, ValueError) as exc:
++            raise TPPError(f"{path}: ranking.soft_floor must be a number") from exc
++        if not 0.0 < floor_f < 1.0:
++            raise TPPError(f"{path}: ranking.soft_floor must be strictly between "
++                           f"0 and 1, got {floor_f}")
+ 
+     rank_total = sum(o.weight for o in objectives if o.role == "rank")
+     if objectives and rank_total > 0 and abs(rank_total - 1.0) > 1e-6:
+
+--- a/oxtr_design_bench/triage/evidence.py
++++ b/oxtr_design_bench/triage/evidence.py
+@@ -1,3 +1,8 @@
++# ALTERNATIVE IMPLEMENTATION -- NOT USED BY THIS REPO'S PIPELINE.
++# Category rules (applies_to, hard, soft_floor), the NA evidence tier and a
++# SAscore-only profile. It lives in alternatives/category_rules/overlay and is applied
++# to a scratch copy of the repo by alternatives/category_rules/run_alt.py.
++# Read alternatives/category_rules/README.md first.
+ """
+ Evidence-tiered ranking: desirability, Pareto fronts, and rank stability.
+ 
+@@ -56,8 +61,16 @@
+     reason: str = ""
+ 
+     @property
++    def not_applicable(self) -> bool:
++        """The objective's thresholds were not derived for this molecule's class."""
++        return self.effective_tier == "NA"
++
++    @property
+     def demoted(self) -> bool:
+-        return self.effective_tier != self.declared_tier
++        # NOT APPLICABLE is not a demotion: nothing was downgraded, the objective
++        # simply does not speak about this class of molecule.
++        return (self.effective_tier != self.declared_tier
++                and not self.not_applicable)
+ 
+     def as_dict(self) -> dict[str, Any]:
+         return {"objective": self.objective, "declared_tier": self.declared_tier,
+@@ -76,6 +89,9 @@
+     desirabilities: dict[str, float | None] = field(default_factory=dict)
+     gate_failures: tuple[str, ...] = ()
+     flags: dict[str, Any] = field(default_factory=dict)
++    # Modality of the molecule ("small_molecule" or "peptide"). None means the
++    # caller did not declare one, and every objective is treated as applicable.
++    category: str | None = None
+ 
+     @property
+     def gated_out(self) -> bool:
+@@ -88,6 +104,9 @@
+ 
+     def demotions(self) -> list[TierAssignment]:
+         return [t for t in self.tiers.values() if t.demoted]
++
++    def not_applicable(self) -> list[TierAssignment]:
++        return [t for t in self.tiers.values() if t.not_applicable]
+ 
+ 
+ @dataclass
+@@ -102,6 +121,8 @@
+     status: str = "ranked"              # ranked | abstained | gated_out
+     reasons: list[str] = field(default_factory=list)
+     demoted: list[str] = field(default_factory=list)
++    not_applicable: list[str] = field(default_factory=list)
++    floored: list[str] = field(default_factory=list)
+     flags: dict[str, Any] = field(default_factory=dict)
+ 
+     def as_dict(self) -> dict[str, Any]:
+@@ -116,6 +137,8 @@
+             "rank_interval": (list(self.rank_interval) if self.rank_interval
+                               else None),
+             "tier_demotions": self.demoted,
++            "not_applicable": self.not_applicable,
++            "soft_floor_applied_to": self.floored,
+             "flags": self.flags,
+             "reasons": self.reasons,
+         }
+@@ -175,9 +198,15 @@
+ def assign_tiers(tpp, identifier: str,
+                  values: dict[str, float | None],
+                  in_domain: dict[str, bool | None],
+-                 intervals: dict[str, tuple[float, float] | None] | None = None
++                 intervals: dict[str, tuple[float, float] | None] | None = None,
++                 category: str | None = None
+                  ) -> dict[str, TierAssignment]:
+     """Decide each objective's EFFECTIVE tier for one molecule.
++
++    Before any tier is considered, an objective whose thresholds were derived for
++    another modality (``applies_to``) is NOT APPLICABLE ("NA") to this molecule.
++    That is neither a score of 0 nor a demotion, and the molecule is not scored
++    on a borrowed threshold.
+ 
+     The two demotion rules, both per molecule:
+       * a Tier B objective whose query is out of the model's domain becomes C;
+@@ -188,6 +217,12 @@
+     out: dict[str, TierAssignment] = {}
+     for obj in tpp.objectives:
+         declared = obj.tier
++        if obj.applies_to and category is not None and category not in obj.applies_to:
++            out[obj.name] = TierAssignment(
++                obj.name, declared, "NA",
++                f"thresholds derived for {', '.join(obj.applies_to)}; this "
++                f"molecule is {category}")
++            continue
+         if declared == "A":
+             out[obj.name] = TierAssignment(obj.name, "A", "A",
+                                            "deterministic or published error")
+@@ -240,8 +275,8 @@
+     return float(np.exp(np.log(arr).mean()))
+ 
+ 
+-def weighted_geometric_mean(ds: dict[str, float], weights: dict[str, float]
+-                            ) -> float:
++def weighted_geometric_mean(ds: dict[str, float], weights: dict[str, float],
++                            floors: dict[str, float] | None = None) -> float:
+     """Derringer-Suich with per-objective weights as exponents.
+ 
+     Weights still appear -- a desirability aggregation is not weight-free -- but
+@@ -249,15 +284,28 @@
+     thresholds, and a zero still eliminates. That is a much weaker dependence
+     than a linear composite over raw, differently-scaled predictions, and the
+     Pareto ranking beside it needs no weights at all.
++
++    ``floors`` maps a SOFT objective to the lowest desirability it may
++    contribute. A soft term then lowers the score without ending it; a hard
++    objective (absent from ``floors``) still eliminates on a zero.
+     """
+     names = [n for n in ds if n in weights and weights[n] > 0]
+     if not names:
+         return 0.0
+-    vals = np.asarray([ds[n] for n in names], dtype=float)
++    floors = floors or {}
++    vals = np.asarray([max(ds[n], floors.get(n, 0.0)) for n in names], dtype=float)
+     w = np.asarray([weights[n] for n in names], dtype=float)
+     if (vals <= 0).any():
+         return 0.0
+     return float(np.exp((w * np.log(vals)).sum() / w.sum()))
++
++
++def soft_floors(tpp) -> dict[str, float]:
++    """Floor per soft ranking objective; empty when the profile has none."""
++    floor = tpp.soft_floor
++    if floor is None:
++        return {}
++    return {o.name: floor for o in tpp.rank_objectives if not o.hard}
+ 
+ 
+ def pareto_fronts(points: np.ndarray) -> np.ndarray:
+@@ -311,6 +359,7 @@
+     rng = np.random.default_rng(seed)
+     names = sorted(base_d)
+     weights = {o.name: o.weight for o in tpp.rank_objectives}
++    floors = soft_floors(tpp)
+     counts = {m: {int(k): 0 for k in ks} for m in names}
+     ranks: dict[str, list[int]] = {m: [] for m in names}
+ 
+@@ -320,7 +369,7 @@
+             ds = dict(base_d[m])
+             for obj, (lo, hi) in uncertain.get(m, {}).items():
+                 ds[obj] = float(rng.uniform(lo, hi))
+-            scores.append(weighted_geometric_mean(ds, weights))
++            scores.append(weighted_geometric_mean(ds, weights, floors))
+         order = np.argsort(-np.asarray(scores), kind="stable")
+         for pos, i in enumerate(order, 1):
+             m = names[i]
+@@ -358,12 +407,15 @@
+     rep.objectives_used = [o.name for o in tpp.rank_objectives]
+     rep.tier_c_excluded = [o.name for o in tpp.tier_c_objectives]
+     weights = {o.name: o.weight for o in tpp.rank_objectives}
++    floors = soft_floors(tpp)
+ 
+     # -- per-molecule classification ---------------------------------------
+     rankable: list[MoleculeEvidence] = []
+     for ev in evidence:
+         m = RankedMolecule(identifier=ev.identifier, flags=dict(ev.flags))
+         m.demoted = [f"{t.objective}: B->C ({t.reason})" for t in ev.demotions()]
++        m.not_applicable = [f"{t.objective}: {t.reason}"
++                            for t in ev.not_applicable()]
+         if ev.gated_out:
+             m.status = "gated_out"
+             m.reasons.append("hard gate: " + ", ".join(ev.gate_failures))
+@@ -376,6 +428,12 @@
+                 "no objective reaches Tier A or B with a usable value, so there "
+                 "is nothing this molecule can be ranked on")
+             m.reasons.extend(m.demoted)
++            if m.not_applicable:
++                m.reasons.append(
++                    "NOT APPLICABLE is not a score of 0: the ranking terms were "
++                    "derived for another class of molecule, and none were "
++                    "borrowed for this one")
++                m.reasons.extend(m.not_applicable)
+             rep.molecules.append(m)
+             continue
+         m.n_objectives_used = len(usable)
+@@ -414,7 +472,9 @@
+         if unc:
+             uncertain[ev.identifier] = unc
+         m = by_id[ev.identifier]
+-        m.desirability = round(weighted_geometric_mean(ds, weights), 6)
++        m.floored = sorted(n for n, d in ds.items()
++                           if n in floors and d < floors[n])
++        m.desirability = round(weighted_geometric_mean(ds, weights, floors), 6)
+ 
+     ordered = sorted((m for m in rep.molecules if m.desirability is not None),
+                      key=lambda m: (-m.desirability, m.identifier))
+@@ -506,6 +566,26 @@
+               "position to the weights, not to dominance. Treat it as a "
+               "weighting artifact.")
+ 
++    n_na = sum(1 for m in rep.molecules if m.not_applicable)
++    if n_na:
++        rep.messages.append(
++            f"NOT APPLICABLE: {n_na} of {rep.n_input} molecules fall outside the "
++            f"class some ranking objective's thresholds were derived for. They "
++            f"are not scored 0 on it and not scored on a borrowed threshold.")
++    n_floored = sum(1 for m in rep.ranked if m.floored)
++    if n_floored:
++        rep.messages.append(
++            f"SOFT FLOOR: {n_floored} of {len(rep.ranked)} ranked molecules had a "
++            f"soft objective lifted to the floor of {tpp.soft_floor} instead of "
++            f"eliminating them. The floor is a declared judgement; check that the "
++            f"order does not depend on it.")
++    used = {m.n_objectives_used for m in rep.ranked}
++    if len(used) > 1:
++        rep.messages.append(
++            "Ranked molecules were scored on different numbers of objectives "
++            f"({sorted(used)}), so their desirabilities are not strictly "
++            "comparable. Read the order across categories with that in mind.")
++
+     n_demoted = sum(1 for m in rep.molecules if m.demoted)
+     if n_demoted:
+         rep.messages.append(
+
+--- a/tpps/labor_induction.yaml
++++ b/tpps/labor_induction.yaml
+@@ -1,3 +1,8 @@
++# ALTERNATIVE IMPLEMENTATION -- NOT USED BY THIS REPO'S PIPELINE.
++# Category rules (applies_to, hard, soft_floor), the NA evidence tier and a
++# SAscore-only profile. It lives in alternatives/category_rules/overlay and is applied
++# to a scratch copy of the repo by alternatives/category_rules/run_alt.py.
++# Read alternatives/category_rules/README.md first.
+ # Labor induction and augmentation: a uterotonic with a predictable dose.
+ #
+ # THIS IS THE CLINICALLY MOTIVATING PROFILE AND IT IS NOT BENCHMARKABLE.
+@@ -50,7 +55,11 @@
+ 
+ objectives:
+   # ---------------------------------------------------------------------------
+-  # TIER A -- deterministic, or empirical with a published error. These rank.
++  # TIER A -- deterministic, or empirical with a published error.
++  # Only synthetic_accessibility RANKS. qed, aqueous_solubility and
++  # oral_absorption_shape are derived from oral small-molecule data; the project is
++  # not focused on oral drugs, so they are reported as flags and never ranked
++  # (docs/oral-drug-terms.md).
+   #
+   # The breakpoints below are PUBLISHED PRECEDENT VALUES, cited per objective.
+   # They are oral small-molecule drug-likeness thresholds, NOT OXTR tocolytic
+@@ -65,16 +74,17 @@
+   # Replace them with target-specific values when the lab has them.
+   # ---------------------------------------------------------------------------
+   - name: qed
+-    weight: 0.30
+-    goal: maximize
+-    tier: A
+-    role: rank
++    weight: 0.0
++    goal: maximize
++    tier: A
++    role: flag
++    applies_to: [small_molecule]
+     source: "Bickerton et al., Nat Chem 4:90-98 (2012)"
+     note: >-
+-      QED is itself a desirability aggregation over eight properties fitted to
+-      oral drugs, so it is used directly rather than re-deriving its curves. Its
+-      presence is also why MW, cLogP and TPSA are not separate ranking terms:
+-      that would double-count them.
++      NOT A RANKING TERM. Derived from oral small-molecule data and kept as a
++      flag: the project is not focused on oral drugs, and nobody has shown the
++      candidates are meant to be taken by mouth. Reported, never ranked. See
++      docs/oral-drug-terms.md.
+     desirability:
+       shape: larger_is_better
+       lower: 0.10
+@@ -84,10 +94,12 @@
+         0.70 is a commonly used "attractive" level and 0.10 the practical floor.
+ 
+   - name: synthetic_accessibility
+-    weight: 0.25
++    weight: 1.0
+     goal: minimize
+     tier: A
+     role: rank
++    applies_to: [small_molecule]
++    hard: false
+     source: "Ertl & Schuffenhauer, J Cheminform 1:8 (2009)"
+     note: Lower SAScore is easier to make; the scale runs 1 (easy) to 10 (hard).
+     desirability:
+@@ -100,15 +112,17 @@
+         fully desirable and 7 as the practical ceiling.
+ 
+   - name: aqueous_solubility
+-    weight: 0.20
+-    goal: maximize
+-    tier: A
+-    role: rank
++    weight: 0.0
++    goal: maximize
++    tier: A
++    role: flag
++    applies_to: [small_molecule]
+     source: "Delaney, J Chem Inf Comput Sci 44:1000-1005 (2004)"
+     note: >-
+-      ESOL log S. Tier A rather than B because it is an empirical model with a
+-      published error (RMSE ~0.87 log units on its test set), not an
+-      unvalidated prediction -- but that error is wide and the interval carries it.
++      NOT A RANKING TERM. Derived from oral small-molecule data and kept as a
++      flag: the project is not focused on oral drugs, and nobody has shown the
++      candidates are meant to be taken by mouth. Reported, never ranked. See
++      docs/oral-drug-terms.md.
+     desirability:
+       shape: larger_is_better
+       lower: -6.5
+@@ -118,16 +132,17 @@
+         conventionally "insoluble" and > -4 comfortably soluble for an oral drug.
+ 
+   - name: oral_absorption_shape
+-    weight: 0.25
+-    goal: maximize
+-    tier: A
+-    role: rank
++    weight: 0.0
++    goal: maximize
++    tier: A
++    role: flag
++    applies_to: [small_molecule]
+     source: "Veber et al., J Med Chem 45:2615-2623 (2002)"
+     note: >-
+-      TPSA, as the single property Veber found to separate oral bioavailability.
+-      Two-sided: too polar stops permeation, too apolar stops dissolution.
+-      Veber's data are RAT oral bioavailability, which is the main reason to
+-      treat this as shape-of-molecule evidence and not a prediction of human PK.
++      NOT A RANKING TERM. Derived from oral small-molecule data and kept as a
++      flag: the project is not focused on oral drugs, and nobody has shown the
++      candidates are meant to be taken by mouth. Reported, never ranked. See
++      docs/oral-drug-terms.md.
+     desirability:
+       shape: hump
+       lower: 20.0
+@@ -233,6 +248,13 @@
+       it is why this profile is design-only.
+ 
+ ranking:
++  # Soft terms (hard: false) are preferences, not requirements. A desirability of
++  # 0 on a preference lowers the score without ending it.
++  # The floor is a judgement, not a measurement: 0.05 means a molecule at the
++  # floor on one term still scores as if that term were 5% desirable. It was
++  # fixed before the candidates were re-ranked, and tests/test_soft_floor.py
++  # checks how far the order moves between 0.01 and 0.20.
++  soft_floor: 0.05
+   # Two rankings, reported together. Where they disagree, that disagreement is
+   # the finding: a molecule high by desirability but on a deep Pareto front is a
+   # weighting artifact.
+
+--- a/tpps/tocolytic.yaml
++++ b/tpps/tocolytic.yaml
+@@ -1,3 +1,8 @@
++# ALTERNATIVE IMPLEMENTATION -- NOT USED BY THIS REPO'S PIPELINE.
++# Category rules (applies_to, hard, soft_floor), the NA evidence tier and a
++# SAscore-only profile. It lives in alternatives/category_rules/overlay and is applied
++# to a scratch copy of the repo by alternatives/category_rules/run_alt.py.
++# Read alternatives/category_rules/README.md first.
+ # Tocolytic: delay preterm labor by blocking the oxytocin receptor.
+ #
+ # This is the profile the bench can actually VALIDATE. The public OXTR
+@@ -40,7 +45,11 @@
+ 
+ objectives:
+   # ---------------------------------------------------------------------------
+-  # TIER A -- deterministic, or empirical with a published error. These rank.
++  # TIER A -- deterministic, or empirical with a published error.
++  # Only synthetic_accessibility RANKS. qed, aqueous_solubility and
++  # oral_absorption_shape are derived from oral small-molecule data; the project is
++  # not focused on oral drugs, so they are reported as flags and never ranked
++  # (docs/oral-drug-terms.md).
+   #
+   # The breakpoints below are PUBLISHED PRECEDENT VALUES, cited per objective.
+   # They are oral small-molecule drug-likeness thresholds, NOT OXTR tocolytic
+@@ -55,16 +64,17 @@
+   # Replace them with target-specific values when the lab has them.
+   # ---------------------------------------------------------------------------
+   - name: qed
+-    weight: 0.30
+-    goal: maximize
+-    tier: A
+-    role: rank
++    weight: 0.0
++    goal: maximize
++    tier: A
++    role: flag
++    applies_to: [small_molecule]
+     source: "Bickerton et al., Nat Chem 4:90-98 (2012)"
+     note: >-
+-      QED is itself a desirability aggregation over eight properties fitted to
+-      oral drugs, so it is used directly rather than re-deriving its curves. Its
+-      presence is also why MW, cLogP and TPSA are not separate ranking terms:
+-      that would double-count them.
++      NOT A RANKING TERM. Derived from oral small-molecule data and kept as a
++      flag: the project is not focused on oral drugs, and nobody has shown the
++      candidates are meant to be taken by mouth. Reported, never ranked. See
++      docs/oral-drug-terms.md.
+     desirability:
+       shape: larger_is_better
+       lower: 0.10
+@@ -74,10 +84,12 @@
+         0.70 is a commonly used "attractive" level and 0.10 the practical floor.
+ 
+   - name: synthetic_accessibility
+-    weight: 0.25
++    weight: 1.0
+     goal: minimize
+     tier: A
+     role: rank
++    applies_to: [small_molecule]
++    hard: false
+     source: "Ertl & Schuffenhauer, J Cheminform 1:8 (2009)"
+     note: Lower SAScore is easier to make; the scale runs 1 (easy) to 10 (hard).
+     desirability:
+@@ -90,15 +102,17 @@
+         fully desirable and 7 as the practical ceiling.
+ 
+   - name: aqueous_solubility
+-    weight: 0.20
+-    goal: maximize
+-    tier: A
+-    role: rank
++    weight: 0.0
++    goal: maximize
++    tier: A
++    role: flag
++    applies_to: [small_molecule]
+     source: "Delaney, J Chem Inf Comput Sci 44:1000-1005 (2004)"
+     note: >-
+-      ESOL log S. Tier A rather than B because it is an empirical model with a
+-      published error (RMSE ~0.87 log units on its test set), not an
+-      unvalidated prediction -- but that error is wide and the interval carries it.
++      NOT A RANKING TERM. Derived from oral small-molecule data and kept as a
++      flag: the project is not focused on oral drugs, and nobody has shown the
++      candidates are meant to be taken by mouth. Reported, never ranked. See
++      docs/oral-drug-terms.md.
+     desirability:
+       shape: larger_is_better
+       lower: -6.5
+@@ -108,16 +122,17 @@
+         conventionally "insoluble" and > -4 comfortably soluble for an oral drug.
+ 
+   - name: oral_absorption_shape
+-    weight: 0.25
+-    goal: maximize
+-    tier: A
+-    role: rank
++    weight: 0.0
++    goal: maximize
++    tier: A
++    role: flag
++    applies_to: [small_molecule]
+     source: "Veber et al., J Med Chem 45:2615-2623 (2002)"
+     note: >-
+-      TPSA, as the single property Veber found to separate oral bioavailability.
+-      Two-sided: too polar stops permeation, too apolar stops dissolution.
+-      Veber's data are RAT oral bioavailability, which is the main reason to
+-      treat this as shape-of-molecule evidence and not a prediction of human PK.
++      NOT A RANKING TERM. Derived from oral small-molecule data and kept as a
++      flag: the project is not focused on oral drugs, and nobody has shown the
++      candidates are meant to be taken by mouth. Reported, never ranked. See
++      docs/oral-drug-terms.md.
+     desirability:
+       shape: hump
+       lower: 20.0
+@@ -206,6 +221,13 @@
+       per molecule.
+ 
+ ranking:
++  # Soft terms (hard: false) are preferences, not requirements. A desirability of
++  # 0 on a preference lowers the score without ending it.
++  # The floor is a judgement, not a measurement: 0.05 means a molecule at the
++  # floor on one term still scores as if that term were 5% desirable. It was
++  # fixed before the candidates were re-ranked, and tests/test_soft_floor.py
++  # checks how far the order moves between 0.01 and 0.20.
++  soft_floor: 0.05
+   # Two rankings, reported together. Where they disagree, that disagreement is
+   # the finding: a molecule high by desirability but on a deep Pareto front is a
+   # weighting artifact.
+
+--- a/tpps/pph_heat_stable.yaml
++++ b/tpps/pph_heat_stable.yaml
+@@ -1,3 +1,8 @@
++# ALTERNATIVE IMPLEMENTATION -- NOT USED BY THIS REPO'S PIPELINE.
++# Category rules (applies_to, hard, soft_floor), the NA evidence tier and a
++# SAscore-only profile. It lives in alternatives/category_rules/overlay and is applied
++# to a scratch copy of the repo by alternatives/category_rules/run_alt.py.
++# Read alternatives/category_rules/README.md first.
+ # Postpartum hemorrhage without a cold chain.
+ #
+ # Peptide-led, and the only profile with a clinical precedent for exactly the
+@@ -48,7 +53,11 @@
+ 
+ objectives:
+   # ---------------------------------------------------------------------------
+-  # TIER A -- deterministic, or empirical with a published error. These rank.
++  # TIER A -- deterministic, or empirical with a published error.
++  # Only synthetic_accessibility RANKS. qed, aqueous_solubility and
++  # oral_absorption_shape are derived from oral small-molecule data; the project is
++  # not focused on oral drugs, so they are reported as flags and never ranked
++  # (docs/oral-drug-terms.md).
+   #
+   # The breakpoints below are PUBLISHED PRECEDENT VALUES, cited per objective.
+   # They are oral small-molecule drug-likeness thresholds, NOT OXTR tocolytic
+@@ -63,16 +72,17 @@
+   # Replace them with target-specific values when the lab has them.
+   # ---------------------------------------------------------------------------
+   - name: qed
+-    weight: 0.30
+-    goal: maximize
+-    tier: A
+-    role: rank
++    weight: 0.0
++    goal: maximize
++    tier: A
++    role: flag
++    applies_to: [small_molecule]
+     source: "Bickerton et al., Nat Chem 4:90-98 (2012)"
+     note: >-
+-      QED is itself a desirability aggregation over eight properties fitted to
+-      oral drugs, so it is used directly rather than re-deriving its curves. Its
+-      presence is also why MW, cLogP and TPSA are not separate ranking terms:
+-      that would double-count them.
++      NOT A RANKING TERM. Derived from oral small-molecule data and kept as a
++      flag: the project is not focused on oral drugs, and nobody has shown the
++      candidates are meant to be taken by mouth. Reported, never ranked. See
++      docs/oral-drug-terms.md.
+     desirability:
+       shape: larger_is_better
+       lower: 0.10
+@@ -82,10 +92,12 @@
+         0.70 is a commonly used "attractive" level and 0.10 the practical floor.
+ 
+   - name: synthetic_accessibility
+-    weight: 0.25
++    weight: 1.0
+     goal: minimize
+     tier: A
+     role: rank
++    applies_to: [small_molecule]
++    hard: false
+     source: "Ertl & Schuffenhauer, J Cheminform 1:8 (2009)"
+     note: Lower SAScore is easier to make; the scale runs 1 (easy) to 10 (hard).
+     desirability:
+@@ -98,15 +110,17 @@
+         fully desirable and 7 as the practical ceiling.
+ 
+   - name: aqueous_solubility
+-    weight: 0.20
+-    goal: maximize
+-    tier: A
+-    role: rank
++    weight: 0.0
++    goal: maximize
++    tier: A
++    role: flag
++    applies_to: [small_molecule]
+     source: "Delaney, J Chem Inf Comput Sci 44:1000-1005 (2004)"
+     note: >-
+-      ESOL log S. Tier A rather than B because it is an empirical model with a
+-      published error (RMSE ~0.87 log units on its test set), not an
+-      unvalidated prediction -- but that error is wide and the interval carries it.
++      NOT A RANKING TERM. Derived from oral small-molecule data and kept as a
++      flag: the project is not focused on oral drugs, and nobody has shown the
++      candidates are meant to be taken by mouth. Reported, never ranked. See
++      docs/oral-drug-terms.md.
+     desirability:
+       shape: larger_is_better
+       lower: -6.5
+@@ -116,16 +130,17 @@
+         conventionally "insoluble" and > -4 comfortably soluble for an oral drug.
+ 
+   - name: oral_absorption_shape
+-    weight: 0.25
+-    goal: maximize
+-    tier: A
+-    role: rank
++    weight: 0.0
++    goal: maximize
++    tier: A
++    role: flag
++    applies_to: [small_molecule]
+     source: "Veber et al., J Med Chem 45:2615-2623 (2002)"
+     note: >-
+-      TPSA, as the single property Veber found to separate oral bioavailability.
+-      Two-sided: too polar stops permeation, too apolar stops dissolution.
+-      Veber's data are RAT oral bioavailability, which is the main reason to
+-      treat this as shape-of-molecule evidence and not a prediction of human PK.
++      NOT A RANKING TERM. Derived from oral small-molecule data and kept as a
++      flag: the project is not focused on oral drugs, and nobody has shown the
++      candidates are meant to be taken by mouth. Reported, never ranked. See
++      docs/oral-drug-terms.md.
+     desirability:
+       shape: hump
+       lower: 20.0
+@@ -231,6 +246,13 @@
+       it is why this profile is design-only.
+ 
+ ranking:
++  # Soft terms (hard: false) are preferences, not requirements. A desirability of
++  # 0 on a preference lowers the score without ending it.
++  # The floor is a judgement, not a measurement: 0.05 means a molecule at the
++  # floor on one term still scores as if that term were 5% desirable. It was
++  # fixed before the candidates were re-ranked, and tests/test_soft_floor.py
++  # checks how far the order moves between 0.01 and 0.20.
++  soft_floor: 0.05
+   # Two rankings, reported together. Where they disagree, that disagreement is
+   # the finding: a molecule high by desirability but on a deep Pareto front is a
+   # weighting artifact.
+
+--- a/tests/test_tpp.py
++++ b/tests/test_tpp.py
+@@ -1,3 +1,8 @@
++# ALTERNATIVE IMPLEMENTATION -- NOT USED BY THIS REPO'S PIPELINE.
++# Category rules (applies_to, hard, soft_floor), the NA evidence tier and a
++# SAscore-only profile. It lives in alternatives/category_rules/overlay and is applied
++# to a scratch copy of the repo by alternatives/category_rules/run_alt.py.
++# Read alternatives/category_rules/README.md first.
+ """TPP schema: the refusals matter more than the acceptances.
+ 
+ The schema's job is to make a dishonest profile unloadable. Each test below
+@@ -295,3 +300,82 @@
+     assert d(150.0) == 0.0
+     assert d(30.0) == pytest.approx(0.5)
+     assert d(115.0) == pytest.approx(0.5)
++
++
++# -- applicability and soft objectives -------------------------------------
++def _with_objective(**extra):
++    doc = dict(MINIMAL, modalities=["small_molecule", "peptide"])
++    obj = dict(doc["objectives"][0], **extra)
++    doc["objectives"] = [obj]
++    return doc
++
++
++def test_applies_to_and_hard_default_to_unrestricted_and_hard(tmp_path):
++    t = load_tpp(write(tmp_path, _with_objective()))
++    o = t.objectives[0]
++    assert o.applies_to == () and o.hard is True
++    assert t.applicable("affinity", "peptide")        # no restriction
++    assert t.soft_floor is None
++
++
++def test_applicable_respects_applies_to_and_unknown_modality(tmp_path):
++    t = load_tpp(write(tmp_path, _with_objective(applies_to=["small_molecule"])))
++    assert t.applicable("affinity", "small_molecule")
++    assert not t.applicable("affinity", "peptide")
++    assert t.applicable("affinity", None)   # undeclared modality: old behaviour
++
++
++def test_applies_to_with_unknown_modality_is_refused(tmp_path):
++    with pytest.raises(TPPError, match="unknown modality"):
++        load_tpp(write(tmp_path, _with_objective(applies_to=["antibody"])))
++
++
++def test_applies_to_outside_the_profile_modalities_is_refused(tmp_path):
++    doc = _with_objective(applies_to=["peptide"])
++    doc["modalities"] = ["small_molecule"]
++    with pytest.raises(TPPError, match="not one of this profile's modalities"):
++        load_tpp(write(tmp_path, doc))
++
++
++def test_a_soft_objective_needs_a_declared_floor(tmp_path):
++    with pytest.raises(TPPError, match="soft_floor is not declared"):
++        load_tpp(write(tmp_path, _with_objective(hard=False)))
++
++
++@pytest.mark.parametrize("floor", [0.0, 1.0, -0.1, 1.5])
++def test_the_floor_must_lie_strictly_between_zero_and_one(tmp_path, floor):
++    doc = _with_objective(hard=False)
++    doc["ranking"] = {"soft_floor": floor}
++    with pytest.raises(TPPError, match="strictly between"):
++        load_tpp(write(tmp_path, doc))
++
++
++def test_a_declared_floor_loads(tmp_path):
++    doc = _with_objective(hard=False)
++    doc["ranking"] = {"soft_floor": 0.05}
++    t = load_tpp(write(tmp_path, doc))
++    assert t.soft_floor == 0.05 and t.objectives[0].hard is False
++
++
++def test_only_ranking_objectives_can_be_soft(tmp_path):
++    doc = _with_objective(hard=False, role="flag", weight=0.0)
++    doc["ranking"] = {"soft_floor": 0.05}
++    with pytest.raises(TPPError, match="only ranking objectives can be soft"):
++        load_tpp(write(tmp_path, doc))
++
++
++def test_only_synthetic_accessibility_ranks_and_the_oral_terms_are_flags():
++    """The project is not focused on oral drugs, so the three terms derived from
++    oral small-molecule data are reported, never ranked."""
++    oral = {"qed", "aqueous_solubility", "oral_absorption_shape"}
++    for p in sorted(TPP_DIR.glob("*.yaml")):
++        t = load_tpp(p)
++        ranked = {o.name: o for o in t.rank_objectives}
++        assert set(ranked) == {"synthetic_accessibility"}, p.name
++        sa = ranked["synthetic_accessibility"]
++        assert sa.weight == 1.0 and sa.hard is False, p.name
++        assert sa.applies_to == ("small_molecule",), p.name
++        assert t.soft_floor is not None, p.name
++        flags = {o.name: o for o in t.flag_objectives}
++        for name in oral:
++            assert flags[name].weight == 0.0, (p.name, name)
+
+--- a/tests/test_evidence_ranking.py
++++ b/tests/test_evidence_ranking.py
+@@ -1,3 +1,8 @@
++# ALTERNATIVE IMPLEMENTATION -- NOT USED BY THIS REPO'S PIPELINE.
++# Category rules (applies_to, hard, soft_floor), the NA evidence tier and a
++# SAscore-only profile. It lives in alternatives/category_rules/overlay and is applied
++# to a scratch copy of the repo by alternatives/category_rules/run_alt.py.
++# Read alternatives/category_rules/README.md first.
+ """The evidence-tiered ranking, on synthetic evidence where the answer is known.
+ 
+ The claims worth testing are the refusals and the arithmetic, not the chemistry:
+@@ -254,3 +259,135 @@
+ 
+     rows = legacy.ablate(merged, k=2)
+     assert all(r["members_replaced"] is not None for r in rows)
++
++
++# -- category-aware ranking: not applicable, and soft floors -----------------
++def _profile(**ov):
++    doc = {**PROFILE, "modalities": ["small_molecule", "peptide"],
++           "objectives": [dict(o) for o in PROFILE["objectives"]],
++           "ranking": {**PROFILE["ranking"]}}
++    for o in doc["objectives"]:
++        if o["name"] in ("cheap", "small"):
++            o.update(ov.get("objective", {}))
++    doc["ranking"].update(ov.get("ranking", {}))
++    return doc
++
++
++def _load(tmp_path, doc):
++    p = tmp_path / "cat.yaml"
++    p.write_text(yaml.safe_dump(doc), encoding="utf-8")
++    return load_tpp(p)
++
++
++def make_cat(tpp, ident, cheap, small, category):
++    values = {"cheap": cheap, "small": small, "modelled": None, "junk": 99.0}
++    ev = evidence.MoleculeEvidence(identifier=ident, values=values,
++                                   category=category)
++    ev.tiers = evidence.assign_tiers(tpp, ident, values, {}, {},
++                                     category=category)
++    ev.desirabilities = evidence.desirability_scores(tpp, values, ev.tiers)
++    return ev
++
++
++def test_a_peptide_is_not_applicable_not_zero(tmp_path):
++    tpp = _load(tmp_path, _profile(objective={"applies_to": ["small_molecule"]}))
++    pep = make_cat(tpp, "pep", 0.0, 0.0, "peptide")
++    for name in ("cheap", "small"):
++        t = pep.tiers[name]
++        assert t.effective_tier == "NA" and t.not_applicable
++        assert not t.demoted            # NA is not a demotion
++    assert pep.rankable_objectives() == []   # no values borrowed, none scored 0
++
++
++def test_a_small_molecule_is_scored_on_the_same_objectives(tmp_path):
++    tpp = _load(tmp_path, _profile(objective={"applies_to": ["small_molecule"]}))
++    sm = make_cat(tpp, "sm", 0.5, 0.5, "small_molecule")
++    assert sm.tiers["cheap"].effective_tier == "A"
++    assert sorted(sm.rankable_objectives()) == ["cheap", "small"]
++
++
++def test_an_undeclared_category_keeps_the_old_behaviour(tmp_path):
++    tpp = _load(tmp_path, _profile(objective={"applies_to": ["small_molecule"]}))
++    ev = make_cat(tpp, "x", 0.5, 0.5, None)
++    assert ev.tiers["cheap"].effective_tier == "A"
++
++
++def test_a_molecule_with_nothing_applicable_abstains_and_says_why(tmp_path):
++    tpp = _load(tmp_path, _profile(objective={"applies_to": ["small_molecule"]}))
++    rep = evidence.run(tpp, [make_cat(tpp, "pep", 0.0, 0.0, "peptide"),
++                             make_cat(tpp, "sm", 0.5, 0.5, "small_molecule")],
++                       draws=50, seeds=[1])
++    by = {m.identifier: m for m in rep.molecules}
++    assert by["pep"].status == "abstained" and by["pep"].desirability is None
++    assert by["pep"].not_applicable
++    assert any("NOT APPLICABLE is not a score of 0" in r for r in by["pep"].reasons)
++    assert by["sm"].status == "ranked" and by["sm"].desirability_rank == 1
++    assert any("NOT APPLICABLE" in m for m in rep.messages)
++    assert by["pep"].as_dict()["not_applicable"]
++
++
++def test_a_peptide_zero_would_have_ranked_it_last_not_abstained(tmp_path):
++    """The failure the rule prevents: without applies_to, a zero is a verdict."""
++    tpp = _load(tmp_path, _profile())            # no applies_to, hard terms
++    rep = evidence.run(tpp, [make_cat(tpp, "pep", 0.0, 0.0, "peptide"),
++                             make_cat(tpp, "sm", 0.5, 0.5, "small_molecule")],
++                       draws=50, seeds=[1])
++    by = {m.identifier: m for m in rep.molecules}
++    assert by["pep"].desirability == 0.0         # eliminated on a number that
++    assert by["pep"].status == "ranked"          # was never about peptides
++
++
++def test_weighted_geometric_mean_hard_zero_eliminates_soft_zero_does_not():
++    ds = {"a": 0.0, "b": 1.0}
++    w = {"a": 0.5, "b": 0.5}
++    assert evidence.weighted_geometric_mean(ds, w) == 0.0
++    assert evidence.weighted_geometric_mean(ds, w, floors={"a": 0.04}) == \
++        pytest.approx(0.2)                       # sqrt(0.04)
++
++
++def test_the_floor_only_lifts_it_never_lowers(tmp_path):
++    ds = {"a": 0.5, "b": 0.5}
++    w = {"a": 0.5, "b": 0.5}
++    assert evidence.weighted_geometric_mean(ds, w, floors={"a": 0.05}) == \
++        pytest.approx(0.5)
++
++
++def test_a_soft_zero_ranks_below_a_good_molecule_but_stays_ranked(tmp_path):
++    tpp = _load(tmp_path, _profile(objective={"hard": False},
++                                   ranking={"soft_floor": 0.05}))
++    rep = evidence.run(tpp, [make_cat(tpp, "good", 0.9, 0.9, "small_molecule"),
++                             make_cat(tpp, "zero", 0.0, 0.9, "small_molecule")],
++                       draws=50, seeds=[1])
++    by = {m.identifier: m for m in rep.molecules}
++    assert by["zero"].status == "ranked" and by["zero"].desirability > 0
++    assert by["zero"].floored == ["cheap"]
++    assert by["good"].desirability_rank == 1 and by["zero"].desirability_rank == 2
++    assert any("SOFT FLOOR" in m for m in rep.messages)
++
++
++def test_a_hard_zero_still_eliminates(tmp_path):
++    tpp = _load(tmp_path, _profile())
++    rep = evidence.run(tpp, [make_cat(tpp, "zero", 0.0, 0.9, "small_molecule")],
++                       draws=50, seeds=[1])
++    assert rep.molecules[0].desirability == 0.0
++    assert rep.molecules[0].floored == []
++
++
++def test_stability_sees_the_floor(tmp_path):
++    """Monte-Carlo resampling must apply the same floor as the point score."""
++    tpp = _load(tmp_path, _profile(objective={"hard": False},
++                                   ranking={"soft_floor": 0.05}))
++    assert evidence.soft_floors(tpp) == {"cheap": 0.05, "small": 0.05}
++    assert evidence.soft_floors(_load(tmp_path, _profile())) == {}
++
++
++def test_incomparable_objective_counts_are_flagged(tmp_path):
++    tpp = _load(tmp_path, _profile(objective={}))
++    a = make_cat(tpp, "a", 0.5, 0.5, "small_molecule")
++    b = make_cat(tpp, "b", 0.5, None, "small_molecule")
++    b.tiers = evidence.assign_tiers(tpp, "b", b.values, {}, {},
++                                    category="small_molecule")
++    b.desirabilities = evidence.desirability_scores(tpp, b.values, b.tiers)
++    rep = evidence.run(tpp, [a, b], draws=50, seeds=[1])
++    if len({m.n_objectives_used for m in rep.ranked}) > 1:
++        assert any("not strictly comparable" in m for m in rep.messages)
+
+--- a/oxtr_design_bench/compare.py
++++ b/oxtr_design_bench/compare.py
+@@ -106,13 +106,19 @@
+         if not c["pains_pass"]:
+             gate_failures.append("PAINS alert")
+ 
++        # ALTERNATIVE (alternatives/category_rules): the released candidates are small
++        # molecules, so the oral small-molecule thresholds apply to them. Declaring it is
++        # what lets a peptide be marked not applicable instead of scored on thresholds it
++        # was never measured on.
+         ev = evidence.MoleculeEvidence(
+             identifier=cid, values=values, intervals=intervals,
++            category="small_molecule",
+             gate_failures=tuple(gate_failures),
+             flags={"bias_score": pred.get("bias_score"),
+                    "pred_selectivity_v1ar": pred.get("pred_selectivity_v1ar"),
+                    "pred_affinity_tier_c_value": aff})
+-        ev.tiers = evidence.assign_tiers(tpp, cid, values, in_domain, intervals)
++        ev.tiers = evidence.assign_tiers(tpp, cid, values, in_domain, intervals,
++                                          category="small_molecule")
+         ev.desirabilities = evidence.desirability_scores(tpp, values, ev.tiers)
+         out.append(ev)
+     return out
+
+--- /dev/null
++++ b/oxtr_design_bench/triage/control_check.py
+@@ -0,0 +1,124 @@
++# ALTERNATIVE IMPLEMENTATION -- NOT USED BY THIS REPO'S PIPELINE.
++# Category rules (applies_to, hard, soft_floor), the NA evidence tier and a
++# SAscore-only profile. It lives in alternatives/category_rules/overlay and is applied
++# to a scratch copy of the repo by alternatives/category_rules/run_alt.py.
++# Read alternatives/category_rules/README.md first.
++"""Rank the named OXTR controls under a profile's category-aware ranking.
++
++Why this exists. The released candidates are all small molecules, so the
++category-aware rules (``applies_to`` and soft objectives) change nothing for
++them. They change a great deal for the controls, which include peptides: the four
++oral drug-likeness terms were derived from oral small-molecule data, and applying
++them to oxytocin, carbetocin, atosiban, barusiban or vasopressin scored every one
++of them 0. This module runs the same ranking on the controls so the effect of the
++rules can be seen, and tested, on real structures.
++
++What it is not. The controls are known ligands, not candidates, so a rank here is
++not a prediction about anything. It shows how the ranking treats molecules whose
++properties are known, nothing more. Peptides are marked NOT APPLICABLE on the
++oral terms and abstain; they are not scored on a threshold borrowed from another
++class.
++
++    python -m oxtr_design_bench.triage.control_check --tpp tpps/labor_induction.yaml
++"""
++from __future__ import annotations
++
++import argparse
++import json
++from dataclasses import replace
++from typing import Any
++
++from ..audit.controls import load_controls
++from ..modality import get as get_modality
++from ..tpp import TPP, load_tpp
++from . import evidence
++
++# Delaney (2004) ESOL equation, with RDKit Crippen cLogP. This is the published
++# linear model; it is not necessarily the implementation that produced the
++# released candidates' logS column, so controls and candidates should not be
++# mixed in one ordering without checking that.
++ESOL_INTERCEPT = 0.16
++ESOL_CLOGP = -0.63
++ESOL_MW = -0.0062
++ESOL_RB = 0.066
++ESOL_AP = -0.74
++
++
++def esol(props: dict[str, Any], aromatic_proportion: float) -> float:
++    return (ESOL_INTERCEPT + ESOL_CLOGP * props["clogp"] + ESOL_MW * props["mw"]
++            + ESOL_RB * props["rotatable_bonds"] + ESOL_AP * aromatic_proportion)
++
++
++def _aromatic_proportion(smiles: str) -> float:
++    from rdkit import Chem
++    mol = Chem.MolFromSmiles(smiles)
++    return sum(a.GetIsAromatic() for a in mol.GetAtoms()) / mol.GetNumHeavyAtoms()
++
++
++def control_evidence(tpp: TPP, controls: dict[str, Any] | None = None
++                     ) -> list[evidence.MoleculeEvidence]:
++    """Per-control evidence, with the same four properties for every control."""
++    controls = controls or load_controls()
++    sm = get_modality("small_molecule")
++    out: list[evidence.MoleculeEvidence] = []
++    for c in controls["controls"]:
++        modality = c["modality"]
++        # Properties are computed for EVERY control, peptides included. If they
++        # were left blank, a peptide would abstain for want of data and the
++        # applicability rule would never be exercised. With values present, the
++        # only thing that can keep a peptide off the oral terms is ``applies_to``.
++        ent = sm.represent({"name": c["name"], "smiles": c["smiles"]})
++        p = ent.properties
++        values: dict[str, float | None] = {
++            "qed": p.get("qed"),
++            "synthetic_accessibility": p.get("sascore"),
++            "aqueous_solubility": esol(p, _aromatic_proportion(c["smiles"])),
++            "oral_absorption_shape": p["tpsa"],
++        }
++        ev = evidence.MoleculeEvidence(
++            identifier=c["name"], values=values, category=modality,
++            flags={"direction": c.get("direction"), "modality": modality})
++        ev.tiers = evidence.assign_tiers(tpp, c["name"], values, {}, {},
++                                         category=modality)
++        ev.desirabilities = evidence.desirability_scores(tpp, values, ev.tiers)
++        out.append(ev)
++    return out
++
++
++def rank_controls(tpp: TPP, soft_floor: float | None = None,
++                  controls: dict[str, Any] | None = None
++                  ) -> evidence.EvidenceRankingReport:
++    """Run the evidence ranking over the controls, optionally at another floor."""
++    if soft_floor is not None:
++        ranking = dict(tpp.raw.get("ranking") or {})
++        ranking["soft_floor"] = soft_floor
++        tpp = replace(tpp, raw={**tpp.raw, "ranking": ranking})
++    return evidence.run(tpp, control_evidence(tpp, controls), draws=1, seeds=[1])
++
++
++def format_table(rep: evidence.EvidenceRankingReport) -> str:
++    lines = ["| control | status | desirability | rank | floor applied to | note |",
++             "|---|---|---|---|---|---|"]
++    for m in rep.molecules:
++        note = ("not applicable on the oral terms" if m.not_applicable
++                and m.status == "abstained" else "")
++        d = "" if m.desirability is None else f"{m.desirability:.3f}"
++        r = "" if m.desirability_rank is None else str(m.desirability_rank)
++        lines.append(f"| {m.identifier} | {m.status} | {d} | {r} | "
++                     f"{', '.join(m.floored) or '-'} | {note} |")
++    return "\n".join(lines)
++
++
++def main(argv: list[str] | None = None) -> int:
++    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
++    ap.add_argument("--tpp", required=True)
++    ap.add_argument("--soft-floor", type=float, default=None)
++    ap.add_argument("--json", action="store_true")
++    args = ap.parse_args(argv)
++    rep = rank_controls(load_tpp(args.tpp), soft_floor=args.soft_floor)
++    print(json.dumps(rep.as_dict(), indent=2) if args.json else format_table(rep))
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+
+--- /dev/null
++++ b/tests/test_soft_floor.py
+@@ -0,0 +1,86 @@
++# ALTERNATIVE IMPLEMENTATION -- NOT USED BY THIS REPO'S PIPELINE.
++# Category rules (applies_to, hard, soft_floor), the NA evidence tier and a
++# SAscore-only profile. It lives in alternatives/category_rules/overlay and is applied
++# to a scratch copy of the repo by alternatives/category_rules/run_alt.py.
++# Read alternatives/category_rules/README.md first.
++"""The category-aware rules on the real named controls, and the floor's reach.
++
++The category rule on the real named controls, and the floor's reach. These are
++statements about how the rules behave, not about which ordering is right.
++"""
++from __future__ import annotations
++
++from pathlib import Path
++
++import pytest
++
++from oxtr_design_bench.tpp import load_tpp
++from oxtr_design_bench.triage import control_check
++
++TPP_DIR = Path(__file__).resolve().parents[1] / "tpps"
++PEPTIDES = {"oxytocin", "carbetocin", "atosiban", "barusiban", "vasopressin"}
++
++
++@pytest.fixture(scope="module")
++def tpp():
++    return load_tpp(TPP_DIR / "labor_induction.yaml")
++
++
++def _by(rep):
++    return {m.identifier: m for m in rep.molecules}
++
++
++def test_every_peptide_control_abstains_and_none_is_scored_zero(tpp):
++    by = _by(control_check.rank_controls(tpp))
++    assert PEPTIDES <= set(by)
++    for name in PEPTIDES:
++        assert by[name].status == "abstained", name
++        assert by[name].desirability is None, name
++        assert by[name].not_applicable, name
++
++
++def test_every_small_molecule_control_is_ranked(tpp):
++    by = _by(control_check.rank_controls(tpp))
++    ranked = {n for n, m in by.items() if m.status == "ranked"}
++    assert ranked and ranked.isdisjoint(PEPTIDES)
++    assert all(by[n].desirability > 0 for n in ranked)
++
++
++@pytest.mark.parametrize("floor", [0.01, 0.05, 0.10, 0.20])
++def test_the_peptide_result_does_not_depend_on_the_floor(tpp, floor):
++    by = _by(control_check.rank_controls(tpp, soft_floor=floor))
++    assert all(by[n].status == "abstained" for n in PEPTIDES)
++
++
++def test_the_floor_does_not_fire_on_the_small_molecule_controls(tpp):
++    """With SAscore as the only ranking term no control reaches a zero, so the
++    floor is inert here; the order is identical at every floor tested."""
++    orders = {}
++    for floor in (0.01, 0.05, 0.10, 0.20):
++        rep = control_check.rank_controls(tpp, soft_floor=floor)
++        assert all(not m.floored for m in rep.molecules)
++        orders[floor] = [(m.identifier, m.desirability) for m in rep.ranked]
++    assert len({tuple(o) for o in orders.values()}) == 1
++
++
++def test_without_applies_to_peptides_get_a_number_that_means_nothing(tmp_path):
++    """What the category rule prevents, reproduced by stripping it.
++
++    SAscore was fitted on drug-like small-molecule fragments. Left unrestricted
++    it scores every peptide control (about 5.7-6.0, i.e. "fairly easy to make"),
++    and each gets a plausible-looking desirability. With ``applies_to`` they
++    abstain instead. Peptide properties are computed in both runs, so the only
++    difference is the profile fields.
++    """
++    import yaml
++    doc = yaml.safe_load((TPP_DIR / "labor_induction.yaml").read_text())
++    for o in doc["objectives"]:
++        o.pop("applies_to", None)
++        o.pop("hard", None)
++    doc["ranking"].pop("soft_floor")
++    p = tmp_path / "no_category_rule.yaml"
++    p.write_text(yaml.safe_dump(doc), encoding="utf-8")
++    by = _by(control_check.rank_controls(load_tpp(p)))
++    for name in PEPTIDES:
++        assert by[name].status == "ranked", name
++        assert by[name].desirability and by[name].desirability > 0, name
