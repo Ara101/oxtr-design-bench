@@ -7,7 +7,7 @@
 - The corrected result is **0 of 50 candidates inside the affinity applicability domain** and **33 tied at the highest drug-likeness desirability**. The tie-aware Spearman correlation with the reconstructed legacy composite is **−0.035**.
 - This is a retrospective evaluation. The original ranking and docking run remains unverified, and the released tables contain no measured OXTR activity for these candidates.
 - **The 33-way tie is about half method and half input set**, and the 50 are the end of a three-stage selection cascade rather than the top 50 of the 7,498-molecule pool. See [the control](#the-selection-effect-control-2026-12-05) before quoting the tie or the provenance chain.
-- The judge workflow starts in the [README](README.md#for-judges-the-five-minute-path). The [verdict](verdict.md) records the results, deviations from the original plan, and a reproducible failure case.
+- The judge workflow starts in the [README](README.md#how-to-run-it). The [verdict](verdict.md) records the results, deviations from the original plan, and a reproducible failure case.
 
 ## What changed
 

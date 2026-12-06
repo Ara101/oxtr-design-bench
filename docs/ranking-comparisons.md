@@ -61,7 +61,7 @@ drug-like small molecules and does not apply to peptides. Details and sources ar
 does the conclusion survive the choice of ranking rule? Running 14 procedures over
 the same molecules tests whether the result is an artifact of one scoring scheme.
 No molecule here is recommended, and nothing in this section ranks on evidence the
-[evidence tiers](../README.md#what-the-ranking-redesign-changes) exclude.
+[evidence tiers](../results/README.md#6-what-the-ranking-redesign-changes) exclude.
 
 Where a set of 50 was drawn from decides what its rankings can show, so each figure
 title names its source. The control draws are documented in
