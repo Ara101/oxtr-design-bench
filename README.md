@@ -1,10 +1,6 @@
 # oxtr-design-bench
 
-**Which AI-designed drug candidates are worth making?** This is the check that
-answers it. Run on our own shortlist of 50, the answer was none of them yet.
-
-Not one of the 50 molecules looked like chemistry the scoring models had ever
-been trained on, so every potency score was a guess. 
+**Which AI-designed drug candidates are worth making?** 
 
 **Women's Health Research Acceleration Challenge.** Nucleate PNW, Creative
 Destruction Lab Seattle, and Anthropic's AI for Science program, December 4–6,
