@@ -378,6 +378,12 @@ drug-like small molecules and does not apply to peptides. Details and sources ar
 
 ### Ranked 14 ways: the released 50 and three control sets of 50
 
+**This is a robustness check, not a set of nominations.** It asks one question:
+does the conclusion survive the choice of ranking rule? Running 14 procedures over
+the same molecules tests whether the result is an artifact of one scoring scheme.
+No molecule here is recommended, and nothing in this section ranks on evidence the
+[evidence tiers](#what-the-ranking-redesign-changes) exclude.
+
 Where a set of 50 was drawn from decides what its rankings can show, so each figure
 title names its source. The control draws are documented in
 [data/control/README.md](data/control/README.md) and [control_verdict.md](control_verdict.md):

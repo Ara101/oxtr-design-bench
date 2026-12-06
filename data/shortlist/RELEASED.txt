@@ -141,3 +141,17 @@ analyses/admet_ai/pipeline_block.py
 results/admet_ai/joint66/review.html
 results/admet_ai/joint66/joint_consensus.png
 results/admet_ai/joint66/validation.json
+
+# ADMET-AI v2 predictions for the 150 control molecules, recorded 2026-12-05.
+# These files were already committed and therefore already public; the allow-list
+# simply had not been updated to say so. Listing them records the disclosure
+# rather than making one. They are derived from control structures already
+# released under the sign-off above, and carry control identifiers
+# (gen/pool/sel), never shortlist identifiers.
+#
+# NOT released, and still git-ignored: data/shortlist/admet_ai_v2.csv, the same
+# predictions for the shortlist 50. It carries rank01..rank50 identifiers and
+# has never been committed.
+data/control/admet_ai_v2_generated_random50.csv
+data/control/admet_ai_v2_pool_random50.csv
+data/control/admet_ai_v2_selective229_random50.csv
