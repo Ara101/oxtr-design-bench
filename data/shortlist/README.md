@@ -3,7 +3,7 @@
 The 50 candidates from the source project's ranking are documented in
 [`RELEASED.txt`](RELEASED.txt). These tables support a retrospective comparison
 of ranking procedures. The original counter-screening, ranking, and docking
-run is unverified. See the [comparison results](../../verdict.md).
+run is unverified. See the [comparison results](../../validation/verdict.md).
 
 `controls.csv` carries inherited docking scores for four public OXTR ligands.
 `train_oxtr.csv` is the supplied Papyrus/ChEMBL OXTR training extract.

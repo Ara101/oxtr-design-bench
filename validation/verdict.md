@@ -64,7 +64,7 @@ overwritten after the run. That is the remaining provenance gap.
 
 ## Evaluation deviations
 
-[The original plan](VALIDATION_PLAN.md) specified top-50 replacement counts
+[The original plan](PLAN.md) specified top-50 replacement counts
 for a 50-candidate input. That cutoff always includes every ranked candidate
 when all 50 are rankable. The top-10 ablation is exploratory and uses
 identifier order for ties. Dropping synthetic accessibility replaces three

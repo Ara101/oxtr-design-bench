@@ -1,7 +1,7 @@
 # Validation plan — pre-registered
 
 **Committed before either ranking procedure was run against the shortlist.**
-Check it: this file's commit precedes the commit that adds `verdict.md`, and the
+Check it: this file's commit precedes the commit that adds `validation/verdict.md`, and the
 run manifest beside the results records the code commit it ran at.
 
 The point of pre-registration is narrow and worth stating plainly. Every metric

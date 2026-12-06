@@ -1,17 +1,17 @@
 # Control: is the 33-way tie a property of the method or of the input set?
 
-- pre-registered in [VALIDATION_PLAN_control.md](VALIDATION_PLAN_control.md), committed at `d273bb3` **before any molecule was drawn**
+- pre-registered in [VALIDATION_PLAN_control.md](PLAN_control.md), committed at `d273bb3` **before any molecule was drawn**
 - seed `20261205`; one seeded permutation per population; 0 parse failures in any draw
 - **answer: both, in roughly equal measure — and not at the stage that was suspected**
 
-**The 150 drawn structures are released**, in [data/control/](data/control/),
+**The 150 drawn structures are released**, in [data/control/](../data/control),
 under the second sign-off in
-[data/shortlist/RELEASED.txt](data/shortlist/RELEASED.txt). The
+[data/shortlist/RELEASED.txt](../data/shortlist/RELEASED.txt). The
 pre-registration's first pass called for aggregates only and made release
 conditional on the tie proving *largely* a selection artifact; the control found
 roughly half, so this is a broader release than the pre-registered trigger. The
 owner elected to proceed so that the control is independently checkable rather
-than resting on reported aggregates. `VALIDATION_PLAN_control.md` is **not**
+than resting on reported aggregates. `validation/PLAN_control.md` is **not**
 edited to match — it stands as committed, and the divergence is recorded in the
 allow-list.
 
@@ -98,7 +98,7 @@ unlucky; the two agree within 2 points everywhere except SAScore in the pool.
 > small-molecule median is still 0.7787. The addition strengthened the
 > conclusion rather than changing it, because L-371,257 is `structure_conflict:
 > none` and scores 0.9416, taking the load-bearing controls from two to three.
-> `VALIDATION_PLAN_control.md` is not edited to match; it stands as committed.
+> `validation/PLAN_control.md` is not edited to match; it stands as committed.
 | C4 | both shares monotone non-decreasing along gen → pool → 229 → 50 | QED 0.74 ≤ 0.90 ≤ 0.96 ≤ 0.98 holds; **tie share 0.34 ≤ 0.41 ≤ 0.71 > 0.66** | **partly** — QED only |
 
 C1 and C2 failing on the later populations is the finding, not a
@@ -199,9 +199,9 @@ it passes there.)
 — essentially no selectivity in rat. The margin this profile treats as the
 clinical question is therefore species-dependent in the one reference compound
 where both numbers are published, which is worth holding next to the
-non-reproducible V1aR screen in `verdict.md`.
+non-reproducible V1aR screen in `validation/verdict.md`.
 
-## Does `verdict.md` need a stated limitation?
+## Does `validation/verdict.md` need a stated limitation?
 
 **Yes**, and it has one as of this commit. The necessary claim is narrow: the 50
 are a selected set, about half of the 33-way tie is attributable to that
@@ -209,24 +209,24 @@ selection, and the selection happened upstream of the composite the comparison
 was about.
 
 It does not weaken the pre-registered findings in
-[VALIDATION_PLAN.md](VALIDATION_PLAN.md). P3 (nothing in domain — `verdict.md`
+[VALIDATION_PLAN.md](PLAN.md). P3 (nothing in domain — `validation/verdict.md`
 still reports 0 of 50), P7 (the selectivity-margin arithmetic) and P8 (genotype
 effects within noise) do not depend on the desirability spread at all. Nor does
 it touch the manifest-integrity result.
 
 What it does qualify is any reading of the redesigned ranking as
 *discriminating*. With 33 of 50 sharing first place, that ranking is one bucket
-and a display convention — which `verdict.md` already says. This control explains
+and a display convention — which `validation/verdict.md` already says. This control explains
 why the bucket is that large, and separates the half that is the method from the
 half that is the input.
 
-**It also closes an open item.** `verdict.md` states that "the source shortlist
+**It also closes an open item.** `validation/verdict.md` states that "the source shortlist
 cannot be traced to a matching committed ranking run." It can now: the run is
 `ranked_candidates_20260522_131227.csv` in the campaign store, matched by exact
 reproduction of all 50 `legacy_composite_score` values. What remains untraceable
 is one step further back — the rule that chose the 229 molecules that run ranked.
 That is a narrower and more accurate statement of the provenance gap than "cannot
-be traced," and `verdict.md` has been updated to say so.
+be traced," and `validation/verdict.md` has been updated to say so.
 
 ## When the metrics change
 

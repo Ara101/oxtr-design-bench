@@ -80,14 +80,14 @@ data/shortlist/genotype.csv
 # is their purpose; they carry no structures.
 data/shortlist/README.md
 README.md
-VALIDATION_PLAN.md
-verdict.md
+validation/PLAN.md
+validation/verdict.md
 
 # The selection-effect control. These cite shortlist identifiers and the source
 # ranking-run filenames, which is their purpose: the control's whole argument is
 # about which set the released 50 were selected from.
-VALIDATION_PLAN_control.md
-control_verdict.md
+validation/PLAN_control.md
+validation/control_verdict.md
 
 # The 150 drawn structures, under the SECOND SIGN-OFF above.
 data/control/generated_random50.csv
@@ -164,3 +164,17 @@ data/control/admet_ai_v2_selective229_random50.csv
 # rather than making a new disclosure. The SVG figures under
 # docs/figures/molecules/ are drawn from the same already-released tables.
 results/README.md
+
+# Paths updated 2026-12-06: the four pre-registration and verdict files moved
+# from the repository root into validation/. Same files, same sign-off, same
+# content; git preserves the history and validation/README.md records the
+# original commits. Nothing new is released by this entry.
+#
+# Their former root paths stay listed below. The allow-list matches on path, and
+# the history still holds these files where they used to live, so dropping the
+# old paths would un-release every commit made before the move. Listing both is
+# bookkeeping, not a second disclosure.
+VALIDATION_PLAN.md
+VALIDATION_PLAN_control.md
+verdict.md
+control_verdict.md

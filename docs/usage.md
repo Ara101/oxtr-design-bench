@@ -47,7 +47,7 @@ oxtr-bench compare --out out/compare
 oxtr-bench manifest verify out/compare --strict
 ```
 
-Open `out/compare/verdict.md` for the regenerated report. It is the tool's raw output and is laid out differently from the committed [verdict.md](../verdict.md), which is the same run written up for a reader; every figure agrees (rho = -0.035, 33 tied, 0 of 50 in domain, 50 at the nominal cutoff and 2 at 2 sigma). Verify from the repo
+Open `out/compare/verdict.md` for the regenerated report. It is the tool's raw output and is laid out differently from the committed [verdict.md](../validation/verdict.md), which is the same run written up for a reader; every figure agrees (rho = -0.035, 33 tied, 0 of 50 in domain, 50 at the nominal cutoff and 2 at 2 sigma). Verify from the repo
 root so manifest paths resolve. The run ID includes the code revision and
 libraries. A clean commit and matching inputs support reproducing a specific run.
 
@@ -58,7 +58,7 @@ libraries. A clean commit and matching inputs support reproducing a specific run
 compare it against the evidence-tiered procedure. The demo passes when unsupported
 affinity scores receive zero ranking weight, ties receive shared ranks, and the
 verifier catches a changed input or report. This is a retrospective workflow
-test. The [verdict](../verdict.md) documents deviations from the original plan.
+test. The [verdict](../validation/verdict.md) documents deviations from the original plan.
 
 **Result and failure case.** Zero of 50 candidates are within the affinity
 model's measured applicability domain. The workflow demotes all 50 affinity

@@ -172,6 +172,20 @@ def load_denylist(path: Path) -> tuple[set[str], set[str], str]:
     return smiles, keys, " | ".join(header)
 
 
+def _known_to_history(root: Path, rel: str) -> bool:
+    """True if git has ever tracked this path. Used to accept an allow-list
+    entry for a released file that has since been moved: the old path is still
+    what the history holds, and the history scan matches on path."""
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(root), "log", "--all", "--oneline", "-1", "--", rel],
+            capture_output=True, text=True, timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return out.returncode == 0 and bool(out.stdout.strip())
+
+
 def load_allowlist(root: Path) -> tuple[set[str], list[str], list[str]]:
     """Read the release allow-list.
 
@@ -203,7 +217,15 @@ def load_allowlist(root: Path) -> tuple[set[str], list[str], list[str]]:
             problems.append(f"{s!r} is a directory; name each file")
             continue
         if not p.is_file():
-            problems.append(f"{s!r} is listed as released but does not exist")
+            # A released file that has since been renamed or moved still sits
+            # at its old path in every commit made before the move, and the
+            # history scan matches on path. So a listed path that no longer
+            # exists is only a problem if git has never seen it either.
+            if _known_to_history(root, s):
+                released.add(s)
+                continue
+            problems.append(f"{s!r} is listed as released but does not exist, "
+                            f"and git has no record of it")
             continue
         released.add(s)
 

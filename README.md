@@ -115,7 +115,7 @@ it has never seen, which is the exact failure this project exists to remove.
 ## How we validated it
 
 We wrote down what would count as success before running anything
-([VALIDATION_PLAN.md](VALIDATION_PLAN.md)), and the commit history proves the
+([VALIDATION_PLAN.md](validation/PLAN.md)), and the commit history proves the
 order. That is what makes this evidence rather than a story told afterwards.
 
 Then we attacked our own result. The obvious complaint about 33 molecules tying
@@ -212,7 +212,7 @@ Every number above, with its figure and its limits, is in
 |---|---|---|
 | Women's health need | 20 | [Background](#background) |
 | MVP and approach | 25 | [What we built](#what-we-built), [How we built it](#how-we-built-it), [docs/usage.md](docs/usage.md), [examples/oxtr/](examples/oxtr/README.md) |
-| Validation and learning | 25 | [results/README.md](results/README.md) has all of it at once. In detail: [verdict.md](verdict.md) and its [plan](VALIDATION_PLAN.md); the control against our own headline, [control_verdict.md](control_verdict.md) and its [pre-registration](VALIDATION_PLAN_control.md); failure analysis in [the eleven faults](results/README.md#5-the-faults-this-is-built-around); limits in [What this does not show](results/README.md#9-what-this-does-not-show) |
+| Validation and learning | 25 | [results/README.md](results/README.md) has all of it at once. In detail: [verdict.md](validation/verdict.md) and its [plan](validation/PLAN.md); the control against our own headline, [control_verdict.md](validation/control_verdict.md) and its [pre-registration](validation/PLAN_control.md); failure analysis in [the eleven faults](results/README.md#5-the-faults-this-is-built-around); limits in [What this does not show](results/README.md#9-what-this-does-not-show) |
 | Translation potential | 10 | [Translation and next step](#translation-and-next-step), for the adopter, the integration and the next validation step |
 | Translation pathway | 10 | [Translation and next step](#translation-and-next-step), for market assumptions, competition and regulatory position |
 | 3-minute pitch | 10 | the submitted deck |
@@ -265,9 +265,9 @@ first thing to do after this event.
 | [data/README.md](data/README.md) | every committed table and what its columns mean |
 | [docs/ranking-comparisons.md](docs/ranking-comparisons.md) | three procedures on the same 50, and four populations under fourteen |
 | [docs/alignment-check.md](docs/alignment-check.md) | the aim check, in full |
-| [verdict.md](verdict.md) · [control_verdict.md](control_verdict.md) | the two recorded results |
+| [verdict.md](validation/verdict.md) · [control_verdict.md](validation/control_verdict.md) | the two recorded results |
 | [NOTICE_TODO.md](NOTICE_TODO.md) | open items: copyright holder, CoMotion approval, third-party licence terms |
-| [notes.md](notes.md) | working notes and the literature, which are scratch rather than results |
+| [notes.md](docs/notes.md) | working notes and the literature, which are scratch rather than results |
 
 > **Release status.** Released with the PI's sign-off and the agreement of the
 > manuscript co-authors, under [PolyForm Noncommercial 1.0.0](LICENSE). Free for

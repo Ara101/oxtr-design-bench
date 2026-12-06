@@ -7,8 +7,8 @@
 - The corrected result is **0 of 50 candidates inside the affinity applicability domain** and **33 tied at the highest drug-likeness desirability**. The tie-aware Spearman correlation with the reconstructed legacy composite is **−0.035**.
 - This is a retrospective evaluation. The original ranking and docking run remains unverified, and the released tables contain no measured OXTR activity for these candidates.
 - **The 33-way tie is about half method and half input set**, and the 50 are the end of a three-stage selection cascade rather than the top 50 of the 7,498-molecule pool. See [the control](#the-selection-effect-control-2026-12-05) before quoting the tie or the provenance chain.
-- **Three of the four pre-registered control predictions did not hold as stated. One held in full.** Do not repeat the earlier "2 of 4 failed": the table in [control_verdict.md](control_verdict.md) reads C1 partly, C2 partly, C3 yes, C4 partly.
-- The judge workflow starts in the [README](README.md#how-to-run-it). The [verdict](verdict.md) records the results, deviations from the original plan, and a reproducible failure case.
+- **Three of the four pre-registered control predictions did not hold as stated. One held in full.** Do not repeat the earlier "2 of 4 failed": the table in [control_verdict.md](validation/control_verdict.md) reads C1 partly, C2 partly, C3 yes, C4 partly.
+- The judge workflow starts in the [README](README.md#how-to-run-it). The [verdict](validation/verdict.md) records the results, deviations from the original plan, and a reproducible failure case.
 
 ### Where the prose lives
 
@@ -21,7 +21,7 @@ The README is a short guide (about 290 lines) and no longer holds the detail.
 | [docs/usage.md](docs/usage.md) | install, every command, the optional analyses, the publication guard, a map of the tree |
 | [data/README.md](data/README.md) | every committed table, its rows, what each column means and which tier it carries |
 | [docs/ranking-comparisons.md](docs/ranking-comparisons.md) | three procedures on the same 50; four populations under fourteen; the 15-way control figures |
-| [notes.md](notes.md) | working notes and literature. Scratch, not results. The files above win on any disagreement |
+| [notes.md](docs/notes.md) | working notes and literature. Scratch, not results. The files above win on any disagreement |
 
 `tools/molecule_figures.py` draws the structures. Its reference panel shows the
 three non-peptide **agonists** (LIT-001, TC OT 39, WAY-267464), not the
@@ -36,7 +36,7 @@ The hackathon audit updates are in commits `b9df052`, `32b8f2b`, and `f91f74b`.
 | --- | --- | --- |
 | Run provenance | The CLI records the score files it reads and the target product profile. The comparison hashes its Markdown and JSON outputs. The verifier fails on missing recorded files or unhashed outputs. Recursive verification honors `--strict`. | [CLI](oxtr_design_bench/cli.py), [manifest writer](oxtr_design_bench/provenance/manifest.py), [verifier](oxtr_design_bench/provenance/verify.py) |
 | Ranking and reporting | Spearman uses tied scores. Candidates with equal desirability share a rank, overlap is reported as a range where a tie crosses a cutoff, and top-k probabilities are omitted when no ranking interval is available. The report distinguishes the stored legacy rank from the reconstructed composite. | [Comparison](oxtr_design_bench/compare.py), [evidence ranking](oxtr_design_bench/triage/evidence.py), [report renderer](oxtr_design_bench/report.py) |
-| Evaluation | Top-10 membership ablation is marked exploratory. The original top-50 protocol remains in Git and in `VALIDATION_PLAN.md`. Tier C ablation checks shared ranks. The selectivity counts use cutoffs on inherited predictions and carry no calibrated confidence claim. | [Original plan](VALIDATION_PLAN.md), [verdict](verdict.md), [comparison](oxtr_design_bench/compare.py) |
+| Evaluation | Top-10 membership ablation is marked exploratory. The original top-50 protocol remains in Git and in `validation/PLAN.md`. Tier C ablation checks shared ranks. The selectivity counts use cutoffs on inherited predictions and carry no calibrated confidence claim. | [Original plan](validation/PLAN.md), [verdict](validation/verdict.md), [comparison](oxtr_design_bench/compare.py) |
 | Docking and genotype | Replicates pair by conformer ID and duplicate replicate keys raise an error. Missing or insufficient pairs are reported as `NOT RUN` in the candidate checks. Active-state preference in the report is a docking-score heuristic. The genotype audit consumes the released wild-type flags. | [Shortlist ingest](oxtr_design_bench/ingest/shortlist.py), [comparison](oxtr_design_bench/compare.py) |
 | BiasNet and profile roles | All three profiles state that the source validation could not resolve carbetocin from oxytocin. Pathway bias is a Tier C flag. Affinity stays a zero-weight flag in the shipped tocolytic profile, with evidence tier recorded per candidate. | [Profiles](tpps/), [README](README.md) |
 | Environment and optional tooling | The conda spec already pins PyYAML and pytest. The optional GNINA setup requires a trusted `GNINA_SHA256` and checks it before execution. The offline demo uses neither GNINA nor a cluster. | [Environment](environment/environment.yml), [GNINA setup](slurm/setup_gnina.sbatch) |
@@ -61,8 +61,8 @@ oxtr-bench manifest verify out/compare --strict
 
 The 33-way tie is the headline number, so it needed a control: is it a property
 of the **method** or of the **input set**? Pre-registered in
-[VALIDATION_PLAN_control.md](VALIDATION_PLAN_control.md) and committed before any
-molecule was drawn; results in [control_verdict.md](control_verdict.md).
+[VALIDATION_PLAN_control.md](validation/PLAN_control.md) and committed before any
+molecule was drawn; results in [control_verdict.md](validation/control_verdict.md).
 
 **The answer is "about half each", and the stage everyone suspected contributed
 nothing.** The share tied at desirability 1.0 runs 34% (unselected 25,000) → 41%
@@ -77,7 +77,7 @@ implied. The real cascade is 25,000 generated → 7,498 (drug-likeness filter) �
 **229** (an affinity + `Overall_Score` cut) → top 50 by legacy composite. Checked
 by exact reproduction of all 50 recorded composite scores against the
 229-molecule ranking output in the campaign store — named in
-[control_verdict.md](control_verdict.md), which is allow-listed for that purpose
+[control_verdict.md](validation/control_verdict.md), which is allow-listed for that purpose
 — and 0/50 against the run that ranked the whole pool.
 
 Two things to know before quoting that chain:

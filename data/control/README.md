@@ -2,13 +2,13 @@
 
 150 molecules: three uniform random draws of 50, one from each stage of the
 selection cascade that produced the released shortlist. They exist so that
-[control_verdict.md](../../control_verdict.md) can be checked rather than taken
+[control_verdict.md](../../validation/control_verdict.md) can be checked rather than taken
 on trust.
 
 Released under the second sign-off in
 [../shortlist/RELEASED.txt](../shortlist/RELEASED.txt), which also records what
 was outstanding at the time. Pre-registered in
-[../../VALIDATION_PLAN_control.md](../../VALIDATION_PLAN_control.md), committed
+[../../VALIDATION_PLAN_control.md](../../validation/PLAN_control.md), committed
 before any molecule was drawn.
 
 ## The files
@@ -92,7 +92,7 @@ not the one that did the selecting.
 It takes 50 of the 179 available after exclusion — 28% of the set. That is a
 large sampling fraction, which makes it the weakest of the three considered as a
 "random comparator", though it is the only population that isolates the ranking
-step. `control_verdict.md` therefore reports a full-population census beside
+step. `validation/control_verdict.md` therefore reports a full-population census beside
 every draw.
 
 ## What these are not

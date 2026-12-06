@@ -53,7 +53,7 @@ The third column ranks on one term because the project is not focused on oral dr
 solubility and TPSA shape (derived from oral small-molecule data) are left out of it. The cost
 is resolution: 39 of 50 tie. SAscore itself is not oral-specific, but it was fitted on
 drug-like small molecules and does not apply to peptides. Details and sources are in
-[docs/oral-drug-terms.md](oral-drug-terms.md). Literature is in [notes.md](../notes.md).
+[docs/oral-drug-terms.md](oral-drug-terms.md). Literature is in [notes.md](notes.md).
 
 ### Ranked 14 ways: the released 50 and three control sets of 50
 
@@ -65,7 +65,7 @@ No molecule here is recommended, and nothing in this section ranks on evidence t
 
 Where a set of 50 was drawn from decides what its rankings can show, so each figure
 title names its source. The control draws are documented in
-[data/control/README.md](../data/control/README.md) and [control_verdict.md](../control_verdict.md):
+[data/control/README.md](../data/control/README.md) and [control_verdict.md](../validation/control_verdict.md):
 the cascade from the 25,000 generated molecules through the 7,498 filtered pool to the 229
 that were ranked, the seed, the uniform draw with the released 50 excluded first, and how
 many molecules each draw had available. None of that is repeated here. The control sets are
@@ -124,7 +124,7 @@ score, so a count measured on the released 50 does not carry over to the generat
   draw and 39 of the released 50. It ranks nothing on the pool draw, and there C05 gives
   exactly C04's order, because a term that is the same for every molecule cannot reorder them.
 - The C02 column reproduces the "tied at d = 1.0000" counts that
-  [control_verdict.md](../control_verdict.md) reports for the three control sets.
+  [control_verdict.md](../validation/control_verdict.md) reports for the three control sets.
 
 Tied at rank 1, with Spearman correlation against the legacy order in brackets:
 
@@ -163,7 +163,7 @@ What the rankings show, all measured on these four sets of 50:
   with the legacy order checks neither ranking.
 
 The sources of the oral-derived terms C02 and C11 use, and what dropping them does, are in
-[docs/oral-drug-terms.md](oral-drug-terms.md); the literature is in [notes.md](../notes.md).
+[docs/oral-drug-terms.md](oral-drug-terms.md); the literature is in [notes.md](notes.md).
 
 None of this shows a ranking is better. No measured OXTR activity exists for any of these
 molecules, and the OXTR affinity model stays a flag in every row (0 of the 50 released

@@ -114,5 +114,5 @@ What the patch contains, by file:
   three terms that main ranks on. That is a decision for the project, not something this
   folder makes.
 - **Known gaps.** Peptides and other non-oral drugs abstain and have nothing to be ranked
-  on instead, because no sourced thresholds exist for them (see `notes.md` section K).
+  on instead, because no sourced thresholds exist for them (see `docs/notes.md` section K).
   SAscore ties 39 of the 50. The hard gates are still oral in origin.

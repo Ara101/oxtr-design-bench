@@ -34,7 +34,7 @@ git-ignored.
 
 150 molecules: three uniform random draws of 50, one from each stage of the
 cascade, drawn at seed `20261205` after the released 50 were excluded. They exist
-so that [control_verdict.md](../control_verdict.md) can be checked rather than
+so that [control_verdict.md](../validation/control_verdict.md) can be checked rather than
 taken on trust.
 
 | File | Rows | Drawn from |

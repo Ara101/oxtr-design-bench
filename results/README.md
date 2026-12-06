@@ -2,7 +2,7 @@
 
 Every headline number this project reports, in one place, with the figure that
 shows it. Nothing here is new: each row restates a result recorded in
-[verdict.md](../verdict.md) or [control_verdict.md](../control_verdict.md) and
+[verdict.md](../validation/verdict.md) or [control_verdict.md](../validation/control_verdict.md) and
 reproducible from the committed tables.
 
 Reproduce all of it from a clean checkout:
@@ -53,7 +53,7 @@ supplied an uncertainty interval.
 
 The obvious objection to a 33-way tie is that the input was pre-filtered on the
 very properties being scored. So the control was pre-registered —
-[VALIDATION_PLAN_control.md](../VALIDATION_PLAN_control.md) at commit `d273bb3`,
+[VALIDATION_PLAN_control.md](../validation/PLAN_control.md) at commit `d273bb3`,
 with seed, draw procedure and four numbered predictions fixed **before any
 molecule was drawn** — then 50 molecules were drawn at random from each stage of
 the cascade.
@@ -186,7 +186,7 @@ All 16 are in
 Each row is a way a modelling result can be confidently wrong, and the feature
 that catches it. The numbers behind these were measured in the design campaign
 this bench was built to audit; those released for publication are in
-[verdict.md](../verdict.md) and [data/shortlist/](../data/shortlist/).
+[verdict.md](../validation/verdict.md) and [data/shortlist/](../data/shortlist/).
 
 | # | Fault | What answers it |
 |---|---|---|
@@ -232,7 +232,7 @@ than a promise. Three of them — nolasiban, L-371,257 and cligosiban — are bo
 `structure_conflict: none` and size-matched, and are the only controls a
 PASS/FAIL claim may rest on. All 16 controls carry a PubChem CID whose InChIKey a
 network test re-verifies; none was transcribed from memory. Their drug-likeness
-scores are in [control_verdict.md](../control_verdict.md) and
+scores are in [control_verdict.md](../validation/control_verdict.md) and
 [data/control/controls_reference.csv](../data/control/controls_reference.csv), and
 one of them — SSR-126768A, an orally active antagonist that delayed parturition
 in rats — **fails the tocolytic profile's own 600 Da gate by 4.5 Da**, which is
@@ -277,7 +277,7 @@ oxtr-bench compare --tpp tpps/tocolytic.yaml --scores data/shortlist --out out/c
 oxtr-bench manifest verify out/compare
 ```
 
-The [original plan](../VALIDATION_PLAN.md) is preserved. [The verdict](../verdict.md)
+The [original plan](../validation/PLAN.md) is preserved. [The verdict](../validation/verdict.md)
 documents the retrospective analysis and the exploratory change to top-10 ablation.
 
 ---

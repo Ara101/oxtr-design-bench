@@ -1,11 +1,11 @@
 # Validation plan — the selection-effect control (pre-registered)
 
 **Committed before any molecule was drawn.** Check it: this file's commit
-precedes the commit that adds `control_verdict.md`, and the run manifest beside
+precedes the commit that adds `validation/control_verdict.md`, and the run manifest beside
 the results records the code commit and the seed it ran at.
 
 This is an **additive** control. It does not revise
-[VALIDATION_PLAN.md](VALIDATION_PLAN.md); P1–P8 and every number in
+[VALIDATION_PLAN.md](PLAN.md); P1–P8 and every number in
 [verdict.md](verdict.md) stand as committed. Nothing here re-runs or re-scores
 the 50-candidate comparison.
 
@@ -24,7 +24,7 @@ redesign ever scored it. In the released 50:
 | tied at Tier A desirability 1.0000 | **33 / 50** |
 
 A uniform random draw from the unselected population settles it. Nothing in
-`verdict.md` currently states this limitation, and it is the most obvious hole
+`validation/verdict.md` currently states this limitation, and it is the most obvious hole
 in the headline result.
 
 ## Correction to the premise: what actually selected the 50
@@ -111,7 +111,7 @@ the released 50. No substitute solubility model.
 **Desirability** is computed with the bench's own TPP curves and
 `weighted_geometric_mean`, over the four Tier A objectives only — qed 0.30,
 synthetic_accessibility 0.25, aqueous_solubility 0.20, oral_absorption_shape
-0.25. Validated before the draw: it reproduces `verdict.md`'s released-50 result
+0.25. Validated before the draw: it reproduces `validation/verdict.md`'s released-50 result
 exactly — 33 at d = 1.0000, 35 tied in all, largest group 33. Tier B is empty for
 every molecule here for the same reason it was for the 50 (nothing is in any
 model's applicability domain), so the comparison is Tier-A-to-Tier-A.

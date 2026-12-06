@@ -14,7 +14,7 @@ The four terms (`qed`, `synthetic_accessibility`, `aqueous_solubility`,
 [tpps/labor_induction.yaml](../tpps/labor_induction.yaml),
 [tpps/tocolytic.yaml](../tpps/tocolytic.yaml) and
 [tpps/pph_heat_stable.yaml](../tpps/pph_heat_stable.yaml), and are not repeated here. The
-literature behind them is in [notes.md](../notes.md), section A.
+literature behind them is in [notes.md](notes.md), section A.
 
 ## What the profiles do not say
 
