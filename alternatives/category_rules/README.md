@@ -8,7 +8,7 @@
 
 Origin: it was built on this branch, removed from the pipeline at the owner's request to
 keep the branch tied to the control figures, and restored here as a separate, labelled
-folder. The files are byte-for-byte what was tested at commit `a24b9b4`, plus a five-line
+folder. The files are byte-for-byte what was tested at commit `2787a71`, plus a five-line
 `ALTERNATIVE` banner. One file, `compare.py`, is not copied: see "Why compare.py is an edit" below.
 
 ## What differs from the pipeline

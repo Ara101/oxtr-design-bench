@@ -1,6 +1,6 @@
 {
  "_note": "ALTERNATIVE IMPLEMENTATION (category rules, soft floor, SAscore-only profile) -- not this repo's pipeline. Read alternatives/category_rules/README.md.",
- "derived_from_commit": "a24b9b4",
+ "derived_from_commit": "2787a71",
  "main_commit": "1f34b4e9293920735d4b5edf15d3583ce1e1265e",
  "replaces": {
   "oxtr_design_bench/tpp.py": "990664b405397c8c6effaf0c5e18eae5355f3701edc6bb08b453af468b7e344f",
