@@ -133,7 +133,7 @@ applicability domain.
 ![Three candidates from the 229-molecule ranking input](../docs/figures/molecules/selective229.svg)
 ![Three candidates from the 7,498-molecule filtered pool](../docs/figures/molecules/pool.svg)
 ![Three candidates from the 25,000 unselected generated library](../docs/figures/molecules/generated.svg)
-![Three public reference OXTR ligands](../docs/figures/molecules/reference.svg)
+![The three known small-molecule agonists for this receptor](../docs/figures/molecules/reference.svg)
 
 | Set | ID | QED | SA | MW | cLogP | TPSA |
 |---|---|---:|---:|---:|---:|---:|
@@ -149,20 +149,35 @@ applicability domain.
 | generated 25,000 | gen0047 | 0.93 | 2.44 | 272 | 3.47 | 42.6 |
 | generated 25,000 | gen0008 | 0.93 | 2.81 | 349 | 2.85 | 35.6 |
 | generated 25,000 | gen0009 | 0.91 | 1.78 | 282 | 3.68 | 41.6 |
-| reference | nolasiban | 0.87 | 2.82 | 338 | 2.87 | 62.1 |
-| reference | retosiban | 0.66 | 4.21 | 495 | 2.04 | 105.0 |
-| reference | epelsiban | 0.64 | 4.09 | 519 | 2.75 | 91.8 |
+| known agonist | LIT-001 | 0.49 | 3.61 | 532 | 4.20 | 85.7 |
+| known agonist | TC OT 39 | 0.43 | 3.66 | 601 | 4.27 | 89.0 |
+| known agonist | WAY-267464 | 0.28 | 3.05 | 582 | 4.07 | 126.2 |
 
-**Read the last three rows against the first twelve.** Nolasiban, retosiban and
-epelsiban are real OXTR antagonists that reached clinical trials, and every
-designed molecule above scores *better* on drug-likeness than any of them. That
-is the whole argument in one table: drug-likeness is not a measure of whether a
-molecule works, so a ranking built on it cannot tell you what to synthesize.
+**Read the last three rows against the first twelve.** LIT-001, TC OT 39 and
+WAY-267464 are the only known non-peptide compounds that switch this receptor
+on, which makes them the closest existing thing to what the campaign set out to
+design. Every designed molecule above scores better on drug-likeness than all
+three, and so does every one of the 50 released candidates without exception.
 
-Peptides in the reference set — oxytocin, carbetocin and three others — are
-omitted from the figure only because they draw illegibly at this size. They
-score d = 0.0000 and sit at the bottom of every oral-drug desirability curve,
-which is prediction C3 above holding exactly as registered.
+That sounds like a win and it is not one. Drug-likeness says nothing about
+whether a molecule switches the receptor on, so a ranking built on it cannot
+tell you what to synthesize. The table is the argument against its own top rows.
+
+Two further facts from the same comparison. The three known agonists are
+variations on one chemotype, with pairwise Morgan Tanimoto between 0.59 and
+0.74, so the entire known small-molecule agonist space for this receptor is
+essentially a single scaffold. And nothing in the shortlist resembles them: the
+highest similarity between any of the 50 and any of the three is **0.17**. That
+is the opportunity and the problem in one number. The campaign explored
+chemistry nobody has tried, which is also chemistry no model has been trained
+on, which is why every potency score for it is a guess.
+
+The eight small-molecule *antagonists* in the reference set, built to stop
+premature labor rather than start it, and the five peptides are not drawn here.
+The peptides score d = 0.0000 and sit at the bottom of every oral-drug
+desirability curve, which is prediction C3 above holding exactly as registered.
+All 16 are in
+[data/control/controls_reference.csv](../data/control/controls_reference.csv).
 
 ---
 

@@ -150,18 +150,26 @@ Every other command, the optional analyses and a map of the tree are in
 
 ![Three released shortlist candidates with the highest deterministic drug-likeness](docs/figures/molecules/shortlist.svg)
 
-![Three public reference OXTR ligands](docs/figures/molecules/reference.svg)
+![The three known small-molecule agonists for this receptor](docs/figures/molecules/reference.svg)
 
 ![Reference controls under 15 ranking methods, 229 ranked draw](docs/figures/ranking-15ways-controls-selective229.svg)
 
 *First: the same 50 candidates under the old ranking and the new one. Second:
 the three shortlist molecules that score best on properties calculated straight
-from the structure. Third: three real OXTR drugs that reached clinical trials.
-Every designed molecule above scores better than all three on drug-likeness,
-which is exactly why drug-likeness cannot tell you what to make. Fourth: where
-16 known reference drugs land under fifteen different ranking methods, as a
-robustness check rather than a list of nominations. The other two draws and the
-caveats are in [docs/ranking-comparisons.md](docs/ranking-comparisons.md).*
+from the structure. Third: every known small-molecule compound that switches
+this receptor on, all three of them. Fourth: where 16 known reference drugs land
+under fifteen different ranking methods, as a robustness check rather than a
+list of nominations. The other two draws and the caveats are in
+[docs/ranking-comparisons.md](docs/ranking-comparisons.md).*
+
+Compare the second panel with the third. All 50 of our designed molecules beat
+all three known agonists on drug-likeness, every one of them. That sounds like a
+win and it is not one, because drug-likeness says nothing about whether a
+molecule switches the receptor on. The three real agonists are also variations
+on a single chemotype, and nothing in our shortlist resembles them: the closest
+match across all 50 is a Tanimoto similarity of 0.17. That is the opportunity
+and the problem in one number. We are in chemistry nobody has tried, which is
+also chemistry no model has been trained on.
 
 ---
 

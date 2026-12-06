@@ -39,11 +39,11 @@ DATASETS: tuple[tuple[str, str, str, str], ...] = (
     ("generated", "data/control/generated_random50.csv",
      "Unselected library", "random 50 of the 25,000 generated"),
     ("reference", "data/control/controls_reference.csv",
-     "Public reference ligands", "16 known OXTR ligands, no selection applied"),
+     "The only known small-molecule agonists",
+     "all three non-peptide compounds that switch this receptor on"),
 )
 
 PER_SET = 3
-MAX_MW_DRAWN = 700.0  # peptides are drawn illegibly small in a 3-up grid
 
 
 def load(path: pathlib.Path) -> list[dict[str, str]]:
@@ -112,7 +112,13 @@ def main() -> int:
         rows = load(ROOT / rel)
         pool = [r for r in rows if r.get("smiles")]
         if slug == "reference":
-            pool = [r for r in pool if float(r["mw"]) <= MAX_MW_DRAWN]
+            # The three non-peptide agonists are the only existing compounds
+            # that do what this campaign set out to do: switch the receptor on.
+            # Every other small-molecule reference is a blocker, built to stop
+            # premature labor, so it is not the comparison that matters here.
+            pool = [r for r in pool
+                    if r.get("direction") == "agonist"
+                    and r.get("modality") == "small_molecule"]
         chosen = sorted(pool, key=sort_key)[:PER_SET]
         draw(chosen, title, population, OUT / f"{slug}.svg")
         for row in chosen:
