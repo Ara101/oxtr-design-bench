@@ -346,9 +346,36 @@ Two longer comparisons live in
 candidates under three procedures (legacy composite, evidence-tiered,
 SAscore-only), and all four populations under fourteen procedures with their
 agreement statistics. Every headline number from both is collected in
-[results/README.md](results/README.md).
+[results/README.md](results/README.md). The 16 public reference controls under
+fifteen procedures (the fourteen plus the four-method consensus) are shown below.
 
 ![The same 50 candidates under the legacy fixed-weight composite (50 distinct ranks), the evidence-tiered ranking (33 tied at rank 1), and the SAscore-only ranking (39 tied at rank 1)](docs/figures/ranking-comparison-three-way.svg)
+
+### Where the 16 reference controls land under 15 ranking methods
+
+One figure per control draw: each draw of 50 is ranked together with the 16 public
+reference controls (66 molecules), and each control gets one mark per method. Methods are
+grouped by how they combine criteria: merged into one weighted score (C01 to C06, C11,
+C12, C13), Pareto fronts with no weights (C07, C14), and many weightings or methods with
+ranks combined (C08, C09, C10 and the four-method consensus: weighted sum, TOPSIS, VIKOR,
+PROMETHEE II). This is a robustness view, not a nomination list.
+
+![Reference controls under 15 ranking methods, 25,000 generated draw](docs/figures/ranking-15ways-controls-generated.svg)
+
+![Reference controls under 15 ranking methods, 7,498 filtered pool draw](docs/figures/ranking-15ways-controls-pool.svg)
+
+![Reference controls under 15 ranking methods, 229 ranked draw](docs/figures/ranking-15ways-controls-selective229.svg)
+
+- C01, the legacy composite, ranks no control: it needs affinity, bias and selectivity
+  values the controls lack. The other 14 methods rank all or some of them.
+- Controls' logS is main's Delaney ESOL value from `data/admet_ai/feature_matrix.json`.
+  Cligosiban is outside the DrugBank domain, so C06, C10 and C14 give it no rank.
+- The consensus ranks only the 5 peptide controls: its hERG/AMES/DILI screen holds all 11
+  small molecules. It runs main's policy on ADMET-AI v2 ensemble means.
+- Peptide positions are not meaningful: no method has a modality rule.
+- No measured OXTR activity exists, so no method is shown to be better. All ranks are in
+  [data/control/ranks_66_15ways.csv](data/control/ranks_66_15ways.csv); details in
+  [docs/ranking-comparisons.md](docs/ranking-comparisons.md).
 
 ## Was the software even looking at the drug target?
 
