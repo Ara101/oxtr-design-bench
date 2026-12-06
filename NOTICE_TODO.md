@@ -1,8 +1,11 @@
 # NOTICE — licence and copyright pending
 
-**This repository carries no open-source licence.** Copyright ownership and
-distribution terms are pending. [The shortlist release record](data/shortlist/RELEASED.txt)
-documents the scope of the recorded decision and the outstanding approvals.
+**A provisional `LICENSE` is in place: [PolyForm Noncommercial 1.0.0](LICENSE).**
+It is not an OSI-approved open-source licence, the named copyright holder is
+unconfirmed, and UW CoMotion has not approved these terms. Copyright ownership and
+distribution terms are therefore still pending. [The shortlist release
+record](data/shortlist/RELEASED.txt) documents the scope of the recorded decision
+and the outstanding approvals.
 
 ## 1. Licence and copyright holder — provisional
 

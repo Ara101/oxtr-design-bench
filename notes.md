@@ -1,6 +1,15 @@
 # Notes: ranking redesign
 
-Working notes for the evidence-tiered ranking redesign. Branch: `notes/ranking-redesign`.
+Working notes and the literature behind the evidence-tiered ranking. This file is
+scratch, not a result: it records what was considered, what was sourced, and what
+is still open. The results are in [verdict.md](verdict.md) and
+[control_verdict.md](control_verdict.md); the pre-registered plans are
+[VALIDATION_PLAN.md](VALIDATION_PLAN.md) and
+[VALIDATION_PLAN_control.md](VALIDATION_PLAN_control.md). Where a proposal here
+disagrees with those files, those files are the record.
+
+Merged into `main` from `notes/ranking-redesign`. The comparisons with "main"
+below describe that branch's state before the merge.
 
 ## What this branch changes compared with `main`
 
@@ -164,6 +173,11 @@ Only expert-curated or peer-reviewed labels. Nothing inferred.
 
 ### J. Validation plan (proposed; thresholds to be fixed before anything is run)
 
+**Superseded.** The plan that was actually fixed and run is
+[VALIDATION_PLAN.md](VALIDATION_PLAN.md), committed before the comparison; the
+control's is [VALIDATION_PLAN_control.md](VALIDATION_PLAN_control.md). What
+follows is the proposal they came from, kept for the reasoning.
+
 What the repo already has: `bench rediscovery` with scaffold splits, enrichment at k, a random baseline, a nearest-neighbour similarity baseline, interval-coverage checks and abstention reporting.
 
 | Piece | Proposal |
@@ -239,9 +253,9 @@ Reading depth: snippets or abstracts only. "Open source" means code or models ar
 
 Open items for item (iii): read Skoraczynski 2023 and Llompart 2024 in full; find a public OXTR or vasopressin-receptor activity model, if one exists; check whether ADMET-AI exposes a similarity or uncertainty output.
 
-### N. Papers for you to fetch (paywalled or not retrievable here), updated
+### N. Papers still to fetch (paywalled or not retrievable here)
 
-Already supplied by you and now read: Truchon & Bayly 2007 (full text); the Nature Reviews Drug Discovery news item covering Shultz (summary only).
+Already supplied and read: Truchon & Bayly 2007 (full text); the Nature Reviews Drug Discovery news item covering Shultz (summary only).
 
 Still needed, in priority order:
 1. **Waring et al. 2015 (Nat Rev Drug Discov)**: physicochemical properties and attrition; the one most likely to change the argument.
