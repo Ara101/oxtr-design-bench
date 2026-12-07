@@ -68,12 +68,6 @@ anything derived from them.
 If the control ligand set, or any input underlying it, draws on unpublished data
 or guidance from collaborators, they need to be asked before this is shared:
 
-- **Frolova** and **England** (Washington University in St. Louis)
-
-The current control set is built entirely from PubChem structures and published
-citations, so as it stands no unpublished input is involved. Re-check this if the
-set is extended.
-
 ## 5. Organizer terms
 
 This repo was built for the Nucleate PNW × CDL-Seattle Women's Health Research
@@ -84,8 +78,6 @@ co-authors' agreement, and is recorded in `data/shortlist/RELEASED.txt`.
 
 Read before pushing public:
 
-- publication is irreversible — released structures cannot be withdrawn from a
-  public git history once pushed, and forks keep their own copies;
 - a public disclosure starts a 12-month US patent clock and forecloses most
   foreign patent rights on what it discloses. CoMotion has not been asked (§1);
 - nothing goes to PyPI or a container registry regardless;
